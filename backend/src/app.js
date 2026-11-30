@@ -23,6 +23,7 @@ app.get('/api/salud', async (req, res) => {
 app.use('/api/tickets', require('./routes/tickets'));
 app.use('/api/productos', require('./routes/productos'));
 
+
 //conectarMongo().catch(() => console.log('MongoDB no disponible'));
 conectarMongo().catch((err) => console.log('Error MongoDB:', err.message));
 const PORT = process.env.PORT || 3000;
