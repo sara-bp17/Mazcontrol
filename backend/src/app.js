@@ -2,11 +2,13 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const pool = require('./config/tidb');
+const path = require('path');
 const { conectarMongo, mongoose } = require('./config/mongodb');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, '../../frontend')));
 
 app.get('/api/salud', async (req, res) => {
   const estado = { tidb: 'caida', mongodb: 'caida' };
