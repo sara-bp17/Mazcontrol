@@ -52,4 +52,55 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
+router.post('/compra', auth, async (req, res) => {
+  const { monto, fecha, categoriaId = null, concepto = 'Compra de mercancía', items } = req.body;
+  const negocioId = req.usuario.negocioId;
+
+  if (!monto || Number(monto) <= 0 || !fecha || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'Monto, fecha e items son obligatorios' });
+  }
+
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+
+    const gastoId = randomUUID();
+    await conn.query(
+      'INSERT INTO gastos (id, negocio_id, categoria_id, monto, fecha, concepto) VALUES (?, ?, ?, ?, ?, ?)',
+      [gastoId, negocioId, categoriaId, monto, fecha, concepto]
+    );
+
+    for (const item of items) {
+      if (!item.productoId || !item.cantidad || Number(item.cantidad) <= 0) {
+        throw new Error('Item inválido');
+      }
+
+      const [upd] = await conn.query(
+        'UPDATE productos SET stock_actual = stock_actual + ? WHERE id = ? AND negocio_id = ? AND activo = TRUE',
+        [item.cantidad, item.productoId, negocioId]
+      );
+
+      if (upd.affectedRows === 0) {
+        throw new Error('Producto no encontrado');
+      }
+
+      await conn.query(
+        `INSERT INTO movimientos_inventario 
+         (id, negocio_id, producto_id, tipo, cantidad, fecha, gasto_id) 
+         VALUES (?, ?, ?, 'entrada', ?, ?, ?)`,
+        [randomUUID(), negocioId, item.productoId, item.cantidad, fecha, gastoId]
+      );
+    }
+
+    await conn.commit();
+    res.status(201).json({ id: gastoId, mensaje: 'Compra registrada y stock actualizado' });
+  } catch (e) {
+    await conn.rollback();
+    console.error('Error en compra:', e.message);
+    res.status(500).json({ error: 'La transacción no se completó. No se registró ningún cambio.' });
+  } finally {
+    conn.release();
+  }
+});
+
 module.exports = router;

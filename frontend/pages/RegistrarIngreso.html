@@ -1,61 +1,154 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio de Sesión</title>
-    <link rel="stylesheet" href="../css/estilosreIngresos.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazcontrol - Nuevo ingreso</title>
+<link rel="stylesheet" href="../css/estilosreIngresos.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="navbar-brand">
-            <span class="logo-icon">+</span>
-            <span class="brand-name">Mi Sitio Web</span>
-        </div>
-        <nav class="navbar-links">
-            <a href="#">Inicio</a>
-            <a href="#">Servicios</a>
-            <a href="#">Contacto</a>
-        </nav>
+<div class="app">
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 22 22" fill="none">
+        <rect x="1" y="11" width="5" height="10" rx="1.5" fill="#2563eb"/>
+        <rect x="8.5" y="6" width="5" height="15" rx="1.5" fill="#2563eb"/>
+        <rect x="16" y="1" width="5" height="20" rx="1.5" fill="#2563eb"/>
+      </svg>
+      <span>Mazcontrol</span>
+    </div>
+
+    <nav class="menu">
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Inicio
+      </a>
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1.3 5 3.8 0 1.1-1.1 1.8-2.6 1.8-1.1 0-2.1-.5-2.6-1.3M12 6.5v1.8m0 7.4v1.8"/></svg>
+        Registrar gasto
+      </a>
+      <a href="#" class="menu-item active">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1.3 5 3.8 0 1.1-1.1 1.8-2.6 1.8-1.1 0-2.1-.5-2.6-1.3M12 6.5v1.8m0 7.4v1.8"/></svg>
+        Registrar ingreso
+      </a>
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        Inventario
+      </a>
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Historial
+      </a>
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+        Categorías
+      </a>
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        Presupuestos
+      </a>
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg>
+        Reportes
+      </a>
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+        Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+        Cerrar sesión
+      </a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar-right">
+        <div class="giro">Giro: Papelería</div>
+        <button class="bell" aria-label="Notificaciones">
+          🔔<span class="dot"></span>
+        </button>
+      </div>
     </header>
 
-    <main class="main-container">
-        <section class="card">
-            <div class="card-header">
-                <h1>Bienvenido</h1>
-                <p>Ingresa tus datos para continuar</p>
+    <div class="content">
+      <div class="page-title">
+        <a href="#" class="back" aria-label="Volver">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <h1>Nuevo ingreso</h1>
+      </div>
+
+      <form class="card" onsubmit="return false;">
+        <div class="field">
+          <label for="monto">$ Monto</label>
+          <input id="monto" type="text" value="$450.00">
+        </div>
+
+        <div class="field">
+          <label for="fecha">📆 Fecha</label>
+          <input id="fecha" type="text" value="13 nov. 2026">
+        </div>
+
+        <div class="field">
+          <label for="tipo">🎫 Tipo de ingreso</label>
+          <select id="tipo" class="focused">
+            <option>Venta de productos (Inventario conectado)</option>
+          </select>
+        </div>
+
+        <div class="product-box">
+          <div class="product-row">
+            <div class="product-col">
+              <label class="mini-label" for="producto">Producto vendido</label>
+              <select id="producto" class="small">
+                <option>Libreta profesional (Stock actual: 15 pzas)</option>
+              </select>
             </div>
-
-            <form class="form-container" action="#" method="POST">
-                <div class="form-group">
-                    <label for="usuario">Usuario o Correo electrónico</label>
-                    <input type="text" id="usuario" name="usuario" placeholder="ejemplo@correo.com" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" placeholder="••••••••" required>
-                </div>
-
-                <div class="form-options">
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="recordar">
-                        Recordarme
-                    </label>
-                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
-                </div>
-
-                <button type="submit" class="btn-primary">Iniciar Sesión</button>
-            </form>
-
-            <div class="card-footer">
-                <p>¿No tienes una cuenta? <a href="#">Regístrate aquí</a></p>
+            <div class="qty-col">
+              <label class="mini-label" for="cantidad">Cantidad</label>
+              <input id="cantidad" type="text" class="small" value="3">
             </div>
-        </section>
-    </main>
+          </div>
+          <p class="summary">
+            <strong>Libreta profesional</strong> (Stock actual: 15 pzas) — Cantidad: <strong>3</strong> — Descuento automático: <span class="discount">-3 pzas</span>
+          </p>
+        </div>
 
-    <footer class="footer">
-        <p>&copy; 2026 Mi Sitio Web. Todos los derechos reservados.</p>
-    </footer>
+        <div class="field">
+          <label for="desc">Descripción</label>
+          <input id="desc" type="text" value="Venta mostrador">
+        </div>
+
+        <button type="submit" class="btn-primary">Guardar ingreso y descontar stock</button>
+      </form>
+    </div>
+  </main>
+
+</div>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const toggle  = document.getElementById('menuToggle');
+
+  function setMenu(open) {
+    sidebar.classList.toggle('open', open);
+    overlay.classList.toggle('show', open);
+  }
+  toggle.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+  overlay.addEventListener('click', () => setMenu(false));
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) setMenu(false); });
+</script>
 </body>
 </html>
