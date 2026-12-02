@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuración — Mazcontrol</title>
+  <style>
+    :root {
+      --bg-page: #f5f6f8;
+      --bg-surface: #ffffff;
+      --bg-muted: #f9fafb;
+      --bg-sidebar: #0e1c2f;
+      --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
+      --bg-sidebar-active: #1a66ff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --text-sidebar: #cbd5e1;
+      --text-sidebar-active: #ffffff;
+      --border-color: #e5e7eb;
+      --border-input: #d1d5db;
+      --border-danger: #fecaca;
+      --text-danger: #ef4444;
+      --bg-danger-hover: #fef2f2;
+      --accent-blue: #1a66ff;
+      --accent-amber: #f59e0b;
+      --logo-box-bg: #eef2f6;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-popover: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+
+    body.dark-mode {
+      --bg-page: #0b1220;
+      --bg-surface: #111827;
+      --bg-muted: #182234;
+      --bg-sidebar: #070e19;
+      --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
+      --bg-sidebar-active: #1a66ff;
+      --text-primary: #f9fafb;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-sidebar: #cbd5e1;
+      --text-sidebar-active: #ffffff;
+      --border-color: #1f2937;
+      --border-input: #374151;
+      --border-danger: #7f1d1d;
+      --text-danger: #f87171;
+      --bg-danger-hover: rgba(239, 68, 68, 0.12);
+      --accent-blue: #2563eb;
+      --accent-amber: #fbbf24;
+      --logo-box-bg: #1f2937;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-popover: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar izquierda */
+    .sidebar {
+      width: 214px;
+      min-width: 214px;
+      background-color: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 10px;
+      user-select: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 10px 18px 10px;
+    }
+
+    .brand-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 18px;
+    }
+
+    .brand-bars span {
+      display: block;
+      width: 3.5px;
+      border-radius: 1.5px;
+    }
+
+    .brand-bars .bar-1 {
+      height: 8px;
+      background-color: #38bdf8;
+    }
+
+    .brand-bars .bar-2 {
+      height: 13px;
+      background-color: #2563eb;
+    }
+
+    .brand-bars .bar-3 {
+      height: 17px;
+      background-color: #22c55e;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-sidebar);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-sidebar-hover);
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background-color: var(--bg-sidebar-active);
+      color: var(--text-sidebar-active);
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.92;
+    }
+
+    .sidebar-footer {
+      padding-top: 12px;
+    }
+
+    /* Área principal */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+    }
+
+    /* Barra superior */
+    .topbar {
+      height: 54px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .giro-pill {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .giro-pill:hover {
+      border-color: var(--border-input);
+    }
+
+    .giro-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .giro-select-inline {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      padding-right: 2px;
+    }
+
+    .giro-select-inline option {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .notif-wrapper {
+      position: relative;
+    }
+
+    .notif-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .notif-btn:hover {
+      border-color: var(--border-input);
+    }
+
+    .notif-btn:active {
+      transform: scale(0.97);
+    }
+
+    .notif-popover {
+      display: none;
+      position: absolute;
+      top: 36px;
+      right: 0;
+      width: 270px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-popover);
+      padding: 12px;
+      z-index: 30;
+    }
+
+    .notif-popover.open {
+      display: block;
+    }
+
+    .notif-popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .notif-item {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      padding: 6px 0;
+    }
+
+    /* Contenido de configuración */
+    .content-container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 8px 28px 36px 28px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .page-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      margin-bottom: 18px;
+    }
+
+    .config-stack {
+      width: 100%;
+      max-width: 396px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Tarjeta de logotipo */
+    .logo-card {
+      padding: 20px 18px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-preview-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--logo-box-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .logo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .logo-preview-box.has-custom-img svg {
+      display: none;
+    }
+
+    .logo-preview-box.has-custom-img img {
+      display: block;
+    }
+
+    .business-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .btn-change-logo {
+      height: 27px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-change-logo:hover {
+      background-color: var(--bg-muted);
+      border-color: var(--border-input);
+      color: var(--text-primary);
+    }
+
+    /* Tarjeta de datos del negocio */
+    .form-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .text-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(26, 102, 255, 0.12);
+    }
+
+    /* Preferencias */
+    .preferences-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-left: 2px;
+    }
+
+    .pref-row {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .pref-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .moon-icon {
+      color: var(--accent-amber);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dark-checkbox {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    /* Botón cerrar sesión */
+    .btn-logout {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-danger);
+      background-color: var(--bg-surface);
+      color: var(--text-danger);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: var(--bg-danger-hover);
+    }
+
+    /* Vistas secundarias del menú lateral */
+    .secondary-card {
+      max-width: 640px;
+      padding: 20px;
+    }
+
+    .secondary-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary-sm {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 7px;
+      border: none;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary-sm:hover {
+      opacity: 0.94;
+    }
+
+    /* Modal para cambiar logotipo */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-popover);
+      padding: 18px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      height: 48px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .file-label-btn {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .modal-right-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Toast de confirmación */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--bg-sidebar);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-popover);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .sidebar {
+        width: 184px;
+        min-width: 184px;
+      }
+
+      .content-container {
+        padding: 8px 16px 28px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra lateral izquierda -->
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div>
+        <div class="brand">
+          <div class="brand-bars" aria-hidden="true">
+            <span class="bar-1"></span>
+            <span class="bar-2"></span>
+            <span class="bar-3"></span>
+          </div>
+          <span class="brand-name">Mazcontrol</span>
+        </div>
+
+        <nav class="nav-list" id="sidebarNav">
+          <button type="button" class="nav-item" data-view="inicio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+            <span>Inicio</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="registrar-gasto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span>Registrar gasto</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="registrar-ingreso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
+            <span>Registrar ingreso</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="inventario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8l-9-5-9 5 9 5 9-5z" />
+              <path d="M3 8v8l9 5 9-5V8" />
+              <path d="M12 13v8" />
+            </svg>
+            <span>Inventario</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="historial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" />
+            </svg>
+            <span>Historial</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="categorias">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Categorías</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="presupuestos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span>Presupuestos</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="reportes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Reportes</span>
+          </button>
+
+          <button type="button" class="nav-item active" data-view="configuracion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Configuración</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" id="sidebarLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Panel principal izquierdo -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-controls">
+          <div class="giro-pill" title="Cambiar giro del negocio">
+            <span>Giro:</span>
+            <select id="giroSelect" class="giro-select-inline" aria-label="Giro del negocio">
+              <option value="Papelería" selected>Papelería</option>
+              <option value="Abarrotes">Abarrotes</option>
+              <option value="Cafetería">Cafetería</option>
+              <option value="Ferretería">Ferretería</option>
+              <option value="Farmacia">Farmacia</option>
+            </select>
+          </div>
+
+          <div class="notif-wrapper">
+            <button type="button" class="notif-btn" id="notifBtn" aria-label="Notificaciones" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </button>
+            <div class="notif-popover" id="notifPopover">
+              <div class="notif-popover-header">
+                <span>Notificaciones</span>
+                <span style="font-size: 11px; color: var(--text-muted);">1 nueva</span>
+              </div>
+              <div class="notif-item">
+                Configuración de negocio lista para el giro <strong>Papelería</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Vista activa: Configuración -->
+        <section class="view-panel active" id="view-configuracion" aria-label="Configuración">
+          <h1 class="page-title">Configuración</h1>
+
+          <div class="config-stack">
+            <!-- Tarjeta de logotipo -->
+            <div class="card logo-card">
+              <div class="logo-preview-box" id="logoPreviewBox">
+                <svg id="defaultLogoSvg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="13" width="20" height="11" rx="2.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" />
+                  <path d="M11 13V9.5a3 3 0 0 1 6 0V13" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
+                  <circle cx="14" cy="18.5" r="2" fill="#0284c7" />
+                  <path d="M11.5 6.5l1.2-2.2M16.5 6.5l-1.2-2.2" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <img id="customLogoImg" alt="Logotipo del negocio" />
+              </div>
+
+              <div class="business-title" id="businessNameDisplay">Mi Negocio</div>
+
+              <button type="button" class="btn-change-logo" id="openLogoModalBtn">Cambiar logo</button>
+            </div>
+
+            <!-- Tarjeta de nombre del negocio y usuario -->
+            <div class="card form-card">
+              <div class="field-group">
+                <label class="field-label" for="businessNameInput">Nombre del negocio</label>
+                <input type="text" class="text-input" id="businessNameInput" value="Mi Negocio" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="userEmailInput">Usuario</label>
+                <input type="email" class="text-input" id="userEmailInput" value="manuel@correo.com" />
+              </div>
+            </div>
+
+            <!-- Preferencias -->
+            <div class="preferences-section">
+              <div class="section-subtitle">Preferencias</div>
+
+              <label class="card pref-row" for="darkModeCheckbox">
+                <span class="pref-left">
+                  <span class="moon-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+                    </svg>
+                  </span>
+                  <span>Modo oscuro</span>
+                </span>
+                <input type="checkbox" class="dark-checkbox" id="darkModeCheckbox" />
+              </label>
+            </div>
+
+            <!-- Cerrar sesión -->
+            <button type="button" class="btn-logout" id="mainLogoutBtn">Cerrar sesión</button>
+          </div>
+        </section>
+
+        <!-- Otras secciones del menú lateral -->
+        <section class="view-panel" id="view-inicio">
+          <h1 class="page-title">Inicio</h1>
+          <div class="card secondary-card">
+            <strong id="inicioBusinessName">Mi Negocio</strong>
+            <p class="secondary-text">Resumen general de tu negocio en el giro seleccionado.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-registrar-gasto">
+          <h1 class="page-title">Registrar gasto</h1>
+          <div class="card secondary-card">
+            <p class="secondary-text">Registra salidas de efectivo o compras del negocio.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-registrar-ingreso">
+          <h1 class="page-title">Registrar ingreso</h1>
+          <div class="card secondary-card">
+            <p class="secondary-text">Registra ventas o entradas de dinero.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-inventario">
+          <h1 class="page-title">Inventario</h1>
+          <div class="card secondary-card">
+            <p class="secondary-text">Consulta y administra existencias de productos.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-historial">
+          <h1 class="page-title">Historial</h1>
+          <div class="card secondary-card">
+            <p class="secondary-text">Consulta los movimientos recientes del sistema.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-categorias">
+          <h1 class="page-title">Categorías</h1>
+          <div class="card secondary-card">
+            <p class="secondary-text">Organiza tus productos y movimientos por categoría.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-presupuestos">
+          <h1 class="page-title">Presupuestos</h1>
+          <div class="card secondary-card">
+            <p class="secondary-text">Define límites y metas mensuales de gasto.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-reportes">
+          <h1 class="page-title">Reportes</h1>
+          <div class="card secondary-card">
+            <p class="secondary-text">Visualiza métricas y balances de tu negocio.</p>
+            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal cambiar logo -->
+  <div class="modal-backdrop" id="logoModal" role="dialog" aria-modal="true" aria-labelledby="logoModalTitle">
+    <div class="modal-box">
+      <div class="modal-title" id="logoModalTitle">Cambiar logotipo</div>
+      <div class="modal-desc">Elige un ícono predeterminado o sube una imagen desde tu equipo.</div>
+
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="robot" aria-label="Logo robot">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <rect x="4" y="13" width="20" height="11" rx="2.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" />
+            <path d="M11 13V9.5a3 3 0 0 1 6 0V13" stroke="#475569" stroke-width="1.4" />
+            <circle cx="14" cy="18.5" r="2" fill="#0284c7" />
+          </svg>
+        </button>
+
+        <button type="button" class="preset-btn" data-preset="store" aria-label="Logo tienda">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a66ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </button>
+
+        <button type="button" class="preset-btn" data-preset="bag" aria-label="Logo bolsa">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+        </button>
+
+        <button type="button" class="preset-btn" data-preset="star" aria-label="Logo estrella">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <label class="file-label-btn" for="logoFileInput">Subir imagen</label>
+        <input type="file" id="logoFileInput" accept="image/*" style="display: none;" />
+
+        <div class="modal-right-actions">
+          <button type="button" class="btn-cancel" id="closeLogoModalBtn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const businessNameInput = document.getElementById('businessNameInput');
+    const businessNameDisplay = document.getElementById('businessNameDisplay');
+    const inicioBusinessName = document.getElementById('inicioBusinessName');
+    const userEmailInput = document.getElementById('userEmailInput');
+    const darkModeCheckbox = document.getElementById('darkModeCheckbox');
+    const giroSelect = document.getElementById('giroSelect');
+    const notifBtn = document.getElementById('notifBtn');
+    const notifPopover = document.getElementById('notifPopover');
+    const logoPreviewBox = document.getElementById('logoPreviewBox');
+    const defaultLogoSvg = document.getElementById('defaultLogoSvg');
+    const customLogoImg = document.getElementById('customLogoImg');
+    const logoModal = document.getElementById('logoModal');
+    const openLogoModalBtn = document.getElementById('openLogoModalBtn');
+    const closeLogoModalBtn = document.getElementById('closeLogoModalBtn');
+    const logoFileInput = document.getElementById('logoFileInput');
+    const toast = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('#sidebarNav .nav-item[data-view]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+      document.querySelectorAll('.view-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'view-' + viewId);
+      });
+    }
+
+    document.querySelectorAll('#sidebarNav .nav-item[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.querySelectorAll('[data-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.goto));
+    });
+
+    businessNameInput.addEventListener('input', () => {
+      const value = businessNameInput.value.trim() || 'Mi Negocio';
+      businessNameDisplay.textContent = value;
+      inicioBusinessName.textContent = value;
+    });
+
+    userEmailInput.addEventListener('change', () => {
+      if (userEmailInput.value.trim()) {
+        showToast('Usuario actualizado: ' + userEmailInput.value.trim());
+      }
+    });
+
+    giroSelect.addEventListener('change', () => {
+      showToast('Giro cambiado a ' + giroSelect.value);
+    });
+
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = notifPopover.classList.toggle('open');
+      notifBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', () => {
+      notifPopover.classList.remove('open');
+      notifBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    notifPopover.addEventListener('click', (e) => e.stopPropagation());
+
+    darkModeCheckbox.addEventListener('change', () => {
+      document.body.classList.toggle('dark-mode', darkModeCheckbox.checked);
+      showToast(darkModeCheckbox.checked ? 'Modo oscuro activado' : 'Modo claro activado');
+    });
+
+    openLogoModalBtn.addEventListener('click', () => {
+      logoModal.classList.add('open');
+    });
+
+    closeLogoModalBtn.addEventListener('click', () => {
+      logoModal.classList.remove('open');
+    });
+
+    logoModal.addEventListener('click', (e) => {
+      if (e.target === logoModal) {
+        logoModal.classList.remove('open');
+      }
+    });
+
+    const presetSvgs = {
+      robot: '<rect x="4" y="13" width="20" height="11" rx="2.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" /><path d="M11 13V9.5a3 3 0 0 1 6 0V13" stroke="#475569" stroke-width="1.4" /><circle cx="14" cy="18.5" r="2" fill="#0284c7" />',
+      store: '<path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="#1a66ff" stroke-width="2" /><polyline points="9 22 9 12 15 12 15 22" fill="none" stroke="#1a66ff" stroke-width="2" />',
+      bag: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="none" stroke="#16a34a" stroke-width="2" /><line x1="3" y1="6" x2="21" y2="6" stroke="#16a34a" stroke-width="2" /><path d="M16 10a4 4 0 0 1-8 0" fill="none" stroke="#16a34a" stroke-width="2" />',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" />'
+    };
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset;
+        logoPreviewBox.classList.remove('has-custom-img');
+        customLogoImg.removeAttribute('src');
+        defaultLogoSvg.setAttribute('viewBox', key === 'robot' ? '0 0 28 28' : '0 0 24 24');
+        defaultLogoSvg.innerHTML = presetSvgs[key] || presetSvgs.robot;
+        logoModal.classList.remove('open');
+        showToast('Logotipo actualizado');
+      });
+    });
+
+    logoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customLogoImg.src = reader.result;
+        logoPreviewBox.classList.add('has-custom-img');
+        logoModal.classList.remove('open');
+        showToast('Imagen de logotipo cargada');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function handleLogout() {
+      showToast('Sesión cerrada para ' + (userEmailInput.value.trim() || 'usuario'));
+    }
+
+    document.getElementById('mainLogoutBtn').addEventListener('click', handleLogout);
+    document.getElementById('sidebarLogoutBtn').addEventListener('click', handleLogout);
+  </script>
+</body>
+</html>
