@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazcontrol | Crear cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo-panel: #f5f7fb;
+    --blanco: #ffffff;
+    --texto: #0f172a;
+    --texto-secundario: #64748b;
+    --azul: #2563eb;
+    --azul-hover: #1d4ed8;
+    --borde: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 20px;
+    background: var(--fondo-panel);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--texto);
+}
+
+.contenedor {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tarjeta {
+    width: 100%;
+    max-width: 420px;
+    background: var(--blanco);
+    padding: 34px 32px 28px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    height: 32px;
+    margin-bottom: 10px;
+}
+
+.logo span {
+    width: 6px;
+    background: var(--azul);
+    border-radius: 2px;
+}
+
+.logo span:nth-child(1) { height: 12px; }
+.logo span:nth-child(2) { height: 21px; }
+.logo span:nth-child(3) { height: 30px; }
+
+h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--texto);
+    letter-spacing: -0.02em;
+}
+
+.descripcion {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    margin: 6px 0 22px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    text-align: left;
+}
+
+.grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    font-size: 13px;
+    color: #334155;
+    font-weight: 500;
+}
+
+input, select {
+    width: 100%;
+    height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background: var(--blanco);
+    color: var(--texto);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus, select:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.password {
+    position: relative;
+}
+
+.password input {
+    padding-right: 40px;
+}
+
+.ver {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.ver:hover {
+    color: var(--texto);
+    background: #f1f5f9;
+}
+
+.crear {
+    width: 100%;
+    height: 42px;
+    margin-top: 6px;
+    background: var(--azul);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.crear:hover {
+    background: var(--azul-hover);
+}
+
+.pie {
+    font-size: 13px;
+    color: var(--texto-secundario);
+    margin: 20px 0 0;
+}
+
+.pie a {
+    color: var(--azul);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.pie a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    display: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 13px;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .tarjeta {
+        padding: 28px 20px 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="tarjeta">
+
+        <div class="logo">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <h1>Mazcontrol</h1>
+
+        <p class="descripcion">
+            Crea tu cuenta y controla tu negocio
+        </p>
+
+        <!--
+        CONEXIÓN CON TIDB:
+        Registrar usuario en tabla usuarios.
+        Registrar negocio en tabla negocios.
+        Relacionar usuario con negocio.
+        -->
+        <form id="registroForm"
+              action="/api/auth/registro"
+              method="POST">
+
+            <div class="grupo">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre"
+                       name="nombre"
+                       placeholder="Nombre completo"
+                       required>
+            </div>
+
+            <div class="grupo">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo"
+                       name="correo"
+                       placeholder="nombre@correo.com"
+                       required>
+            </div>
+
+            <div class="grupo">
+                <label for="negocio">Nombre del negocio</label>
+                <input type="text" id="negocio"
+                       name="negocio"
+                       placeholder="Nombre de tu negocio"
+                       required>
+            </div>
+
+            <div class="grupo">
+                <label for="giro">Giro del negocio</label>
+                <select id="giro" name="giro" required>
+                    <option value="" disabled selected>
+                        Selecciona un giro
+                    </option>
+                    <option value="Papelería">Papelería</option>
+                    <option value="Cafetería">Cafetería</option>
+                    <option value="Taller">Taller</option>
+                    <option value="Estética">Estética</option>
+                    <option value="Abarrotes">Abarrotes</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="grupo">
+                <label for="password">Contraseña</label>
+                <div class="password">
+                    <input type="password" id="password"
+                           name="password"
+                           placeholder="Crea una contraseña"
+                           minlength="8" required>
+                    <button type="button" class="ver"
+                            onclick="verPassword('password')"
+                            aria-label="Mostrar contraseña">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grupo">
+                <label for="confirmar">Confirmar contraseña</label>
+                <div class="password">
+                    <input type="password" id="confirmar"
+                           name="confirmarPassword"
+                           placeholder="Confirma tu contraseña"
+                           minlength="8" required>
+                    <button type="button" class="ver"
+                            onclick="verPassword('confirmar')"
+                            aria-label="Mostrar confirmación">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p class="error" id="error">
+                Las contraseñas no coinciden.
+            </p>
+
+            <button type="submit" class="crear">
+                Crear cuenta
+            </button>
+
+        </form>
+
+        <p class="pie">
+            ¿Ya tienes una cuenta?
+            <a href="login.html">Inicia sesión</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+// Mostrar u ocultar contraseña
+function verPassword(id) {
+    const campo = document.getElementById(id);
+
+    campo.type = campo.type === "password"
+        ? "text"
+        : "password";
+}
+
+// Validar que las contraseñas coincidan
+document.getElementById("registroForm")
+.addEventListener("submit", function(e) {
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmar =
+        document.getElementById("confirmar").value;
+
+    const error =
+        document.getElementById("error");
+
+    if (password !== confirmar) {
+        e.preventDefault();
+        error.style.display = "block";
+    } else {
+        error.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
