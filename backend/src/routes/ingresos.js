@@ -52,6 +52,7 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
+// POST /api/ingresos/venta -> Registra venta de mercancía y actualiza stock
 router.post('/venta', auth, async (req, res) => {
   const { monto, fecha, categoriaId = null, concepto = 'Venta de mercancía', items } = req.body;
   const negocioId = req.usuario.negocioId;
