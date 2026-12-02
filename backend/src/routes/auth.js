@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+=======
 // const router = require('express').Router();
 // const bcrypt = require('bcrypt');
 // const jwt = require('jsonwebtoken');
@@ -185,6 +187,7 @@
 
 // module.exports = router;
 
+>>>>>>> main
 const router = require('express').Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -211,7 +214,10 @@ router.post('/registro', async (req, res) => {
     return res.status(400).json({ error: 'Faltan datos' });
   }
 
+<<<<<<< HEAD
+=======
   // 1. Buscar plantilla en MongoDB (con respaldo si Mongo no responde)
+>>>>>>> main
   let plantilla = null;
   try {
     if (mongoose.connection.readyState === 1) {
@@ -241,7 +247,10 @@ router.post('/registro', async (req, res) => {
       [usuarioId, negocioId, nombre, correo, hash]
     );
 
+<<<<<<< HEAD
+=======
     // Crear categorías de la plantilla en TiDB
+>>>>>>> main
     for (const cat of datosPlantilla.categorias) {
       await conn.query(
         'INSERT INTO categorias (id, negocio_id, nombre, tipo) VALUES (?, ?, ?, ?)',
@@ -249,7 +258,10 @@ router.post('/registro', async (req, res) => {
       );
     }
 
+<<<<<<< HEAD
+=======
     // Crear productos iniciales de la plantilla en TiDB y sus campos extra en MongoDB
+>>>>>>> main
     const extrasParaMongo = [];
     for (const prod of datosPlantilla.productos) {
       const productoId = randomUUID();
