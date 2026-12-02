@@ -25,6 +25,11 @@ app.use('/api/tickets', require('./routes/tickets'));
 //conectarMongo().catch(() => console.log('MongoDB no disponible'));
 conectarMongo().catch((err) => console.log('Error MongoDB:', err.message));
 const PORT = process.env.PORT || 3000;
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/categorias', require('./routes/categorias'));
+app.use('/api/gastos', require('./routes/gastos'));
+app.use('/api/ingresos', require('./routes/ingresos'));
+app.use('/api/movimientos', require('./routes/movimientos'));
 app.listen(PORT, () => {
   console.log('Servidor en http://localhost:' + PORT);
 });
