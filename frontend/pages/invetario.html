@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mazcontrol - Inventario</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #2563eb;
+      --azul-claro: #3b82f6;
+      --rojo: #ef4444;
+      --oscuro: #0b1a2e;
+      --texto: #0f172a;
+      --gris: #64748b;
+      --gris-claro: #94a3b8;
+      --borde: #e2e8f0;
+      --fondo: #f4f6fa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .app { display: flex; min-height: 100vh; }
+
+    /* ========== BARRA LATERAL ========== */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 15px 18px;
+      background: var(--oscuro);
+      color: #cbd5e1;
+      overflow-y: auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 7px;
+      margin-bottom: 28px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .logo svg { width: 28px; height: 24px; fill: var(--azul-claro); }
+
+    .menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: background .2s, color .2s;
+    }
+
+    .menu a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+    .menu a.activo { background: var(--azul); color: #fff; font-weight: 500; }
+
+    .icono {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sidebar-pie {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    /* ========== CONTENIDO ========== */
+    .contenido {
+      flex: 1;
+      min-width: 0;
+      max-width: 1170px;
+      padding: 36px 32px 32px;
+    }
+
+    .encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .encabezado h1 { font-size: 24px; line-height: 1.3; }
+    .encabezado p { font-size: 13px; color: var(--gris); margin-top: 2px; }
+
+    .acciones { display: flex; align-items: center; gap: 12px; }
+
+    .giro,
+    .campana {
+      height: 40px;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+    }
+
+    .giro {
+      display: flex;
+      align-items: center;
+      width: 224px;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+
+    .giro span { margin-left: 4px; }
+
+    .campana {
+      position: relative;
+      width: 36px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .campana::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rojo);
+    }
+
+    /* ========== TÍTULO DE SECCIÓN ========== */
+    .seccion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .seccion h2 { font-size: 20px; }
+
+    .nuevo {
+      height: 40px;
+      padding: 0 18px;
+      background: var(--azul);
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .nuevo:hover { background: #1d4ed8; }
+
+    /* ========== INDICADORES ========== */
+    .indicadores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .indicador,
+    .tabla-contenedor {
+      background: #fff;
+      border: 1px solid #eef1f6;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+    }
+
+    .indicador {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 74px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .indicador .icono-caja {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border: 1px solid;
+      border-radius: 8px;
+    }
+
+    .icono-caja.productos { background: #f8fafc; border-color: var(--borde); }
+    .icono-caja.resurtir  { background: #fefce8; border-color: #fef08a; color: #d97706; }
+    .icono-caja.margen    { background: #ecfdf5; border-color: #a7f3d0; color: #059669; }
+
+    .margen-texto { font-size: 12px; }
+    .margen-texto p { margin-top: 2px; font-weight: 400; color: #475569; }
+
+    .positivo { font-weight: 600; color: #059669; }
+
+    /* ========== TABLA ========== */
+    .tabla-contenedor { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    th, td { padding: 0 8px; white-space: nowrap; }
+    th:first-child, td:first-child { padding-left: 20px; }
+    th:last-child, td:last-child { padding-right: 20px; text-align: right; }
+
+    th {
+      height: 53px;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    td { height: 54px; border-top: 1px solid #f1f5f9; }
+
+    td.producto { font-size: 14px; font-weight: 500; }
+    td.datos { color: var(--gris); }
+    td.stock { font-weight: 500; }
+
+    .estado {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Usar una de estas clases según el stock */
+    .estado.critico { background: var(--rojo); color: #fff; }
+    .estado.optimo  { background: #10b981; color: #fff; }
+    .estado.pronto  { background: #facc15; color: #422006; }
+
+    .accion {
+      padding: 4px;
+      background: none;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .accion:hover { background: #f1f5f9; }
+
+    /* ========== RESPONSIVO ========== */
+    @media (max-width: 1000px) {
+      .indicadores { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    @media (max-width: 720px) {
+      .app { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .menu { flex-direction: row; flex-wrap: wrap; }
+      .sidebar-pie { margin-top: 14px; }
+      .contenido { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Iconos reutilizables -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-dinero" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15 9c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2.2 0 3 6 1.5 6 4.6 0 1.4-1.3 2.2-3 2.2-1.5 0-2.7-.6-3.200-1.700M12 5.500v2M12 16.500v2"/></symbol>
+    <symbol id="i-inventario" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol>
+    <symbol id="i-historial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.500V12l3.500 2"/></symbol>
+    <symbol id="i-categorias" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-presupuestos" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-reportes" viewBox="0 0 24 24"><path d="M3 21h18M4 21v-8h4v8M10 21V4h4v17M16 21V9h4v12"/></symbol>
+    <symbol id="i-config" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10.300 2h3.400l.5 2.700 1.800.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.800 2.100.4v3.400l-2.100.5-.8 1.800 1.600 2.300-2.400 2.400-2.300-1.600-1.800.8-.5 2.100h-3.400l-.4-2.100-1.800-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.800L2 14.200v-3.400l2.700-.5.8-1.800-1.600-2.300 2.400-2.400L8.600 5.400l1.300-.7z"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- ========== BARRA LATERAL ========== -->
+    <aside class="sidebar">
+      <div class="logo">
+        <svg viewBox="0 0 28 24" aria-hidden="true">
+          <rect x="1" y="12" width="6" height="12" rx="1"/>
+          <rect x="11" y="6" width="6" height="18" rx="1"/>
+          <rect x="21" y="0" width="6" height="24" rx="1"/>
+        </svg>
+        Mazcontrol
+      </div>
+
+      <nav>
+        <ul class="menu">
+          <li><a href="mazcontrol-inicio.html"><svg class="icono"><use href="#i-inicio"/></svg>Inicio</a></li>
+          <li><a href="mazcontrol-registrar-gasto.html"><svg class="icono"><use href="#i-dinero"/></svg>Registrar gasto</a></li>
+          <li><a href="#"><svg class="icono"><use href="#i-dinero"/></svg>Registrar ingreso</a></li>
+          <li><a href="mazcontrol-inventario.html" class="activo"><svg class="icono"><use href="#i-inventario"/></svg>Inventario</a></li>
+          <li><a href="#"><svg class="icono"><use href="#i-historial"/></svg>Historial</a></li>
+          <li><a href="#"><svg class="icono"><use href="#i-categorias"/></svg>Categorías</a></li>
+          <li><a href="#"><svg class="icono"><use href="#i-presupuestos"/></svg>Presupuestos</a></li>
+          <li><a href="#"><svg class="icono"><use href="#i-reportes"/></svg>Reportes</a></li>
+          <li><a href="#"><svg class="icono"><use href="#i-config"/></svg>Configuración</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-pie">
+        <ul class="menu">
+          <li><a href="#"><svg class="icono"><use href="#i-salir"/></svg>Cerrar sesión</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <!-- Los elementos con id o data-campo se llenarán con datos del backend -->
+    <main class="contenido">
+
+      <header class="encabezado">
+        <div>
+          <h1>Hola, <span id="usuario-nombre">Usuario</span> 👋</h1>
+          <p>Resumen de tu negocio</p>
+        </div>
+        <div class="acciones">
+          <div class="giro">Giro: <span id="negocio-giro">Tipo de negocio</span></div>
+          <button type="button" class="campana" aria-label="Notificaciones">🔔</button>
+        </div>
+      </header>
+
+      <div class="seccion">
+        <h2>Inventario conectado</h2>
+        <button type="button" class="nuevo" id="btn-nuevo-producto">+ Nuevo producto</button>
+      </div>
+
+      <section class="indicadores">
+        <article class="indicador">
+          <span class="icono-caja productos">📦</span>
+          <span>Total productos: <span id="total-productos">0</span></span>
+        </article>
+        <article class="indicador">
+          <span class="icono-caja resurtir">⚠</span>
+          <span>Por resurtir: <span id="total-resurtir">0</span></span>
+        </article>
+        <article class="indicador">
+          <span class="icono-caja margen">$↑</span>
+          <div class="margen-texto">
+            Mayor margen:
+            <p><span id="margen-producto">Nombre del producto</span> <span class="positivo" id="margen-porcentaje">+0%</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%">Producto</th>
+              <th style="width: 19%">Datos del giro</th>
+              <th style="width: 8%">Unidad</th>
+              <th style="width: 13%">Stock / Mínimo</th>
+              <th style="width: 14%">Ganancia real</th>
+              <th style="width: 17%">Estado</th>
+              <th style="width: 9%">Acciones</th>
+            </tr>
+          </thead>
+          <!-- Cada <tr> es un producto: repetir por cada registro -->
+          <tbody id="tabla-productos">
+              <tr data-producto-id="1">
+                <td class="producto" data-campo="nombre">Producto 1</td>
+                <td class="datos" data-campo="datos-giro">Marca, característica</td>
+                <td data-campo="unidad">Pieza</td>
+                <td class="stock" data-campo="stock">0 / 0 pzas</td>
+                <td class="positivo" data-campo="ganancia">+$0.00 (0%)</td>
+                <td><span class="estado critico" data-campo="estado">Quedan 0 días</span></td>
+                <td>
+                  <button type="button" class="accion" data-accion="editar" aria-label="Editar producto">✏️</button>
+                  <button type="button" class="accion" data-accion="eliminar" aria-label="Eliminar producto">🗑️</button>
+                </td>
+              </tr>
+              <tr data-producto-id="2">
+                <td class="producto" data-campo="nombre">Producto 2</td>
+                <td class="datos" data-campo="datos-giro">Marca, característica</td>
+                <td data-campo="unidad">Pieza</td>
+                <td class="stock" data-campo="stock">0 / 0 pzas</td>
+                <td class="positivo" data-campo="ganancia">+$0.00 (0%)</td>
+                <td><span class="estado optimo" data-campo="estado">Óptimo</span></td>
+                <td>
+                  <button type="button" class="accion" data-accion="editar" aria-label="Editar producto">✏️</button>
+                  <button type="button" class="accion" data-accion="eliminar" aria-label="Eliminar producto">🗑️</button>
+                </td>
+              </tr>
+              <tr data-producto-id="3">
+                <td class="producto" data-campo="nombre">Producto 3</td>
+                <td class="datos" data-campo="datos-giro">Marca, característica</td>
+                <td data-campo="unidad">Caja</td>
+                <td class="stock" data-campo="stock">0 / 0 cajas</td>
+                <td class="positivo" data-campo="ganancia">+$0.00 (0%)</td>
+                <td><span class="estado pronto" data-campo="estado">Resurtir pronto</span></td>
+                <td>
+                  <button type="button" class="accion" data-accion="editar" aria-label="Editar producto">✏️</button>
+                  <button type="button" class="accion" data-accion="eliminar" aria-label="Eliminar producto">🗑️</button>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
