@@ -2,6 +2,7 @@ const router = require('express').Router();
 const { randomUUID } = require('crypto');
 const pool = require('../config/tidb');
 const auth = require('../middleware/auth');
+const ProductoExtra = require('../models/ProductoExtra');
 
 // Listar productos activos del negocio
 router.get('/', auth, async (req, res) => {
@@ -18,7 +19,7 @@ router.get('/', auth, async (req, res) => {
 
 // Crear un producto
 router.post('/', auth, async (req, res) => {
-  const { nombre, unidad = 'pieza', costo = 0, precio_venta = 0, stock_actual = 0, stock_minimo = 0, categoriaId = null } = req.body;
+  const { nombre, unidad = 'pieza', costo = 0, precio_venta = 0, stock_actual = 0, stock_minimo = 0, categoriaId = null, campos } = req.body;
 
   if (!nombre) {
     return res.status(400).json({ error: 'El nombre del producto es obligatorio' });
@@ -32,6 +33,15 @@ router.post('/', auth, async (req, res) => {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, req.usuario.negocioId, categoriaId, nombre, unidad, costo, precio_venta, stock_actual, stock_minimo]
     );
+
+    if (campos) {
+      await ProductoExtra.findOneAndUpdate(
+        { productoId: id, negocioId: req.usuario.negocioId },
+        { productoId: id, negocioId: req.usuario.negocioId, campos },
+        { upsert: true, new: true }
+      ).catch(() => {});
+    }
+
     res.status(201).json({ id, mensaje: 'Producto creado' });
   } catch (e) {
     res.status(500).json({ error: 'No se pudo crear el producto' });
@@ -40,7 +50,7 @@ router.post('/', auth, async (req, res) => {
 
 // Editar un producto
 router.put('/:id', auth, async (req, res) => {
-  const { nombre, unidad, costo, precio_venta, stock_minimo, categoriaId } = req.body;
+  const { nombre, unidad, costo, precio_venta, stock_minimo, categoriaId, campos } = req.body;
 
   try {
     const [resultado] = await pool.query(
@@ -53,6 +63,15 @@ router.put('/:id', auth, async (req, res) => {
     if (resultado.affectedRows === 0) {
       return res.status(404).json({ error: 'Producto no encontrado' });
     }
+
+    if (campos) {
+      await ProductoExtra.findOneAndUpdate(
+        { productoId: req.params.id, negocioId: req.usuario.negocioId },
+        { productoId: req.params.id, negocioId: req.usuario.negocioId, campos },
+        { upsert: true, new: true }
+      ).catch(() => {});
+    }
+
     res.json({ mensaje: 'Producto actualizado' });
   } catch (e) {
     res.status(500).json({ error: 'No se pudo actualizar el producto' });
@@ -77,15 +96,3 @@ router.delete('/:id', auth, async (req, res) => {
 });
 
 module.exports = router;
-
-const ProductoExtra = require('../models/ProductoExtra');
-
-// Al crear (POST /api/productos) o editar (PUT /api/productos/:id):
-if (req.body.campos) {
-  await ProductoExtra.findOneAndUpdate(
-    { productoId, negocioId: req.negocioId },
-    { productoId, negocioId: req.negocioId, campos: req.body.campos },
-    { upsert: true, new: true }
-  );
-}
-
