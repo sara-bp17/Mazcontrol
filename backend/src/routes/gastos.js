@@ -52,6 +52,7 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
+
 router.post('/compra', auth, async (req, res) => {
   const { monto, fecha, categoriaId = null, concepto = 'Compra de mercancía', items } = req.body;
   const negocioId = req.usuario.negocioId;
