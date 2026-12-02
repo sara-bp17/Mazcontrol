@@ -32,4 +32,5 @@ app.use('/api/ingresos', require('./routes/ingresos'));
 app.use('/api/movimientos', require('./routes/movimientos'));
 app.listen(PORT, () => {
   console.log('Servidor en http://localhost:' + PORT);
+  
 });
