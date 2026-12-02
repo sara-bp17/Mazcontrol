@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mazcontrol - Reportes</title>
+  <!-- Cuando Javier suba styles.css, descomenta esta línea si deseas compartir estilos globales: -->
+  <!-- <link rel="stylesheet" href="../css/styles.css" /> -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar izquierda */
+    .sidebar {
+      width: 220px;
+      background-color: #0f172a;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 14px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 0 10px 28px;
+    }
+
+    .logo-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .logo-bars span {
+      width: 4px;
+      background-color: #3b82f6;
+      border-radius: 2px;
+    }
+
+    .logo-bars span:nth-child(1) { height: 8px; }
+    .logo-bars span:nth-child(2) { height: 13px; }
+    .logo-bars span:nth-child(3) { height: 18px; }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+    }
+
+    .nav-item.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+      border-radius: 8px;
+      transition: color 0.15s;
+    }
+
+    .logout-btn:hover {
+      color: #ffffff;
+    }
+
+    /* Contenido principal */
+    .main-content {
+      flex: 1;
+      padding: 24px 36px;
+      overflow-x: hidden;
+    }
+
+    /* Barra superior derecha */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .giro-badge {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      color: #475569;
+      min-width: 170px;
+    }
+
+    .notif-btn {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #d97706;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 6px;
+      height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+    }
+
+    /* Encabezado y filtros */
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .period-filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      color: #475569;
+      transition: all 0.15s;
+    }
+
+    .filter-pill:hover {
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .filter-pill.active {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Grid de gráficas */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Leyenda superior gráfica líneas */
+    .line-legend {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line {
+      width: 14px;
+      height: 2.5px;
+      border-radius: 2px;
+    }
+
+    .line-chart-wrapper {
+      position: relative;
+      height: 220px;
+      width: 100%;
+    }
+
+    /* Tarjeta derecha: Dona */
+    .card-title-center {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .doughnut-wrapper {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 20px;
+    }
+
+    .category-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .category-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .category-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .category-percent {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (max-width: 900px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra lateral -->
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-bars">
+          <span></span><span></span><span></span>
+        </div>
+        <span>Mazcontrol</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="inicio.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Inicio
+        </a>
+        <a href="registrar-gasto.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><polyline points="8 12 12 16 16 12"/></svg>
+          Registrar gasto
+        </a>
+        <a href="registrar-ingreso.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="8"/><polyline points="8 12 12 8 16 12"/></svg>
+          Registrar ingreso
+        </a>
+        <a href="inventario.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Inventario
+        </a>
+        <a href="historial.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Historial
+        </a>
+        <a href="categorias.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Categorías
+        </a>
+        <a href="presupuestos.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Presupuestos
+        </a>
+        <a href="reportes.html" class="nav-item active">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reportes
+        </a>
+        <a href="configuracion.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Configuración
+        </a>
+      </nav>
+    </div>
+
+    <a href="login.html" class="logout-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Cerrar sesión
+    </a>
+  </aside>
+
+  <!-- Área principal -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="giro-badge" id="giroNegocio">Giro: Papelería</div>
+      <button class="notif-btn" title="Notificaciones">
+        🔔
+        <span class="notif-dot"></span>
+      </button>
+    </div>
+
+    <h1 class="page-title">Reportes</h1>
+
+    <div class="period-filters" id="filtrosPeriodo">
+      <button class="filter-pill active" data-periodo="mensual">Mensual</button>
+      <button class="filter-pill" data-periodo="trimestral">Trimestral</button>
+      <button class="filter-pill" data-periodo="anual">Anual</button>
+    </div>
+
+    <div class="charts-grid">
+      <!-- Gráfica de líneas curvas -->
+      <section class="card">
+        <div class="line-legend">
+          <div class="legend-item" style="color: #2563eb;">
+            <span class="legend-line" style="background: #2563eb;"></span>
+            <span>Ingresos</span>
+          </div>
+          <div class="legend-item" style="color: #ef4444;">
+            <span class="legend-line" style="background: #ef4444;"></span>
+            <span>Gastos</span>
+          </div>
+        </div>
+        <div class="line-chart-wrapper">
+          <canvas id="graficaLineas"></canvas>
+        </div>
+      </section>
+
+      <!-- Gráfica de dona y porcentajes -->
+      <section class="card">
+        <h2 class="card-title-center">Gastos por categoría</h2>
+        <div class="doughnut-wrapper">
+          <canvas id="graficaDona"></canvas>
+        </div>
+        <ul class="category-list" id="listaCategorias"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Cuando Javier suba api.js, descomenta esta línea: -->
+  <!-- <script src="../js/api.js"></script> -->
+  <script>
+    // Datos de prueba idénticos al mockup de Figma por período
+    const datosPorPeriodo = {
+      mensual: {
+        etiquetas: ['May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct'],
+        ingresos: [12500, 14200, 15000, 13400, 12800, 17800],
+        gastos:   [7200,  8900,  8300,  7100,  6900,  11200],
+        categorias: [
+          { nombre: 'Renta',     porcentaje: 35, color: '#2563eb' },
+          { nombre: 'Mercancía', porcentaje: 30, color: '#facc15' },
+          { nombre: 'Servicios', porcentaje: 20, color: '#f97316' },
+          { nombre: 'Otros',     porcentaje: 15, color: '#22c55e' }
+        ]
+      },
+      trimestral: {
+        etiquetas: ['Q1', 'Q2', 'Q3', 'Q4'],
+        ingresos: [38000, 41700, 41200, 49500],
+        gastos:   [22500, 24400, 22300, 28100],
+        categorias: [
+          { nombre: 'Mercancía', porcentaje: 40, color: '#facc15' },
+          { nombre: 'Renta',     porcentaje: 32, color: '#2563eb' },
+          { nombre: 'Servicios', porcentaje: 18, color: '#f97316' },
+          { nombre: 'Otros',     porcentaje: 10, color: '#22c55e' }
+        ]
+      },
+      anual: {
+        etiquetas: ['2023', '2024', '2025', '2026'],
+        ingresos: [142000, 168000, 189000, 215000],
+        gastos:   [98000,  112000, 121000, 134000],
+        categorias: [
+          { nombre: 'Mercancía', porcentaje: 38, color: '#facc15' },
+          { nombre: 'Renta',     porcentaje: 34, color: '#2563eb' },
+          { nombre: 'Servicios', porcentaje: 16, color: '#f97316' },
+          { nombre: 'Otros',     porcentaje: 12, color: '#22c55e' }
+        ]
+      }
+    };
+
+    let chartLineas = null;
+    let chartDona = null;
+
+    function renderizarReportes(periodo) {
+      const datos = datosPorPeriodo[periodo];
+
+      // 1. Gráfica de líneas curvas (Ingresos vs Gastos)
+      if (chartLineas) chartLineas.destroy();
+      chartLineas = new Chart(document.getElementById('graficaLineas'), {
+        type: 'line',
+        data: {
+          labels: datos.etiquetas,
+          datasets: [
+            {
+              label: 'Ingresos',
+              data: datos.ingresos,
+              borderColor: '#2563eb',
+              borderWidth: 2.5,
+              tension: 0.42,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              fill: false
+            },
+            {
+              label: 'Gastos',
+              data: datos.gastos,
+              borderColor: '#ef4444',
+              borderWidth: 2.5,
+              tension: 0.42,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.y.toLocaleString('es-MX')}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: '#94a3b8', font: { size: 11 } }
+            },
+            y: {
+              display: false,
+              suggestedMin: 3000
+            }
+          }
+        }
+      });
+
+      // 2. Gráfica de dona
+      if (chartDona) chartDona.destroy();
+      chartDona = new Chart(document.getElementById('graficaDona'), {
+        type: 'doughnut',
+        data: {
+          labels: datos.categorias.map(c => c.nombre),
+          datasets: [{
+            data: datos.categorias.map(c => c.porcentaje),
+            backgroundColor: datos.categorias.map(c => c.color),
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.label}: ${ctx.parsed}%`
+              }
+            }
+          }
+        }
+      });
+
+      // 3. Lista inferior con puntos de color y porcentajes
+      const lista = document.getElementById('listaCategorias');
+      lista.innerHTML = datos.categorias.map(cat => `
+        <li class="category-row">
+          <span class="category-label">
+            <span class="category-dot" style="background: ${cat.color};"></span>
+            <span>${cat.nombre}</span>
+          </span>
+          <span class="category-percent">${cat.porcentaje}%</span>
+        </li>
+      `).join('');
+    }
+
+    // Eventos de los botones Mensual / Trimestral / Anual
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderizarReportes(btn.dataset.periodo);
+      });
+    });
+
+    // Carga inicial en Mensual
+    renderizarReportes('mensual');
+  </script>
+</body>
+</html>
