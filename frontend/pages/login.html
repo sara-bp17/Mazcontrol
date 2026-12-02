@@ -304,11 +304,26 @@
     </section>
   </main>
 
+<script src="../js/api.js"></script>
   <script>
-    /* Mostrar u ocultar la contraseña */
+    const formLogin = document.getElementById("formLogin");
+    const campoCorreo = document.getElementById("correo");
     const campoPassword = document.getElementById("password");
     const btnMostrarPassword = document.getElementById("btnMostrarPassword");
+    const mensajeError = document.getElementById("mensajeError");
+    const btnSubmit = formLogin.querySelector('button[type="submit"]');
 
+    function mostrarError(texto) {
+      mensajeError.textContent = texto;
+      mensajeError.style.display = "block";
+    }
+
+    function ocultarError() {
+      mensajeError.textContent = "";
+      mensajeError.style.display = "none";
+    }
+
+    /* Mostrar u ocultar la contraseña */
     btnMostrarPassword.addEventListener("click", function () {
       const estaOculta = campoPassword.type === "password";
       campoPassword.type = estaOculta ? "text" : "password";
@@ -317,6 +332,44 @@
         "aria-label",
         estaOculta ? "Ocultar contraseña" : "Mostrar contraseña"
       );
+    });
+
+    /* Enviar credenciales al backend */
+    formLogin.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      ocultarError();
+
+      const correo = campoCorreo.value.trim();
+      const contrasena = campoPassword.value;
+
+      if (!correo || !contrasena) {
+        mostrarError("Ingresa tu correo y contraseña.");
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Iniciando sesión...";
+
+      try {
+        const datos = await llamarApi(
+          "/auth/login",
+          "POST",
+          { correo, contrasena },
+          { redirigirEn401: false, mostrarError: false }
+        );
+
+        if (!datos.token) {
+          throw new Error("No se recibió el token de sesión.");
+        }
+
+        guardarSesion(datos);
+        window.location.href = "inicio.html";
+      } catch (err) {
+        mostrarError(err.message || "Correo o contraseña incorrectos.");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Iniciar sesión";
+      }
     });
   </script>
 </body>
