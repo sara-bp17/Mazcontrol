@@ -32,7 +32,9 @@ app.use('/api/categorias', require('./routes/categorias'));
 app.use('/api/gastos', require('./routes/gastos'));
 app.use('/api/ingresos', require('./routes/ingresos'));
 app.use('/api/movimientos', require('./routes/movimientos'));
+const { iniciarReintentoMongo } = require('./services/reintentoMongo');
+iniciarReintentoMongo();
 app.listen(PORT, () => {
   console.log('Servidor en http://localhost:' + PORT);
-  
+
 });
