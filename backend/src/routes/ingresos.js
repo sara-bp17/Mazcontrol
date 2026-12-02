@@ -52,4 +52,70 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
+// POST /api/ingresos/venta -> Registra venta de mercancía y actualiza stock
+router.post('/venta', auth, async (req, res) => {
+  const { monto, fecha, categoriaId = null, concepto = 'Venta de mercancía', items } = req.body;
+  const negocioId = req.usuario.negocioId;
+
+  if (!monto || monto <= 0 || !fecha || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'Monto, fecha e items son obligatorios' });
+  }
+
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+
+    const ingresoId = randomUUID();
+    await conn.query(
+      'INSERT INTO ingresos (id, negocio_id, categoria_id, monto, fecha, concepto) VALUES (?, ?, ?, ?, ?, ?)',
+      [ingresoId, negocioId, categoriaId, monto, fecha, concepto]
+    );
+
+    for (const item of items) {
+      if (!item.productoId || !item.cantidad || item.cantidad <= 0) {
+        await conn.rollback();
+        return res.status(400).json({ error: 'Cantidad o producto inválido' });
+      }
+
+      // Verificar stock con bloqueo de fila
+      const [filas] = await conn.query(
+        'SELECT stock_actual FROM productos WHERE id = ? AND negocio_id = ? AND activo = TRUE FOR UPDATE',
+        [item.productoId, negocioId]
+      );
+
+      if (filas.length === 0) {
+        await conn.rollback();
+        return res.status(404).json({ error: 'Producto no encontrado' });
+      }
+
+      if (Number(filas[0].stock_actual) < Number(item.cantidad)) {
+        await conn.rollback();
+        return res.status(400).json({ error: 'Stock insuficiente' });
+      }
+
+      // Restar stock
+      await conn.query(
+        'UPDATE productos SET stock_actual = stock_actual - ? WHERE id = ? AND negocio_id = ?',
+        [item.cantidad, item.productoId, negocioId]
+      );
+
+      // Registrar movimiento de salida
+      await conn.query(
+        `INSERT INTO movimientos_inventario 
+         (id, negocio_id, producto_id, tipo, cantidad, fecha, ingreso_id) 
+         VALUES (?, ?, ?, 'salida', ?, ?, ?)`,
+        [randomUUID(), negocioId, item.productoId, item.cantidad, fecha, ingresoId]
+      );
+    }
+
+    await conn.commit();
+    res.status(201).json({ id: ingresoId, mensaje: 'Venta registrada y stock actualizado' });
+  } catch (e) {
+    await conn.rollback();
+    res.status(500).json({ error: 'La transacción no se completó. No se registró ningún cambio.' });
+  } finally {
+    conn.release();
+  }
+});
+
 module.exports = router;
