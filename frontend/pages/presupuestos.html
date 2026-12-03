@@ -9,26 +9,57 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
+
   :root {
     --navy: #0a192f;
     --navy-hover: #132847;
     --nav-text: #94a3b8;
     --blue: #2563eb;
+    --blue-hover: #1d4ed8;
+    --amber: #f59e0b;
+    --red: #ef4444;
     --page: #f5f7fb;
     --white: #ffffff;
     --text: #0f172a;
     --muted: #64748b;
+    --cat-amt-text: #334155;
     --border: #e2e8f0;
+    --row-border: #e8edf5;
+    --back-hover: #e2e8f0;
+    --notif-hover: #f8fafc;
+    --summary-bg: #eff6ff;
+    --summary-border: #dbeafe;
+    --summary-icon-bg: #dbeafe;
+    --track-bg: #f1f5f9;
+    --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
   }
+
+  body.dark-mode {
+    --page: #0b1220;
+    --white: #111827;
+    --text: #f9fafb;
+    --muted: #94a3b8;
+    --cat-amt-text: #e2e8f0;
+    --border: #1f2937;
+    --row-border: #1f2937;
+    --back-hover: #1e293b;
+    --notif-hover: #182234;
+    --summary-bg: rgba(37, 99, 235, 0.14);
+    --summary-border: rgba(59, 130, 246, 0.32);
+    --summary-icon-bg: rgba(59, 130, 246, 0.22);
+    --track-bg: #1e293b;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
   html, body {
     margin: 0;
     min-height: 100vh;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: var(--text);
     background: var(--page);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Contenedor general a pantalla completa */
   .app {
     width: 100%;
     min-height: 100vh;
@@ -36,16 +67,19 @@
     background: var(--page);
   }
 
-  /* Menú lateral igual a Reportes */
   .sidebar {
     width: 235px;
     flex: 0 0 235px;
     min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
     padding: 24px 14px 20px;
     display: flex;
     flex-direction: column;
     background: var(--navy);
     color: var(--nav-text);
+    overflow-y: auto;
   }
   .brand {
     display: flex;
@@ -111,6 +145,7 @@
   .logout {
     margin-top: auto;
     padding: 16px 14px 4px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
   }
   .logout a {
     display: flex;
@@ -126,7 +161,6 @@
     color: #fff;
   }
 
-  /* Área principal */
   .main {
     min-width: 0;
     flex: 1;
@@ -145,13 +179,14 @@
     padding: 0 14px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff;
-    color: #334155;
+    background: var(--white);
+    color: var(--cat-amt-text);
     font-family: inherit;
     font-size: 13px;
     font-weight: 500;
     outline: none;
     cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .notification {
     width: 38px;
@@ -160,19 +195,28 @@
     place-items: center;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff;
+    background: var(--white);
     color: #f59e0b;
     cursor: pointer;
-    transition: background .15s ease;
+    transition: background .15s ease, border-color .15s ease;
   }
   .notification:hover {
-    background: #f8fafc;
+    background: var(--notif-hover);
+  }
+  .page-header-row {
+    width: 100%;
+    max-width: 1040px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px;
   }
   .page-title {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 0 0 22px;
+    margin: 0;
   }
   .back-link {
     width: 32px;
@@ -185,7 +229,7 @@
     transition: background .15s ease;
   }
   .back-link:hover {
-    background: #e2e8f0;
+    background: var(--back-hover);
   }
   h1 {
     margin: 0;
@@ -193,16 +237,32 @@
     font-weight: 700;
     letter-spacing: -0.02em;
   }
+  .btn-config-budget {
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .btn-config-budget:hover {
+    background: var(--blue-hover);
+  }
 
-  /* Resumen del presupuesto mensual */
   .budget-summary {
     width: 100%;
     max-width: 1040px;
     padding: 24px;
-    border: 1px solid #dbeafe;
+    border: 1px solid var(--summary-border);
     border-radius: 16px;
-    background: #eff6ff;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+    background: var(--summary-bg);
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .summary-top {
     display: flex;
@@ -217,7 +277,7 @@
     display: grid;
     place-items: center;
     border-radius: 12px;
-    background: #dbeafe;
+    background: var(--summary-icon-bg);
     color: var(--blue);
   }
   .summary-label {
@@ -238,13 +298,14 @@
     height: 10px;
     overflow: hidden;
     border-radius: 999px;
-    background: #dbeafe;
+    background: var(--summary-icon-bg);
   }
   .progress-fill {
     height: 100%;
-    width: 75%;
+    width: 0%;
     border-radius: inherit;
     background: var(--blue);
+    transition: width .25s ease, background-color .25s ease;
   }
   .summary-foot {
     margin: 12px 0 0;
@@ -253,7 +314,6 @@
     font-weight: 500;
   }
 
-  /* Presupuestos por categoría */
   .section-label {
     margin: 26px 0 14px;
     font-size: 16px;
@@ -269,10 +329,11 @@
   }
   .budget-row {
     padding: 18px 20px;
-    border: 1px solid #e8edf5;
+    border: 1px solid var(--row-border);
     border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+    background: var(--white);
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .budget-row-top {
     display: flex;
@@ -287,7 +348,7 @@
     font-weight: 600;
   }
   .category-amount {
-    color: #334155;
+    color: var(--cat-amt-text);
     font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
@@ -297,42 +358,96 @@
     height: 8px;
     overflow: hidden;
     border-radius: 999px;
-    background: #f1f5f9;
+    background: var(--track-bg);
   }
   .category-fill {
     height: 100%;
+    width: 0%;
     border-radius: inherit;
     background: var(--blue);
+    transition: width .25s ease, background-color .25s ease;
   }
+  .fill-warn { background: var(--amber); }
+  .fill-over { background: var(--red); }
 
-  /* Adaptación responsive */
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 420px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+  .modal h2 { margin: 0 0 16px; font-size: 18px; }
+  .modal-field { margin-bottom: 14px; }
+  .modal-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cat-amt-text);
+  }
+  .modal-field input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .modal-actions button {
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-cancel { background: var(--track-bg); color: var(--text); }
+  .btn-save { background: var(--blue); color: #fff; }
+
   @media (max-width: 768px) {
     .sidebar {
       width: 68px;
       flex-basis: 68px;
       padding: 20px 10px;
     }
-    .brand {
-      justify-content: center;
-      padding: 0 0 26px;
-    }
-    .brand-text, .nav-label, .logout-label {
-      display: none;
-    }
-    .nav a, .logout a {
-      justify-content: center;
-      padding: 10px;
-    }
-    .main {
-      padding: 20px 18px 32px;
-    }
+    .brand { justify-content: center; padding: 0 0 26px; }
+    .brand-text, .nav-label, .logout-label { display: none; }
+    .nav a, .logout a { justify-content: center; padding: 10px; }
+    .main { padding: 20px 18px 32px; }
   }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- MENÚ LATERAL -->
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -344,19 +459,19 @@
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
         <span class="nav-label">Inicio</span>
       </a>
-      <a href="registrar-gasto.html">
+      <a href="registrar_gasto.html">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
         <span class="nav-label">Registrar gasto</span>
       </a>
-      <a href="registrar-ingreso.html">
+      <a href="RegistrarIngreso.html">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
         <span class="nav-label">Registrar ingreso</span>
       </a>
-      <a href="inventario.html">
+      <a href="invetario.html">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
         <span class="nav-label">Inventario</span>
       </a>
-      <a href="historial.html">
+      <a href="Historial.html">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
         <span class="nav-label">Historial</span>
       </a>
@@ -379,7 +494,7 @@
     </nav>
 
     <div class="logout">
-      <a href="login.html">
+      <a href="login.html" id="btnLogout">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
         <span class="logout-label">Cerrar sesión</span>
       </a>
@@ -402,13 +517,16 @@
       </button>
     </header>
 
-    <div class="page-title">
-      <a class="back-link" href="inicio.html" aria-label="Volver a inicio">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m15 18-6-6 6-6"/>
-        </svg>
-      </a>
-      <h1>Presupuestos</h1>
+    <div class="page-header-row">
+      <div class="page-title">
+        <a class="back-link" href="inicio.html" aria-label="Volver a inicio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </a>
+        <h1>Presupuestos</h1>
+      </div>
+      <button type="button" class="btn-config-budget" id="btnEditarPresupuesto">Ajustar presupuestos</button>
     </div>
 
     <section class="budget-summary" aria-label="Resumen del presupuesto mensual">
@@ -424,48 +542,276 @@
           <p class="summary-amount" id="monthlyBudget">$15,000</p>
         </div>
       </div>
-      <div class="progress-track" aria-label="75 por ciento utilizado">
+      <div class="progress-track">
         <div class="progress-fill" id="monthlyProgress"></div>
       </div>
-      <p class="summary-foot" id="monthlySummary">$11,200 gastados • 75%</p>
+      <p class="summary-foot" id="monthlySummary">$0 gastados • 0%</p>
     </section>
 
     <h2 class="section-label">Por categoría</h2>
 
-    <section class="category-budgets" id="categoryBudgets" aria-label="Presupuestos por categoría">
-      <article class="budget-row">
-        <div class="budget-row-top">
-          <span class="category-name">🏠 Renta</span>
-          <span class="category-amount">$5,000 / $5,000</span>
-        </div>
-        <div class="category-track"><div class="category-fill" style="width:100%"></div></div>
-      </article>
-
-      <article class="budget-row">
-        <div class="budget-row-top">
-          <span class="category-name">🛒 Mercancía</span>
-          <span class="category-amount">$4,200 / $6,000</span>
-        </div>
-        <div class="category-track"><div class="category-fill" style="width:70%"></div></div>
-      </article>
-
-      <article class="budget-row">
-        <div class="budget-row-top">
-          <span class="category-name">🚗 Transporte</span>
-          <span class="category-amount">$1,000 / $2,000</span>
-        </div>
-        <div class="category-track"><div class="category-fill" style="width:50%"></div></div>
-      </article>
-    </section>
+    <section class="category-budgets" id="categoryBudgets" aria-label="Presupuestos por categoría"></section>
   </main>
 </div>
 
-<script>
-  const businessSelect = document.getElementById("businessSelect");
+<!-- Modal para ajustar presupuestos -->
+<div class="modal-backdrop" id="modalPresupuesto" role="dialog" aria-modal="true" aria-labelledby="tituloModalPresupuesto">
+  <div class="modal">
+    <h2 id="tituloModalPresupuesto">Ajustar presupuestos</h2>
+    <form id="formPresupuesto">
+      <div class="modal-field">
+        <label for="inputMensual">Presupuesto mensual total ($)</label>
+        <input id="inputMensual" type="number" min="0" step="100" required>
+      </div>
+      <div id="camposCategoriasModal"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelarPresupuesto">Cancelar</button>
+        <button type="submit" class="btn-save">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-  businessSelect.addEventListener("change", function () {
-    // Endpoint pendiente: GET /api/presupuestos
+<script src="../js/api.js"></script>
+<script>
+  const DARK_MODE_KEY = 'mazcontrol_dark_mode';
+  const STORAGE_CATS_KEY = 'mazcontrol_categorias';
+  const STORAGE_MOVS_KEY = 'mazcontrol_movimientos';
+  const STORAGE_BUDGETS_KEY = 'mazcontrol_presupuestos';
+
+  const EMOJIS_CAT = {
+    renta: '🏠',
+    mercancía: '🛒',
+    mercancia: '🛒',
+    servicios: '🔧',
+    transporte: '🚗',
+    comida: '🍴',
+    otros: '•••'
+  };
+
+  const LIMITES_BASE = {
+    Renta: 5000,
+    Mercancía: 6000,
+    Servicios: 1500,
+    Transporte: 2000,
+    Comida: 1000,
+    Otros: 1500
+  };
+
+  document.body.classList.toggle('dark-mode', localStorage.getItem(DARK_MODE_KEY) === 'true');
+  window.addEventListener('storage', (e) => {
+    if (e.key === DARK_MODE_KEY) {
+      document.body.classList.toggle('dark-mode', e.newValue === 'true');
+    }
+    if (e.key === STORAGE_MOVS_KEY || e.key === STORAGE_BUDGETS_KEY || e.key === STORAGE_CATS_KEY) {
+      cargarTodo();
+    }
   });
+
+  const btnLogout = document.getElementById('btnLogout');
+  if (btnLogout) {
+    btnLogout.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof cerrarSesion === 'function') cerrarSesion('login.html');
+      else {
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+      }
+    });
+  }
+
+  let configPresupuesto = {
+    mensual: 15000,
+    categorias: { ...LIMITES_BASE }
+  };
+
+  function formatoMoneda(num) {
+    return Number(num || 0).toLocaleString('es-MX', {
+      style: 'currency',
+      currency: 'MXN',
+      maximumFractionDigits: 0
+    });
+  }
+
+  function obtenerCategorias() {
+    try {
+      const guardadas = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY) || '[]');
+      const desdeConfig = Object.keys(configPresupuesto.categorias || {});
+      const base = Object.keys(LIMITES_BASE);
+      return Array.from(new Set([...base, ...desdeConfig, ...(Array.isArray(guardadas) ? guardadas : [])]))
+        .map((c) => String(c).trim())
+        .filter(Boolean);
+    } catch (_) {
+      return Object.keys(LIMITES_BASE);
+    }
+  }
+
+  async function obtenerMovimientos() {
+    let lista = [];
+    try {
+      const locales = JSON.parse(localStorage.getItem(STORAGE_MOVS_KEY) || '[]');
+      if (Array.isArray(locales)) lista = [...locales];
+    } catch (_) {}
+
+    if (typeof llamarApi === 'function') {
+      try {
+        const res = await llamarApi('/movimientos', 'GET', undefined, {
+          redirigirEn401: false,
+          mostrarError: false
+        });
+        const apiList = Array.isArray(res)
+          ? res
+          : Array.isArray(res?.movimientos)
+            ? res.movimientos
+            : Array.isArray(res?.data)
+              ? res.data
+              : [];
+        if (apiList.length) lista = [...apiList, ...lista];
+      } catch (_) {}
+    }
+
+    const vistos = new Set();
+    return lista.filter((m) => {
+      const key = m.id ?? `${m.tipo}-${m.fecha}-${m.monto}-${m.categoria || ''}-${m.descripcion || m.concepto || ''}`;
+      if (vistos.has(key)) return false;
+      vistos.add(key);
+      return true;
+    });
+  }
+
+  async function cargarPresupuestosConfig() {
+    try {
+      const local = JSON.parse(localStorage.getItem(STORAGE_BUDGETS_KEY) || 'null');
+      if (local && typeof local === 'object') {
+        configPresupuesto = {
+          mensual: Number(local.mensual) > 0 ? Number(local.mensual) : 15000,
+          categorias: { ...LIMITES_BASE, ...(local.categorias || {}) }
+        };
+      }
+    } catch (_) {}
+
+    if (typeof llamarApi === 'function') {
+      try {
+        const res = await llamarApi('/presupuestos', 'GET', undefined, {
+          redirigirEn401: false,
+          mostrarError: false
+        });
+        if (res && typeof res === 'object') {
+          if (Number(res.mensual || res.presupuesto_mensual) > 0) {
+            configPresupuesto.mensual = Number(res.mensual || res.presupuesto_mensual);
+          }
+          if (res.categorias && typeof res.categorias === 'object') {
+            configPresupuesto.categorias = { ...configPresupuesto.categorias, ...res.categorias };
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  function claseBarra(pct) {
+    if (pct >= 100) return 'fill-over';
+    if (pct >= 80) return 'fill-warn';
+    return '';
+  }
+
+  async function cargarTodo() {
+    await cargarPresupuestosConfig();
+    const movimientos = await obtenerMovimientos();
+    const gastos = movimientos.filter((m) => String(m.tipo).toLowerCase() === 'gasto');
+
+    const totalGastado = gastos.reduce((acc, m) => acc + (Number(m.monto) || 0), 0);
+    const mensual = Number(configPresupuesto.mensual) || 15000;
+    const pctMensual = mensual > 0 ? Math.min(100, Math.round((totalGastado / mensual) * 100)) : 0;
+
+    document.getElementById('monthlyBudget').textContent = formatoMoneda(mensual);
+    const fillMensual = document.getElementById('monthlyProgress');
+    fillMensual.style.width = `${pctMensual}%`;
+    fillMensual.className = `progress-fill ${claseBarra(pctMensual)}`;
+    document.getElementById('monthlySummary').textContent =
+      `${formatoMoneda(totalGastado)} gastados • ${pctMensual}%`;
+
+    const categorias = obtenerCategorias();
+    const gastosPorCat = {};
+    gastos.forEach((g) => {
+      const cat = String(g.categoria || g.categoria_nombre || 'Otros').trim().toLowerCase();
+      gastosPorCat[cat] = (gastosPorCat[cat] || 0) + (Number(g.monto) || 0);
+    });
+
+    const contenedor = document.getElementById('categoryBudgets');
+    contenedor.innerHTML = categorias.map((cat) => {
+      const clave = cat.toLowerCase();
+      const gastadoCat = gastosPorCat[clave] || 0;
+      const limiteCat = Number(configPresupuesto.categorias[cat] ?? LIMITES_BASE[cat] ?? 2000);
+      const pctCat = limiteCat > 0 ? Math.min(100, Math.round((gastadoCat / limiteCat) * 100)) : 0;
+      const emoji = EMOJIS_CAT[clave] || '•••';
+
+      return `
+        <article class="budget-row">
+          <div class="budget-row-top">
+            <a class="category-name" href="movimientos_categoria.html?categoria=${encodeURIComponent(cat)}">${emoji} ${cat}</a>
+            <span class="category-amount">${formatoMoneda(gastadoCat)} / ${formatoMoneda(limiteCat)}</span>
+          </div>
+          <div class="category-track">
+            <div class="category-fill ${claseBarra(pctCat)}" style="width:${pctCat}%"></div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  const modal = document.getElementById('modalPresupuesto');
+  const btnEditar = document.getElementById('btnEditarPresupuesto');
+  const btnCancelar = document.getElementById('btnCancelarPresupuesto');
+  const formPresupuesto = document.getElementById('formPresupuesto');
+
+  btnEditar.addEventListener('click', () => {
+    document.getElementById('inputMensual').value = configPresupuesto.mensual;
+    const categorias = obtenerCategorias();
+    document.getElementById('camposCategoriasModal').innerHTML = categorias.map((cat) => {
+      const val = Number(configPresupuesto.categorias[cat] ?? LIMITES_BASE[cat] ?? 2000);
+      return `
+        <div class="modal-field">
+          <label for="cat_lim_${cat.replace(/\W+/g, '_')}">${cat} ($)</label>
+          <input id="cat_lim_${cat.replace(/\W+/g, '_')}" data-cat="${cat.replace(/"/g, '&quot;')}" type="number" min="0" step="50" value="${val}">
+        </div>
+      `;
+    }).join('');
+    modal.classList.add('open');
+  });
+
+  btnCancelar.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+
+  formPresupuesto.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nuevoMensual = Number(document.getElementById('inputMensual').value) || 0;
+    const nuevasCats = { ...configPresupuesto.categorias };
+    document.querySelectorAll('#camposCategoriasModal input[data-cat]').forEach((inp) => {
+      nuevasCats[inp.dataset.cat] = Number(inp.value) || 0;
+    });
+
+    configPresupuesto = { mensual: nuevoMensual, categorias: nuevasCats };
+    localStorage.setItem(STORAGE_BUDGETS_KEY, JSON.stringify(configPresupuesto));
+
+    if (typeof llamarApi === 'function') {
+      try {
+        await llamarApi('/presupuestos', 'POST', configPresupuesto, {
+          redirigirEn401: false,
+          mostrarError: false
+        });
+      } catch (_) {}
+    }
+
+    modal.classList.remove('open');
+    if (typeof mostrarAviso === 'function') mostrarAviso('Presupuestos actualizados');
+    await cargarTodo();
+  });
+
+  document.getElementById('businessSelect').addEventListener('change', cargarTodo);
+
+  cargarTodo();
 </script>
 </body>
 </html>

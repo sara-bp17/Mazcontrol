@@ -3,29 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Configuración — Mazcontrol</title>
+  <title>Mazcontrol | Configuración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f5f6f8;
+      --sidebar: #0a192f;
+      --sidebar-hover: #132847;
+      --sidebar-text: #94a3b8;
+      --sidebar-w: 235px;
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --bg-page: #f5f7fb;
       --bg-surface: #ffffff;
       --bg-muted: #f9fafb;
-      --bg-sidebar: #0e1c2f;
-      --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
-      --bg-sidebar-active: #1a66ff;
-      --text-primary: #111827;
+      --text-primary: #0f172a;
       --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --text-sidebar: #cbd5e1;
-      --text-sidebar-active: #ffffff;
-      --border-color: #e5e7eb;
-      --border-input: #d1d5db;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-input: #cbd5e1;
       --border-danger: #fecaca;
       --text-danger: #ef4444;
       --bg-danger-hover: #fef2f2;
-      --accent-blue: #1a66ff;
       --accent-amber: #f59e0b;
       --logo-box-bg: #eef2f6;
-      --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-popover: 0 10px 25px rgba(15, 23, 42, 0.14);
     }
 
@@ -33,20 +36,14 @@
       --bg-page: #0b1220;
       --bg-surface: #111827;
       --bg-muted: #182234;
-      --bg-sidebar: #070e19;
-      --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
-      --bg-sidebar-active: #1a66ff;
       --text-primary: #f9fafb;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --text-sidebar: #cbd5e1;
-      --text-sidebar-active: #ffffff;
       --border-color: #1f2937;
       --border-input: #374151;
       --border-danger: #7f1d1d;
       --text-danger: #f87171;
       --bg-danger-hover: rgba(239, 68, 68, 0.12);
-      --accent-blue: #2563eb;
       --accent-amber: #fbbf24;
       --logo-box-bg: #1f2937;
       --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -60,124 +57,132 @@
     }
 
     html, body {
-      height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
       transition: background-color 0.2s ease, color 0.2s ease;
-      -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
       display: flex;
       min-height: 100vh;
       width: 100%;
+      background-color: var(--bg-page);
     }
 
-    /* Sidebar izquierda */
+    /* Sidebar izquierda unificada */
     .sidebar {
-      width: 214px;
-      min-width: 214px;
-      background-color: var(--bg-sidebar);
-      color: var(--text-sidebar);
+      width: var(--sidebar-w);
+      flex: 0 0 var(--sidebar-w);
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--sidebar);
+      color: var(--sidebar-text);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 10px;
-      user-select: none;
+      padding: 24px 14px 20px;
+      overflow-y: auto;
+      z-index: 50;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 4px 10px 18px 10px;
-    }
-
-    .brand-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2.5px;
-      height: 18px;
-    }
-
-    .brand-bars span {
-      display: block;
-      width: 3.5px;
-      border-radius: 1.5px;
-    }
-
-    .brand-bars .bar-1 {
-      height: 8px;
-      background-color: #38bdf8;
-    }
-
-    .brand-bars .bar-2 {
-      height: 13px;
-      background-color: #2563eb;
-    }
-
-    .brand-bars .bar-3 {
-      height: 17px;
-      background-color: #22c55e;
-    }
-
-    .brand-name {
-      font-size: 15px;
-      font-weight: 700;
+      gap: 10px;
+      padding: 2px 10px 30px;
       color: #ffffff;
-      letter-spacing: -0.01em;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
-    .nav-list {
+    .brand-icon {
+      height: 22px;
       display: flex;
-      flex-direction: column;
+      align-items: flex-end;
       gap: 3px;
     }
 
-    .nav-item {
-      width: 100%;
+    .brand-icon span {
+      display: block;
+      width: 4px;
+      background-color: var(--blue-light);
+      border-radius: 2px;
+    }
+
+    .brand-icon span:nth-child(1) { height: 9px; }
+    .brand-icon span:nth-child(2) { height: 15px; }
+    .brand-icon span:nth-child(3) { height: 21px; }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav a {
+      min-height: 40px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--text-sidebar);
-      font-size: 13px;
+      gap: 12px;
+      border-radius: 8px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 14px;
       font-weight: 500;
-      text-align: left;
-      cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .nav-item:hover {
-      background-color: var(--bg-sidebar-hover);
+    .nav a:hover {
+      background-color: var(--sidebar-hover);
+      color: #e2e8f0;
+    }
+
+    .nav a.active {
+      background-color: var(--blue);
       color: #ffffff;
     }
 
-    .nav-item.active {
-      background-color: var(--bg-sidebar-active);
-      color: var(--text-sidebar-active);
-      font-weight: 600;
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      display: grid;
+      place-items: center;
     }
 
-    .nav-item svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      opacity: 0.92;
+    .logout {
+      margin-top: auto;
+      padding: 16px 14px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .sidebar-footer {
-      padding-top: 12px;
+    .logout a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .logout a:hover {
+      color: #ffffff;
     }
 
     /* Área principal */
     .main-area {
       flex: 1;
       min-width: 0;
+      padding: 26px 36px 40px;
       display: flex;
       flex-direction: column;
       background-color: var(--bg-page);
@@ -185,56 +190,43 @@
 
     /* Barra superior */
     .topbar {
-      height: 54px;
-      padding: 0 28px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
+      justify-content: flex-end;
+      margin-bottom: 14px;
     }
 
     .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .giro-pill {
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-surface);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       box-shadow: var(--shadow-card);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .giro-pill:hover {
-      border-color: var(--border-input);
-    }
-
-    .giro-pill strong {
-      color: var(--text-primary);
-      font-weight: 600;
     }
 
     .giro-select-inline {
       border: none;
       background: transparent;
       color: var(--text-primary);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       outline: none;
-      padding-right: 2px;
     }
 
     .giro-select-inline option {
@@ -247,9 +239,9 @@
     }
 
     .notif-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-surface);
       display: inline-flex;
@@ -264,14 +256,10 @@
       border-color: var(--border-input);
     }
 
-    .notif-btn:active {
-      transform: scale(0.97);
-    }
-
     .notif-popover {
       display: none;
       position: absolute;
-      top: 36px;
+      top: 44px;
       right: 0;
       width: 270px;
       background-color: var(--bg-surface);
@@ -308,25 +296,15 @@
     /* Contenido de configuración */
     .content-container {
       width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 8px 28px 36px 28px;
-    }
-
-    .view-panel {
-      display: none;
-    }
-
-    .view-panel.active {
-      display: block;
+      max-width: 1040px;
     }
 
     .page-title {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--text-primary);
-      letter-spacing: -0.015em;
-      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
     }
 
     .config-stack {
@@ -345,9 +323,8 @@
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    /* Tarjeta de logotipo */
     .logo-card {
-      padding: 20px 18px 18px 18px;
+      padding: 20px 18px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -390,13 +367,13 @@
     }
 
     .btn-change-logo {
-      height: 27px;
-      padding: 0 11px;
+      height: 29px;
+      padding: 0 12px;
       border-radius: 6px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-surface);
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -408,7 +385,6 @@
       color: var(--text-primary);
     }
 
-    /* Tarjeta de datos del negocio */
     .form-card {
       padding: 16px 18px;
       display: flex;
@@ -423,7 +399,7 @@
     }
 
     .field-label {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -436,18 +412,17 @@
       border: 1px solid var(--border-input);
       background-color: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 12.5px;
+      font-size: 13px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .text-input:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(26, 102, 255, 0.12);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* Preferencias */
     .preferences-section {
       display: flex;
       flex-direction: column;
@@ -456,7 +431,7 @@
     }
 
     .section-subtitle {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-primary);
       padding-left: 2px;
@@ -474,7 +449,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-primary);
     }
@@ -486,58 +461,27 @@
     }
 
     .dark-checkbox {
-      width: 14px;
-      height: 14px;
-      accent-color: var(--accent-blue);
+      width: 15px;
+      height: 15px;
+      accent-color: var(--blue);
       cursor: pointer;
     }
 
-    /* Botón cerrar sesión */
     .btn-logout {
       width: 100%;
-      height: 36px;
+      height: 38px;
       border-radius: 8px;
       border: 1px solid var(--border-danger);
       background-color: var(--bg-surface);
       color: var(--text-danger);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .btn-logout:hover {
       background-color: var(--bg-danger-hover);
-    }
-
-    /* Vistas secundarias del menú lateral */
-    .secondary-card {
-      max-width: 640px;
-      padding: 20px;
-    }
-
-    .secondary-text {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      margin-top: 6px;
-      margin-bottom: 14px;
-    }
-
-    .btn-primary-sm {
-      height: 32px;
-      padding: 0 14px;
-      border-radius: 7px;
-      border: none;
-      background-color: var(--accent-blue);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary-sm:hover {
-      opacity: 0.94;
     }
 
     /* Modal para cambiar logotipo */
@@ -549,7 +493,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open {
@@ -600,7 +544,7 @@
     }
 
     .preset-btn:hover {
-      border-color: var(--accent-blue);
+      border-color: var(--blue);
       transform: translateY(-1px);
     }
 
@@ -615,7 +559,7 @@
     .file-label-btn {
       font-size: 12px;
       font-weight: 500;
-      color: var(--accent-blue);
+      color: var(--blue);
       cursor: pointer;
     }
 
@@ -635,12 +579,11 @@
       cursor: pointer;
     }
 
-    /* Toast de confirmación */
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background-color: var(--bg-sidebar);
+      background-color: var(--sidebar);
       color: #ffffff;
       font-size: 12px;
       font-weight: 500;
@@ -651,7 +594,7 @@
       transform: translateY(8px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
+      z-index: 70;
     }
 
     .toast.show {
@@ -659,14 +602,25 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 768px) {
       .sidebar {
-        width: 184px;
-        min-width: 184px;
+        width: 68px;
+        flex: 0 0 68px;
+        padding: 20px 10px;
       }
-
-      .content-container {
-        padding: 8px 16px 28px 16px;
+      .brand {
+        justify-content: center;
+        padding: 0 0 26px;
+      }
+      .brand-name, .nav-label, .logout-label {
+        display: none;
+      }
+      .nav a, .logout a {
+        justify-content: center;
+        padding: 10px;
+      }
+      .main-area {
+        padding: 20px 18px 32px;
       }
     }
   </style>
@@ -675,107 +629,61 @@
   <div class="app-shell">
     <!-- Barra lateral izquierda -->
     <aside class="sidebar" aria-label="Navegación principal">
-      <div>
-        <div class="brand">
-          <div class="brand-bars" aria-hidden="true">
-            <span class="bar-1"></span>
-            <span class="bar-2"></span>
-            <span class="bar-3"></span>
-          </div>
-          <span class="brand-name">Mazcontrol</span>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
         </div>
-
-        <nav class="nav-list" id="sidebarNav">
-          <button type="button" class="nav-item" data-view="inicio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z" />
-            </svg>
-            <span>Inicio</span>
-          </button>
-
-          <button type="button" class="nav-item" data-view="registrar-gasto">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" />
-            </svg>
-            <span>Registrar gasto</span>
-          </button>
-
-          <button type="button" class="nav-item" data-view="registrar-ingreso">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 8v8M8 12h8" />
-            </svg>
-            <span>Registrar ingreso</span>
-          </button>
-
-          <button type="button" class="nav-item" data-view="inventario">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 8l-9-5-9 5 9 5 9-5z" />
-              <path d="M3 8v8l9 5 9-5V8" />
-              <path d="M12 13v8" />
-            </svg>
-            <span>Inventario</span>
-          </button>
-
-          <button type="button" class="nav-item" data-view="historial">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 3" />
-            </svg>
-            <span>Historial</span>
-          </button>
-
-          <button type="button" class="nav-item" data-view="categorias">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-              <rect x="14" y="14" width="7" height="7" rx="1.5" />
-            </svg>
-            <span>Categorías</span>
-          </button>
-
-          <button type="button" class="nav-item" data-view="presupuestos">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="5" width="20" height="14" rx="2" />
-              <line x1="2" y1="10" x2="22" y2="10" />
-            </svg>
-            <span>Presupuestos</span>
-          </button>
-
-          <button type="button" class="nav-item" data-view="reportes">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10" />
-              <line x1="12" y1="20" x2="12" y2="4" />
-              <line x1="6" y1="20" x2="6" y2="14" />
-            </svg>
-            <span>Reportes</span>
-          </button>
-
-          <button type="button" class="nav-item active" data-view="configuracion">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-            <span>Configuración</span>
-          </button>
-        </nav>
+        <span class="brand-name">Mazcontrol</span>
       </div>
 
-      <div class="sidebar-footer">
-        <button type="button" class="nav-item" id="sidebarLogoutBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <polyline points="16 17 21 12 16 7" />
-            <line x1="21" y1="12" x2="9" y2="12" />
-          </svg>
-          <span>Cerrar sesión</span>
-        </button>
+      <nav class="nav" aria-label="Menú principal">
+        <a href="inicio.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <span class="nav-label">Inicio</span>
+        </a>
+        <a href="registrar_gasto.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
+          <span class="nav-label">Registrar gasto</span>
+        </a>
+        <a href="RegistrarIngreso.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
+          <span class="nav-label">Registrar ingreso</span>
+        </a>
+        <a href="invetario.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+          <span class="nav-label">Inventario</span>
+        </a>
+        <a href="Historial.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span class="nav-label">Historial</span>
+        </a>
+        <a href="categorias.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+          <span class="nav-label">Categorías</span>
+        </a>
+        <a href="presupuestos.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
+          <span class="nav-label">Presupuestos</span>
+        </a>
+        <a href="reportes.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
+          <span class="nav-label">Reportes</span>
+        </a>
+        <a href="configuracion.html" class="active" aria-current="page">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="nav-label">Configuración</span>
+        </a>
+      </nav>
+
+      <div class="logout">
+        <a href="login.html" id="btnLogout">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
+          <span class="logout-label">Cerrar sesión</span>
+        </a>
       </div>
     </aside>
 
-    <!-- Panel principal izquierdo -->
+    <!-- Panel principal -->
     <main class="main-area">
       <header class="topbar">
         <div class="topbar-controls">
@@ -792,9 +700,8 @@
 
           <div class="notif-wrapper">
             <button type="button" class="notif-btn" id="notifBtn" aria-label="Notificaciones" aria-expanded="false">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" color="#f59e0b">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
               </svg>
             </button>
             <div class="notif-popover" id="notifPopover">
@@ -803,7 +710,7 @@
                 <span style="font-size: 11px; color: var(--text-muted);">1 nueva</span>
               </div>
               <div class="notif-item">
-                Configuración de negocio lista para el giro <strong>Papelería</strong>.
+                Configuración de negocio lista para el giro <strong id="notifGiroText">Papelería</strong>.
               </div>
             </div>
           </div>
@@ -811,8 +718,7 @@
       </header>
 
       <div class="content-container">
-        <!-- Vista activa: Configuración -->
-        <section class="view-panel active" id="view-configuracion" aria-label="Configuración">
+        <section aria-label="Configuración">
           <h1 class="page-title">Configuración</h1>
 
           <div class="config-stack">
@@ -867,72 +773,6 @@
             <button type="button" class="btn-logout" id="mainLogoutBtn">Cerrar sesión</button>
           </div>
         </section>
-
-        <!-- Otras secciones del menú lateral -->
-        <section class="view-panel" id="view-inicio">
-          <h1 class="page-title">Inicio</h1>
-          <div class="card secondary-card">
-            <strong id="inicioBusinessName">Mi Negocio</strong>
-            <p class="secondary-text">Resumen general de tu negocio en el giro seleccionado.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
-
-        <section class="view-panel" id="view-registrar-gasto">
-          <h1 class="page-title">Registrar gasto</h1>
-          <div class="card secondary-card">
-            <p class="secondary-text">Registra salidas de efectivo o compras del negocio.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
-
-        <section class="view-panel" id="view-registrar-ingreso">
-          <h1 class="page-title">Registrar ingreso</h1>
-          <div class="card secondary-card">
-            <p class="secondary-text">Registra ventas o entradas de dinero.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
-
-        <section class="view-panel" id="view-inventario">
-          <h1 class="page-title">Inventario</h1>
-          <div class="card secondary-card">
-            <p class="secondary-text">Consulta y administra existencias de productos.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
-
-        <section class="view-panel" id="view-historial">
-          <h1 class="page-title">Historial</h1>
-          <div class="card secondary-card">
-            <p class="secondary-text">Consulta los movimientos recientes del sistema.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
-
-        <section class="view-panel" id="view-categorias">
-          <h1 class="page-title">Categorías</h1>
-          <div class="card secondary-card">
-            <p class="secondary-text">Organiza tus productos y movimientos por categoría.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
-
-        <section class="view-panel" id="view-presupuestos">
-          <h1 class="page-title">Presupuestos</h1>
-          <div class="card secondary-card">
-            <p class="secondary-text">Define límites y metas mensuales de gasto.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
-
-        <section class="view-panel" id="view-reportes">
-          <h1 class="page-title">Reportes</h1>
-          <div class="card secondary-card">
-            <p class="secondary-text">Visualiza métricas y balances de tu negocio.</p>
-            <button type="button" class="btn-primary-sm" data-goto="configuracion">Volver a Configuración</button>
-          </div>
-        </section>
       </div>
     </main>
   </div>
@@ -953,7 +793,7 @@
         </button>
 
         <button type="button" class="preset-btn" data-preset="store" aria-label="Logo tienda">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a66ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
             <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
@@ -988,136 +828,176 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const businessNameInput = document.getElementById('businessNameInput');
-    const businessNameDisplay = document.getElementById('businessNameDisplay');
-    const inicioBusinessName = document.getElementById('inicioBusinessName');
-    const userEmailInput = document.getElementById('userEmailInput');
-    const darkModeCheckbox = document.getElementById('darkModeCheckbox');
-    const giroSelect = document.getElementById('giroSelect');
-    const notifBtn = document.getElementById('notifBtn');
-    const notifPopover = document.getElementById('notifPopover');
-    const logoPreviewBox = document.getElementById('logoPreviewBox');
-    const defaultLogoSvg = document.getElementById('defaultLogoSvg');
-    const customLogoImg = document.getElementById('customLogoImg');
-    const logoModal = document.getElementById('logoModal');
-    const openLogoModalBtn = document.getElementById('openLogoModalBtn');
-    const closeLogoModalBtn = document.getElementById('closeLogoModalBtn');
-    const logoFileInput = document.getElementById('logoFileInput');
-    const toast = document.getElementById('toast');
+    const DARK_MODE_KEY = "mazcontrol_dark_mode";
+
+    const navLinks = Array.from(document.querySelectorAll(".nav a"));
+    const btnLogout = document.getElementById("btnLogout");
+    const businessNameInput = document.getElementById("businessNameInput");
+    const businessNameDisplay = document.getElementById("businessNameDisplay");
+    const userEmailInput = document.getElementById("userEmailInput");
+    const darkModeCheckbox = document.getElementById("darkModeCheckbox");
+    const giroSelect = document.getElementById("giroSelect");
+    const notifGiroText = document.getElementById("notifGiroText");
+    const notifBtn = document.getElementById("notifBtn");
+    const notifPopover = document.getElementById("notifPopover");
+    const logoPreviewBox = document.getElementById("logoPreviewBox");
+    const defaultLogoSvg = document.getElementById("defaultLogoSvg");
+    const customLogoImg = document.getElementById("customLogoImg");
+    const logoModal = document.getElementById("logoModal");
+    const openLogoModalBtn = document.getElementById("openLogoModalBtn");
+    const closeLogoModalBtn = document.getElementById("closeLogoModalBtn");
+    const logoFileInput = document.getElementById("logoFileInput");
+    const toast = document.getElementById("toast");
+
+    function aplicarModoOscuro(activo, guardar = false) {
+      const habilitado = Boolean(activo);
+      document.body.classList.toggle("dark-mode", habilitado);
+      if (darkModeCheckbox) {
+        darkModeCheckbox.checked = habilitado;
+      }
+      if (guardar) {
+        localStorage.setItem(DARK_MODE_KEY, habilitado ? "true" : "false");
+      }
+    }
+
+    aplicarModoOscuro(localStorage.getItem(DARK_MODE_KEY) === "true", false);
+
+    function normalizarRuta(ruta) {
+      return (ruta || "")
+        .split("?")[0]
+        .split("#")[0]
+        .split("/")
+        .pop()
+        .toLowerCase()
+        .trim();
+    }
+
+    function marcarEnlaceActivo(archivoObjetivo) {
+      const objetivo = normalizarRuta(archivoObjetivo);
+      navLinks.forEach((enlace) => {
+        const destino = normalizarRuta(enlace.getAttribute("href"));
+        const esActivo = Boolean(objetivo) && destino === objetivo;
+        enlace.classList.toggle("active", esActivo);
+        if (esActivo) {
+          enlace.setAttribute("aria-current", "page");
+        } else {
+          enlace.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    marcarEnlaceActivo(normalizarRuta(window.location.pathname) || "configuracion.html");
+
+    navLinks.forEach((enlace) => {
+      enlace.addEventListener("click", function () {
+        marcarEnlaceActivo(this.getAttribute("href"));
+      });
+    });
 
     let toastTimer = null;
     function showToast(message) {
       toast.textContent = message;
-      toast.classList.add('show');
+      toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
+        toast.classList.remove("show");
       }, 2200);
     }
 
-    function switchView(viewId) {
-      document.querySelectorAll('#sidebarNav .nav-item[data-view]').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.view === viewId);
-      });
-      document.querySelectorAll('.view-panel').forEach((panel) => {
-        panel.classList.toggle('active', panel.id === 'view-' + viewId);
-      });
-    }
-
-    document.querySelectorAll('#sidebarNav .nav-item[data-view]').forEach((btn) => {
-      btn.addEventListener('click', () => switchView(btn.dataset.view));
-    });
-
-    document.querySelectorAll('[data-goto]').forEach((btn) => {
-      btn.addEventListener('click', () => switchView(btn.dataset.goto));
-    });
-
-    businessNameInput.addEventListener('input', () => {
-      const value = businessNameInput.value.trim() || 'Mi Negocio';
+    businessNameInput.addEventListener("input", () => {
+      const value = businessNameInput.value.trim() || "Mi Negocio";
       businessNameDisplay.textContent = value;
-      inicioBusinessName.textContent = value;
     });
 
-    userEmailInput.addEventListener('change', () => {
+    userEmailInput.addEventListener("change", () => {
       if (userEmailInput.value.trim()) {
-        showToast('Usuario actualizado: ' + userEmailInput.value.trim());
+        showToast("Usuario actualizado: " + userEmailInput.value.trim());
       }
     });
 
-    giroSelect.addEventListener('change', () => {
-      showToast('Giro cambiado a ' + giroSelect.value);
+    giroSelect.addEventListener("change", () => {
+      if (notifGiroText) notifGiroText.textContent = giroSelect.value;
+      showToast("Giro cambiado a " + giroSelect.value);
     });
 
-    notifBtn.addEventListener('click', (e) => {
+    notifBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const isOpen = notifPopover.classList.toggle('open');
-      notifBtn.setAttribute('aria-expanded', String(isOpen));
+      const isOpen = notifPopover.classList.toggle("open");
+      notifBtn.setAttribute("aria-expanded", String(isOpen));
     });
 
-    document.addEventListener('click', () => {
-      notifPopover.classList.remove('open');
-      notifBtn.setAttribute('aria-expanded', 'false');
+    document.addEventListener("click", () => {
+      notifPopover.classList.remove("open");
+      notifBtn.setAttribute("aria-expanded", "false");
     });
 
-    notifPopover.addEventListener('click', (e) => e.stopPropagation());
+    notifPopover.addEventListener("click", (e) => e.stopPropagation());
 
-    darkModeCheckbox.addEventListener('change', () => {
-      document.body.classList.toggle('dark-mode', darkModeCheckbox.checked);
-      showToast(darkModeCheckbox.checked ? 'Modo oscuro activado' : 'Modo claro activado');
+    darkModeCheckbox.addEventListener("change", () => {
+      aplicarModoOscuro(darkModeCheckbox.checked, true);
+      showToast(darkModeCheckbox.checked ? "Modo oscuro activado" : "Modo claro activado");
     });
 
-    openLogoModalBtn.addEventListener('click', () => {
-      logoModal.classList.add('open');
+    openLogoModalBtn.addEventListener("click", () => {
+      logoModal.classList.add("open");
     });
 
-    closeLogoModalBtn.addEventListener('click', () => {
-      logoModal.classList.remove('open');
+    closeLogoModalBtn.addEventListener("click", () => {
+      logoModal.classList.remove("open");
     });
 
-    logoModal.addEventListener('click', (e) => {
+    logoModal.addEventListener("click", (e) => {
       if (e.target === logoModal) {
-        logoModal.classList.remove('open');
+        logoModal.classList.remove("open");
       }
     });
 
     const presetSvgs = {
       robot: '<rect x="4" y="13" width="20" height="11" rx="2.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" /><path d="M11 13V9.5a3 3 0 0 1 6 0V13" stroke="#475569" stroke-width="1.4" /><circle cx="14" cy="18.5" r="2" fill="#0284c7" />',
-      store: '<path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="#1a66ff" stroke-width="2" /><polyline points="9 22 9 12 15 12 15 22" fill="none" stroke="#1a66ff" stroke-width="2" />',
+      store: '<path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="#2563eb" stroke-width="2" /><polyline points="9 22 9 12 15 12 15 22" fill="none" stroke="#2563eb" stroke-width="2" />',
       bag: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="none" stroke="#16a34a" stroke-width="2" /><line x1="3" y1="6" x2="21" y2="6" stroke="#16a34a" stroke-width="2" /><path d="M16 10a4 4 0 0 1-8 0" fill="none" stroke="#16a34a" stroke-width="2" />',
       star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" />'
     };
 
-    document.querySelectorAll('.preset-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
         const key = btn.dataset.preset;
-        logoPreviewBox.classList.remove('has-custom-img');
-        customLogoImg.removeAttribute('src');
-        defaultLogoSvg.setAttribute('viewBox', key === 'robot' ? '0 0 28 28' : '0 0 24 24');
+        logoPreviewBox.classList.remove("has-custom-img");
+        customLogoImg.removeAttribute("src");
+        defaultLogoSvg.setAttribute("viewBox", key === "robot" ? "0 0 28 28" : "0 0 24 24");
         defaultLogoSvg.innerHTML = presetSvgs[key] || presetSvgs.robot;
-        logoModal.classList.remove('open');
-        showToast('Logotipo actualizado');
+        logoModal.classList.remove("open");
+        showToast("Logotipo actualizado");
       });
     });
 
-    logoFileInput.addEventListener('change', (e) => {
+    logoFileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         customLogoImg.src = reader.result;
-        logoPreviewBox.classList.add('has-custom-img');
-        logoModal.classList.remove('open');
-        showToast('Imagen de logotipo cargada');
+        logoPreviewBox.classList.add("has-custom-img");
+        logoModal.classList.remove("open");
+        showToast("Imagen de logotipo cargada");
       };
       reader.readAsDataURL(file);
     });
 
     function handleLogout() {
-      showToast('Sesión cerrada para ' + (userEmailInput.value.trim() || 'usuario'));
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
     }
 
-    document.getElementById('mainLogoutBtn').addEventListener('click', handleLogout);
-    document.getElementById('sidebarLogoutBtn').addEventListener('click', handleLogout);
+    document.getElementById("mainLogoutBtn").addEventListener("click", handleLogout);
+    if (btnLogout) {
+      btnLogout.addEventListener("click", () => {
+        localStorage.removeItem("token");
+      });
+    }
   </script>
 </body>
 </html>
+```[cite: 6]
+
+Si quieres que también le agreguemos el soporte de modo oscuro a alguna otra página en específico, pásame su archivo y lo integramos.

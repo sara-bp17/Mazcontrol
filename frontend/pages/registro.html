@@ -172,8 +172,13 @@ input:focus, select:focus {
     transition: background 0.2s;
 }
 
-.crear:hover {
+.crear:hover:not(:disabled) {
     background: var(--azul-hover);
+}
+
+.crear:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
 .pie {
@@ -232,12 +237,6 @@ input:focus, select:focus {
             Crea tu cuenta y controla tu negocio
         </p>
 
-        <!--
-        CONEXIÓN CON TIDB:
-        Registrar usuario en tabla usuarios.
-        Registrar negocio en tabla negocios.
-        Relacionar usuario con negocio.
-        -->
         <form id="registroForm"
               action="/api/auth/registro"
               method="POST">
@@ -317,9 +316,7 @@ input:focus, select:focus {
                 </div>
             </div>
 
-            <p class="error" id="error">
-                Las contraseñas no coinciden.
-            </p>
+            <p class="error" id="error" role="alert"></p>
 
             <button type="submit" class="crear">
                 Crear cuenta
@@ -336,34 +333,65 @@ input:focus, select:focus {
 
 </div>
 
+<script src="/js/api.js"></script>
 <script>
-// Mostrar u ocultar contraseña
-function verPassword(id) {
-    const campo = document.getElementById(id);
+const registroForm = document.getElementById("registroForm");
+const errorEl = document.getElementById("error");
+const btnCrear = registroForm.querySelector('button[type="submit"]');
 
-    campo.type = campo.type === "password"
-        ? "text"
-        : "password";
+function mostrarErrorRegistro(mensaje) {
+    errorEl.textContent = mensaje;
+    errorEl.style.display = "block";
 }
 
-// Validar que las contraseñas coincidan
-document.getElementById("registroForm")
-.addEventListener("submit", function(e) {
+function ocultarErrorRegistro() {
+    errorEl.textContent = "";
+    errorEl.style.display = "none";
+}
 
-    const password =
-        document.getElementById("password").value;
+function verPassword(id) {
+    const campo = document.getElementById(id);
+    campo.type = campo.type === "password" ? "text" : "password";
+}
 
-    const confirmar =
-        document.getElementById("confirmar").value;
+registroForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    ocultarErrorRegistro();
 
-    const error =
-        document.getElementById("error");
+    const nombre = document.getElementById("nombre").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const nombreNegocio = document.getElementById("negocio").value.trim();
+    const giro = document.getElementById("giro").value;
+    const contrasena = document.getElementById("password").value;
+    const confirmar = document.getElementById("confirmar").value;
 
-    if (password !== confirmar) {
-        e.preventDefault();
-        error.style.display = "block";
-    } else {
-        error.style.display = "none";
+    if (!nombre || !correo || !nombreNegocio || !giro || !contrasena) {
+        mostrarErrorRegistro("Completa todos los campos obligatorios.");
+        return;
+    }
+
+    if (contrasena !== confirmar) {
+        mostrarErrorRegistro("Las contraseñas no coinciden.");
+        return;
+    }
+
+    btnCrear.disabled = true;
+    btnCrear.textContent = "Creando cuenta...";
+
+    try {
+        await llamarApi(
+            "/auth/registro",
+            "POST",
+            { nombre, correo, contrasena, nombreNegocio, giro },
+            { redirigirEn401: false, mostrarError: false }
+        );
+
+        window.location.href = "login.html";
+    } catch (err) {
+        mostrarErrorRegistro(err.message || "No se pudo crear la cuenta.");
+    } finally {
+        btnCrear.disabled = false;
+        btnCrear.textContent = "Crear cuenta";
     }
 });
 </script>

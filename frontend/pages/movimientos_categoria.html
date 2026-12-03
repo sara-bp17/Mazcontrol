@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mazcontrol | Movimientos por categoría</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --sidebar: #0a192f;
+      --sidebar-hover: #132847;
+      --sidebar-text: #94a3b8;
+      --azul: #2563eb;
+      --azul-claro: #3b82f6;
+      --azul-hover: #1d4ed8;
+      --verde: #10b981;
+      --rojo: #ef4444;
+      --fondo: #f5f7fb;
+      --superficie: #ffffff;
+      --texto: #0f172a;
+      --texto-sec: #64748b;
+      --borde: #e2e8f0;
+      --sombra: 0 1px 3px rgba(15, 23, 42, .05);
+    }
+
+    body.dark-mode {
+      --fondo: #0b1220;
+      --superficie: #111827;
+      --texto: #f9fafb;
+      --texto-sec: #94a3b8;
+      --borde: #1f2937;
+      --sombra: 0 1px 3px rgba(0, 0, 0, .4);
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      background: var(--fondo);
+    }
+
+    .sidebar {
+      width: 235px;
+      flex: 0 0 235px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 10px 30px;
+      color: #fff;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      height: 22px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .brand-icon span {
+      width: 4px;
+      display: block;
+      background: var(--azul-claro);
+      border-radius: 2px;
+    }
+    .brand-icon span:nth-child(1) { height: 9px; }
+    .brand-icon span:nth-child(2) { height: 15px; }
+    .brand-icon span:nth-child(3) { height: 21px; }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav a {
+      min-height: 40px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 8px;
+      color: var(--sidebar-text);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .nav a:hover {
+      background: var(--sidebar-hover);
+      color: #e2e8f0;
+    }
+
+    .nav a.active {
+      background: var(--azul);
+      color: #fff;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .logout {
+      margin-top: auto;
+      padding: 16px 14px 4px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .logout a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--sidebar-text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .15s ease;
+    }
+
+    .logout a:hover { color: #fff; }
+
+    .contenido {
+      flex: 1;
+      min-width: 0;
+      max-width: 1040px;
+      padding: 28px 36px 40px;
+    }
+
+    .encabezado-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .titulo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .titulo-wrap h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .acciones-cat {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-accion {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--borde);
+      background: var(--superficie);
+      color: var(--texto);
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .btn-accion.primario {
+      background: var(--azul);
+      border-color: var(--azul);
+      color: #fff;
+    }
+
+    .btn-accion.primario:hover { background: var(--azul-hover); }
+
+    .resumen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .resumen-card {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--sombra);
+    }
+
+    .resumen-card span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--texto-sec);
+      margin-bottom: 6px;
+    }
+
+    .resumen-card strong {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .monto-ingreso { color: var(--verde); }
+    .monto-gasto { color: var(--rojo); }
+
+    .filtros {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filtro-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: var(--superficie);
+      color: var(--texto-sec);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filtro-btn.activo {
+      background: var(--azul);
+      border-color: var(--azul);
+      color: #fff;
+    }
+
+    .tabla-box {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      box-shadow: var(--sombra);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--texto-sec);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-ingreso {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--verde);
+    }
+
+    .badge-gasto {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--rojo);
+    }
+
+    .vacio {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--texto-sec);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 68px;
+        flex: 0 0 68px;
+        padding: 20px 10px;
+      }
+      .brand { justify-content: center; padding: 0 0 26px; }
+      .brand-name, .nav-label, .logout-label { display: none; }
+      .nav a, .logout a { justify-content: center; padding: 10px; }
+      .contenido { padding: 20px 16px 32px; }
+      .resumen-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="brand-name">Mazcontrol</span>
+      </div>
+
+      <nav class="nav" aria-label="Menú principal">
+        <a href="inicio.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <span class="nav-label">Inicio</span>
+        </a>
+        <a href="registrar_gasto.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
+          <span class="nav-label">Registrar gasto</span>
+        </a>
+        <a href="RegistrarIngreso.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
+          <span class="nav-label">Registrar ingreso</span>
+        </a>
+        <a href="invetario.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+          <span class="nav-label">Inventario</span>
+        </a>
+        <a href="Historial.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span class="nav-label">Historial</span>
+        </a>
+        <a href="categorias.html" class="active" aria-current="page">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+          <span class="nav-label">Categorías</span>
+        </a>
+        <a href="presupuestos.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
+          <span class="nav-label">Presupuestos</span>
+        </a>
+        <a href="reportes.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
+          <span class="nav-label">Reportes</span>
+        </a>
+        <a href="configuracion.html">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="nav-label">Configuración</span>
+        </a>
+      </nav>
+
+      <div class="logout">
+        <a href="login.html" id="btnCerrarSesion">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
+          <span class="logout-label">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="contenido">
+      <div class="encabezado-top">
+        <div class="titulo-wrap">
+          <a href="categorias.html" aria-label="Volver a categorías">←</a>
+          <h1 id="tituloCategoria">Categoría</h1>
+        </div>
+        <div class="acciones-cat">
+          <a id="linkIngreso" href="RegistrarIngreso.html" class="btn-accion primario">+ Nuevo ingreso</a>
+          <a id="linkGasto" href="registrar_gasto.html" class="btn-accion">- Nuevo gasto</a>
+        </div>
+      </div>
+
+      <section class="resumen-grid">
+        <div class="resumen-card">
+          <span>Ingresos de la categoría</span>
+          <strong id="totalIngresos" class="monto-ingreso">$0.00</strong>
+        </div>
+        <div class="resumen-card">
+          <span>Gastos de la categoría</span>
+          <strong id="totalGastos" class="monto-gasto">$0.00</strong>
+        </div>
+        <div class="resumen-card">
+          <span>Balance de la categoría</span>
+          <strong id="totalBalance">$0.00</strong>
+        </div>
+      </section>
+
+      <div class="filtros" role="tablist">
+        <button type="button" class="filtro-btn activo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro-btn" data-filtro="ingreso">Ingresos</button>
+        <button type="button" class="filtro-btn" data-filtro="gasto">Gastos</button>
+      </div>
+
+      <section class="tabla-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Descripción</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoMovimientos"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script>
+    const DARK_MODE_KEY = 'mazcontrol_dark_mode';
+    const STORAGE_MOVS_KEY = 'mazcontrol_movimientos';
+
+    document.body.classList.toggle('dark-mode', localStorage.getItem(DARK_MODE_KEY) === 'true');
+    window.addEventListener('storage', (e) => {
+      if (e.key === DARK_MODE_KEY) {
+        document.body.classList.toggle('dark-mode', e.newValue === 'true');
+      }
+    });
+
+    document.getElementById('btnCerrarSesion').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof cerrarSesion === 'function') cerrarSesion('login.html');
+      else {
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const categoriaActual = (params.get('categoria') || 'Categoría').trim();
+    document.getElementById('tituloCategoria').textContent = categoriaActual;
+    document.title = `Mazcontrol | ${categoriaActual}`;
+
+    const catEncoded = encodeURIComponent(categoriaActual);
+    document.getElementById('linkIngreso').href = `RegistrarIngreso.html?categoria=${catEncoded}`;
+    document.getElementById('linkGasto').href = `registrar_gasto.html?categoria=${catEncoded}`;
+
+    let movimientosCategoria = [];
+    let filtroActivo = 'todos';
+
+    function formatoMoneda(num) {
+      return Number(num || 0).toLocaleString('es-MX', {
+        style: 'currency',
+        currency: 'MXN'
+      });
+    }
+
+    function obtenerCatMov(mov) {
+      return String(
+        mov.categoria || mov.categoria_nombre || mov.category || ''
+      ).trim().toLowerCase();
+    }
+
+    function renderizar() {
+      const ingresos = movimientosCategoria
+        .filter((m) => String(m.tipo).toLowerCase() === 'ingreso')
+        .reduce((acc, m) => acc + (Number(m.monto) || 0), 0);
+
+      const gastos = movimientosCategoria
+        .filter((m) => String(m.tipo).toLowerCase() === 'gasto')
+        .reduce((acc, m) => acc + (Number(m.monto) || 0), 0);
+
+      const balance = ingresos - gastos;
+
+      document.getElementById('totalIngresos').textContent = formatoMoneda(ingresos);
+      document.getElementById('totalGastos').textContent = formatoMoneda(gastos);
+      document.getElementById('totalBalance').textContent = formatoMoneda(balance);
+
+      const filtrados = movimientosCategoria.filter((m) => {
+        if (filtroActivo === 'todos') return true;
+        return String(m.tipo).toLowerCase() === filtroActivo;
+      });
+
+      const tbody = document.getElementById('cuerpoMovimientos');
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="vacio">No hay movimientos registrados en "${categoriaActual}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map((m) => {
+        const esIngreso = String(m.tipo).toLowerCase() === 'ingreso';
+        const desc = m.descripcion || m.concepto || 'Sin descripción';
+        const fecha = m.fecha || '—';
+        const signo = esIngreso ? '+' : '-';
+        return `
+          <tr>
+            <td>${fecha}</td>
+            <td><span class="badge ${esIngreso ? 'badge-ingreso' : 'badge-gasto'}">${esIngreso ? 'Ingreso' : 'Gasto'}</span></td>
+            <td>${desc}</td>
+            <td class="${esIngreso ? 'monto-ingreso' : 'monto-gasto'}"><strong>${signo}${formatoMoneda(Math.abs(Number(m.monto) || 0))}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function cargarMovimientos() {
+      let lista = [];
+
+      try {
+        const locales = JSON.parse(localStorage.getItem(STORAGE_MOVS_KEY) || '[]');
+        if (Array.isArray(locales)) lista = [...locales];
+      } catch (_) {}
+
+      if (typeof llamarApi === 'function') {
+        try {
+          const res = await llamarApi('/movimientos', 'GET', undefined, {
+            redirigirEn401: false,
+            mostrarError: false
+          });
+          const apiList = Array.isArray(res)
+            ? res
+            : Array.isArray(res?.movimientos)
+              ? res.movimientos
+              : Array.isArray(res?.data)
+                ? res.data
+                : [];
+          if (apiList.length) {
+            lista = [...apiList, ...lista];
+          }
+        } catch (_) {}
+      }
+
+      const vistos = new Set();
+      const unicos = lista.filter((item) => {
+        const clave = item.id ?? `${item.tipo}-${item.fecha}-${item.monto}-${item.descripcion || item.concepto || ''}`;
+        if (vistos.has(clave)) return false;
+        vistos.add(clave);
+        return true;
+      });
+
+      movimientosCategoria = unicos.filter(
+        (m) => obtenerCatMov(m) === categoriaActual.toLowerCase()
+      );
+      renderizar();
+    }
+
+    document.querySelectorAll('.filtro-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filtro-btn').forEach((b) => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        filtroActivo = btn.dataset.filtro;
+        renderizar();
+      });
+    });
+
+    cargarMovimientos();
+  </script>
+</body>
+</html>

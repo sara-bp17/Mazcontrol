@@ -21,7 +21,39 @@
       --blanco: #ffffff;
       --texto: #0f172a;
       --texto-secundario: #64748b;
+      --texto-label: #334155;
+      --texto-cancel: #475569;
       --borde: #e2e8f0;
+      --borde-tarjeta: rgba(226, 232, 240, 0.85);
+      --btn-cancel-bg: #f1f5f9;
+      --btn-cancel-hover: #e2e8f0;
+      --notif-hover: #f8fafc;
+      --cat-azul: #eff6ff;
+      --cat-ambar: #fffbeb;
+      --cat-verde: #ecfdf5;
+      --cat-indigo: #eef2ff;
+      --sombra-tarjeta-hover: 0 8px 20px rgba(15, 23, 42, 0.06);
+      --sombra-modal: 0 20px 35px rgba(15, 23, 42, 0.18);
+    }
+
+    body.dark-mode {
+      --fondo: #0b1220;
+      --blanco: #111827;
+      --texto: #f9fafb;
+      --texto-secundario: #94a3b8;
+      --texto-label: #e2e8f0;
+      --texto-cancel: #cbd5e1;
+      --borde: #1f2937;
+      --borde-tarjeta: #283548;
+      --btn-cancel-bg: #1e293b;
+      --btn-cancel-hover: #334155;
+      --notif-hover: #182234;
+      --cat-azul: rgba(37, 99, 235, 0.16);
+      --cat-ambar: rgba(245, 158, 11, 0.15);
+      --cat-verde: rgba(16, 185, 129, 0.15);
+      --cat-indigo: rgba(99, 102, 241, 0.16);
+      --sombra-tarjeta-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+      --sombra-modal: 0 20px 35px rgba(0, 0, 0, 0.55);
     }
 
     html, body {
@@ -30,9 +62,9 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--texto);
       background: var(--fondo);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Contenedor a pantalla completa */
     .app {
       width: 100%;
       min-height: 100vh;
@@ -40,16 +72,19 @@
       background: var(--fondo);
     }
 
-    /* Menú lateral igual a Reportes */
     .sidebar {
       width: 235px;
       flex: 0 0 235px;
       min-height: 100vh;
+      position: sticky;
+      top: 0;
+      height: 100vh;
       padding: 24px 14px 20px;
       display: flex;
       flex-direction: column;
       background: var(--sidebar);
       color: var(--sidebar-text);
+      overflow-y: auto;
     }
 
     .brand {
@@ -123,6 +158,7 @@
     .logout {
       margin-top: auto;
       padding: 16px 14px 4px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
     }
 
     .logout a {
@@ -140,7 +176,6 @@
       color: #fff;
     }
 
-    /* Área de trabajo */
     .main {
       min-width: 0;
       flex: 1;
@@ -161,13 +196,14 @@
       padding: 0 14px;
       border: 1px solid var(--borde);
       border-radius: 8px;
-      background: #fff;
-      color: #334155;
+      background: var(--blanco);
+      color: var(--texto-label);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       outline: none;
       cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .notification {
@@ -177,14 +213,14 @@
       place-items: center;
       border: 1px solid var(--borde);
       border-radius: 8px;
-      background: #fff;
+      background: var(--blanco);
       color: #f59e0b;
       cursor: pointer;
-      transition: background .15s ease;
+      transition: background .15s ease, border-color .15s ease;
     }
 
     .notification:hover {
-      background: #f8fafc;
+      background: var(--notif-hover);
     }
 
     .page-heading {
@@ -225,7 +261,6 @@
       transform: translateY(-1px);
     }
 
-    /* Cuadrícula de categorías */
     .categories-grid {
       width: 100%;
       max-width: 1040px;
@@ -242,17 +277,17 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      border: 1px solid rgba(226, 232, 240, 0.85);
+      border: 1px solid var(--borde-tarjeta);
       border-radius: 16px;
       color: var(--texto);
       font-family: inherit;
       cursor: pointer;
-      transition: transform .15s ease, box-shadow .15s ease;
+      transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease, border-color .2s ease;
     }
 
     .category-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--sombra-tarjeta-hover);
     }
 
     .category-card .emoji {
@@ -265,12 +300,11 @@
       font-weight: 600;
     }
 
-    .renta, .transporte { background: #eff6ff; }
-    .mercancia, .comida { background: #fffbeb; }
-    .servicios { background: #ecfdf5; }
-    .otros { background: #eef2ff; }
+    .renta, .transporte { background: var(--cat-azul); }
+    .mercancia, .comida { background: var(--cat-ambar); }
+    .servicios { background: var(--cat-verde); }
+    .otros { background: var(--cat-indigo); }
 
-    /* Ventana modal para agregar categoría */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -290,8 +324,10 @@
       max-width: 380px;
       padding: 26px;
       border-radius: 16px;
-      background: #fff;
-      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      box-shadow: var(--sombra-modal);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .modal h2 {
@@ -305,7 +341,7 @@
       margin: 0 0 6px;
       font-size: 13px;
       font-weight: 500;
-      color: #334155;
+      color: var(--texto-label);
     }
 
     .modal input {
@@ -315,9 +351,12 @@
       padding: 0 13px;
       border: 1px solid var(--borde);
       border-radius: 8px;
+      background: var(--blanco);
+      color: var(--texto);
       font-family: inherit;
       font-size: 14px;
       outline: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .modal input:focus {
@@ -342,12 +381,11 @@
       cursor: pointer;
     }
 
-    .cancel { background: #f1f5f9; color: #475569; }
-    .cancel:hover { background: #e2e8f0; }
+    .cancel { background: var(--btn-cancel-bg); color: var(--texto-cancel); }
+    .cancel:hover { background: var(--btn-cancel-hover); }
     .save { background: var(--azul); color: #fff; }
     .save:hover { background: var(--azul-hover); }
 
-    /* Adaptación responsive */
     @media (max-width: 768px) {
       .sidebar {
         width: 68px;
@@ -395,23 +433,23 @@
           <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
           <span class="nav-label">Inicio</span>
         </a>
-        <a href="registrar-gasto.html">
+        <a href="registrar_gasto.html">
           <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
           <span class="nav-label">Registrar gasto</span>
         </a>
-        <a href="registrar-ingreso.html">
+        <a href="RegistrarIngreso.html">
           <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
           <span class="nav-label">Registrar ingreso</span>
         </a>
-        <a href="inventario.html">
+        <a href="invetario.html">
           <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
           <span class="nav-label">Inventario</span>
         </a>
-        <a href="historial.html">
+        <a href="Historial.html">
           <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
           <span class="nav-label">Historial</span>
         </a>
-        <a class="active" href="categorias.html" aria-current="page">
+        <a href="categorias.html" class="active" aria-current="page">
           <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
           <span class="nav-label">Categorías</span>
         </a>
@@ -430,7 +468,7 @@
       </nav>
 
       <div class="logout">
-        <a href="login.html">
+        <a href="login.html" id="btnLogout">
           <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
           <span class="logout-label">Cerrar sesión</span>
         </a>
@@ -508,6 +546,22 @@
   </div>
 
   <script>
+    const DARK_MODE_KEY = 'mazcontrol_dark_mode';
+    const STORAGE_CATS_KEY = 'mazcontrol_categorias';
+    const CATEGORIAS_BASE = ['Renta', 'Mercancía', 'Servicios', 'Transporte', 'Comida', 'Otros'];
+
+    function aplicarModoOscuro(activo) {
+      document.body.classList.toggle('dark-mode', Boolean(activo));
+    }
+
+    aplicarModoOscuro(localStorage.getItem(DARK_MODE_KEY) === 'true');
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === DARK_MODE_KEY) {
+        aplicarModoOscuro(event.newValue === 'true');
+      }
+    });
+
     const btnAgregar = document.getElementById("btnAgregar");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const btnCancelar = document.getElementById("btnCancelar");
@@ -515,6 +569,99 @@
     const nombreCategoria = document.getElementById("nombreCategoria");
     const categoriesGrid = document.getElementById("categoriesGrid");
     const businessSelect = document.getElementById("businessSelect");
+    const btnLogout = document.getElementById("btnLogout");
+    const navLinks = Array.from(document.querySelectorAll(".nav a"));
+
+    function normalizarRuta(ruta) {
+      return (ruta || "")
+        .split("?")[0]
+        .split("#")[0]
+        .split("/")
+        .pop()
+        .toLowerCase()
+        .trim();
+    }
+
+    function marcarEnlaceActivo(archivoObjetivo) {
+      const objetivo = normalizarRuta(archivoObjetivo);
+      navLinks.forEach((enlace) => {
+        const destino = normalizarRuta(enlace.getAttribute("href"));
+        const esActivo = Boolean(objetivo) && destino === objetivo;
+        enlace.classList.toggle("active", esActivo);
+        if (esActivo) {
+          enlace.setAttribute("aria-current", "page");
+        } else {
+          enlace.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    marcarEnlaceActivo(normalizarRuta(window.location.pathname) || "categorias.html");
+
+    navLinks.forEach((enlace) => {
+      enlace.addEventListener("click", function () {
+        marcarEnlaceActivo(this.getAttribute("href"));
+      });
+    });
+
+    if (btnLogout) {
+      btnLogout.addEventListener("click", () => {
+        localStorage.removeItem("token");
+      });
+    }
+
+    function obtenerCategoriasGuardadas() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY) || "[]");
+        const baseDom = Array.from(categoriesGrid.querySelectorAll(".category-card"))
+          .map((c) => (c.dataset.category || "").trim())
+          .filter(Boolean);
+        const combinadas = [...CATEGORIAS_BASE, ...baseDom, ...(Array.isArray(raw) ? raw : [])];
+        return Array.from(new Set(combinadas.map((n) => String(n).trim()).filter(Boolean)));
+      } catch (_) {
+        return [...CATEGORIAS_BASE];
+      }
+    }
+
+    function guardarCategoriaEnStorage(nombre) {
+      const actual = obtenerCategoriasGuardadas();
+      const existe = actual.some((c) => c.toLowerCase() === nombre.toLowerCase());
+      if (!existe) {
+        actual.push(nombre);
+      }
+      localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(actual));
+    }
+
+    function crearTarjetaCategoria(nombre) {
+      const tarjeta = document.createElement("button");
+      tarjeta.type = "button";
+      tarjeta.className = "category-card otros";
+      tarjeta.dataset.category = nombre;
+
+      const emoji = document.createElement("span");
+      emoji.className = "emoji";
+      emoji.textContent = "•••";
+
+      const texto = document.createElement("span");
+      texto.className = "category-name";
+      texto.textContent = nombre;
+
+      tarjeta.append(emoji, texto);
+      return tarjeta;
+    }
+
+    (function cargarCategoriasPersistidas() {
+      const todas = obtenerCategoriasGuardadas();
+      todas.forEach((nombre) => {
+        const yaExiste = Array.from(categoriesGrid.querySelectorAll(".category-card")).some(
+          (card) => (card.dataset.category || "").trim().toLowerCase() === nombre.toLowerCase()
+        );
+        if (!yaExiste) {
+          categoriesGrid.appendChild(crearTarjetaCategoria(nombre));
+        }
+      });
+      localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(todas));
+    })();
 
     function abrirModal() {
       modalBackdrop.classList.add("open");
@@ -533,27 +680,30 @@
       if (event.target === modalBackdrop) cerrarModal();
     });
 
+    categoriesGrid.addEventListener("click", function (event) {
+      const tarjeta = event.target.closest(".category-card");
+      if (!tarjeta) return;
+      const categoria = encodeURIComponent((tarjeta.dataset.category || "").trim());
+      if (categoria) {
+        window.location.href = `movimientos_categoria.html?categoria=${categoria}`;
+      }
+    });
+
     formCategoria.addEventListener("submit", function (event) {
       event.preventDefault();
 
       const nombre = nombreCategoria.value.trim();
       if (!nombre) return;
 
-      const tarjeta = document.createElement("button");
-      tarjeta.type = "button";
-      tarjeta.className = "category-card otros";
-      tarjeta.dataset.category = nombre;
+      const yaExiste = Array.from(categoriesGrid.querySelectorAll(".category-card")).some(
+        (card) => (card.dataset.category || "").trim().toLowerCase() === nombre.toLowerCase()
+      );
 
-      const emoji = document.createElement("span");
-      emoji.className = "emoji";
-      emoji.textContent = "•••";
+      if (!yaExiste) {
+        categoriesGrid.appendChild(crearTarjetaCategoria(nombre));
+      }
 
-      const texto = document.createElement("span");
-      texto.className = "category-name";
-      texto.textContent = nombre;
-
-      tarjeta.append(emoji, texto);
-      categoriesGrid.appendChild(tarjeta);
+      guardarCategoriaEnStorage(nombre);
       cerrarModal();
     });
 

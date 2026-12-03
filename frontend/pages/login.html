@@ -240,12 +240,6 @@
       <h1 class="nombre-sistema">Mazcontrol</h1>
       <p class="descripcion">Controla tus finanzas, crece tu negocio</p>
 
-      <!--
-        CONEXIÓN CON LA BASE DE DATOS:
-        Este formulario debe enviar correo y contraseña al backend.
-        El backend consultará TiDB, tabla "usuarios", para validar las
-        credenciales y obtener el negocio vinculado en "negocios".
-      -->
       <form class="formulario" id="formLogin" action="/api/auth/login" method="POST">
 
         <div class="grupo-campo">
@@ -304,7 +298,7 @@
     </section>
   </main>
 
-<script src="../js/api.js"></script>
+  <script src="../js/api.js"></script>
   <script>
     const formLogin = document.getElementById("formLogin");
     const campoCorreo = document.getElementById("correo");
@@ -323,7 +317,6 @@
       mensajeError.style.display = "none";
     }
 
-    /* Mostrar u ocultar la contraseña */
     btnMostrarPassword.addEventListener("click", function () {
       const estaOculta = campoPassword.type === "password";
       campoPassword.type = estaOculta ? "text" : "password";
@@ -334,7 +327,6 @@
       );
     });
 
-    /* Enviar credenciales al backend */
     formLogin.addEventListener("submit", async function (e) {
       e.preventDefault();
       ocultarError();
