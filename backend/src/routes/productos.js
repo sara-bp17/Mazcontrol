@@ -2,6 +2,8 @@ const router = require('express').Router();
 const { randomUUID } = require('crypto');
 const pool = require('../config/tidb');
 const auth = require('../middleware/auth');
+const { mongoose } = require('../config/mongodb');
+const ProductoExtra = require('../models/ProductoExtra');
 
 // Listar productos activos del negocio
 router.get('/', auth, async (req, res) => {
@@ -18,7 +20,16 @@ router.get('/', auth, async (req, res) => {
 
 // Crear un producto
 router.post('/', auth, async (req, res) => {
-  const { nombre, unidad = 'pieza', costo = 0, precio_venta = 0, stock_actual = 0, stock_minimo = 0, categoriaId = null } = req.body;
+  const {
+    nombre,
+    unidad = 'pieza',
+    costo = 0,
+    precio_venta = 0,
+    stock_actual = 0,
+    stock_minimo = 0,
+    categoriaId = null,
+    campos,
+  } = req.body;
 
   if (!nombre) {
     return res.status(400).json({ error: 'El nombre del producto es obligatorio' });
@@ -32,6 +43,19 @@ router.post('/', auth, async (req, res) => {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, req.usuario.negocioId, categoriaId, nombre, unidad, costo, precio_venta, stock_actual, stock_minimo]
     );
+
+    if (campos && typeof campos === 'object' && mongoose.connection.readyState === 1) {
+      try {
+        await ProductoExtra.findOneAndUpdate(
+          { productoId: id, negocioId: req.usuario.negocioId },
+          { productoId: id, negocioId: req.usuario.negocioId, campos },
+          { upsert: true, new: true }
+        );
+      } catch (errMongo) {
+        console.warn('No se pudieron guardar los campos extra en MongoDB:', errMongo.message);
+      }
+    }
+
     res.status(201).json({ id, mensaje: 'Producto creado' });
   } catch (e) {
     res.status(500).json({ error: 'No se pudo crear el producto' });
@@ -40,21 +64,52 @@ router.post('/', auth, async (req, res) => {
 
 // Editar un producto
 router.put('/:id', auth, async (req, res) => {
-  const { nombre, unidad, costo, precio_venta, stock_minimo, categoriaId } = req.body;
+  const { nombre, unidad, costo, precio_venta, stock_actual, stock_minimo, categoriaId, campos } = req.body;
+
+  if (!nombre) {
+    return res.status(400).json({ error: 'El nombre del producto es obligatorio' });
+  }
 
   try {
+    // COALESCE conserva el valor actual cuando el campo no viene en la petición
     const [resultado] = await pool.query(
-      `UPDATE productos 
-       SET nombre = ?, unidad = ?, costo = ?, precio_venta = ?, stock_minimo = ?, categoria_id = ?
-       WHERE id = ? AND negocio_id = ? AND activo = TRUE`,
-      [nombre, unidad, costo, precio_venta, stock_minimo, categoriaId || null, req.params.id, req.usuario.negocioId]
+      `UPDATE productos
+       SET nombre = ?, unidad = COALESCE(?, unidad), costo = COALESCE(?, costo),
+           precio_venta = COALESCE(?, precio_venta), stock_actual = COALESCE(?, stock_actual),
+           stock_minimo = COALESCE(?, stock_minimo), categoria_id = COALESCE(?, categoria_id)
+       WHERE id = ? AND negocio_id = ?`,
+      [
+        nombre,
+        unidad ?? null,
+        costo ?? null,
+        precio_venta ?? null,
+        stock_actual ?? null,
+        stock_minimo ?? null,
+        categoriaId ?? null,
+        req.params.id,
+        req.usuario.negocioId
+      ]
     );
 
     if (resultado.affectedRows === 0) {
       return res.status(404).json({ error: 'Producto no encontrado' });
     }
+
+    if (campos && typeof campos === 'object' && mongoose.connection.readyState === 1) {
+      try {
+        await ProductoExtra.findOneAndUpdate(
+          { productoId: req.params.id, negocioId: req.usuario.negocioId },
+          { productoId: req.params.id, negocioId: req.usuario.negocioId, campos },
+          { upsert: true, new: true }
+        );
+      } catch (errMongo) {
+        console.warn('No se pudieron actualizar los campos extra en MongoDB:', errMongo.message);
+      }
+    }
+
     res.json({ mensaje: 'Producto actualizado' });
   } catch (e) {
+    console.error('Error al actualizar producto:', e);
     res.status(500).json({ error: 'No se pudo actualizar el producto' });
   }
 });
@@ -77,15 +132,3 @@ router.delete('/:id', auth, async (req, res) => {
 });
 
 module.exports = router;
-
-const ProductoExtra = require('../models/ProductoExtra');
-
-// Al crear (POST /api/productos) o editar (PUT /api/productos/:id):
-if (req.body.campos) {
-  await ProductoExtra.findOneAndUpdate(
-    { productoId, negocioId: req.negocioId },
-    { productoId, negocioId: req.negocioId, campos: req.body.campos },
-    { upsert: true, new: true }
-  );
-}
-
