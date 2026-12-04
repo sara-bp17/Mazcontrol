@@ -3,7 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const pool = require('./config/tidb');
-const { conectarMongo, mongoose } = require('./config/mongodb');
+const { mantenerConexionMongo, mongoose } = require('./config/mongodb');
 const { iniciarReintentoMongo } = require('./services/reintentoMongo');
 const { iniciarRespaldoAutomatico } = require('./services/respaldo');
 
@@ -50,7 +50,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Error interno del servidor' });
 });
 
-conectarMongo().catch((err) => console.log('Error MongoDB:', err.message));
+mantenerConexionMongo();
 iniciarReintentoMongo();
 iniciarRespaldoAutomatico();
 

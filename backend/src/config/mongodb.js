@@ -13,4 +13,15 @@ async function conectarMongo() {
   });
 }
 
-module.exports = { conectarMongo, mongoose };
+// Si la conexión inicial falla (p. ej. Mongo estaba caído al arrancar el servidor), mongoose no vuelve a intentarlo solo.
+// Esto reintenta cada 30 s mientras no haya conexión; una vez conectado, el driver se reconecta por su cuenta.
+function mantenerConexionMongo() {
+  const intentar = () => {
+    if (mongoose.connection.readyState !== 0) return; // 1 = conectado, 2 = conectando
+    conectarMongo().catch((err) => console.log('Error MongoDB:', err.message));
+  };
+  intentar();
+  setInterval(intentar, 30 * 1000).unref();
+}
+
+module.exports = { conectarMongo, mantenerConexionMongo, mongoose };
