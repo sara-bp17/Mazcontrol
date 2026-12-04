@@ -27,6 +27,12 @@ app.get('/api/salud', async (req, res) => {
   res.json(estado);
 });
 
+// Si TiDB está caído, todo lo demás responde 503 de inmediato (sin esperar timeouts); el frontend usa su caché de lectura.
+app.use('/api', (req, res, next) => {
+  if (!pool.tidbCaida()) return next();
+  res.status(503).json({ error: 'Sin conexión con la base de datos', tidbCaida: true });
+});
+
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/categorias', require('./routes/categorias'));
 app.use('/api/gastos', require('./routes/gastos'));
@@ -51,6 +57,8 @@ app.use((err, req, res, next) => {
 });
 
 mantenerConexionMongo();
+pool.comprobarTidb();
+setInterval(() => pool.comprobarTidb(), 10 * 1000).unref();
 iniciarReintentoMongo();
 iniciarRespaldoAutomatico();
 
