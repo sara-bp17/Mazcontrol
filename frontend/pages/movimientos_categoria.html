@@ -323,6 +323,10 @@
       font-size: 14px;
     }
 
+    td a.ver { color: var(--azul); font-weight: 600; }
+    td a.ver:hover { text-decoration: underline; }
+    .pend { margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(245,158,11,.15); color: #b45309; }
+
     @media (max-width: 768px) {
       .sidebar {
         width: 68px;
@@ -339,60 +343,7 @@
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <span class="brand-name">Mazcontrol</span>
-      </div>
-
-      <nav class="nav" aria-label="Menú principal">
-        <a href="inicio.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-          <span class="nav-label">Inicio</span>
-        </a>
-        <a href="registrar_gasto.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
-          <span class="nav-label">Registrar gasto</span>
-        </a>
-        <a href="RegistrarIngreso.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
-          <span class="nav-label">Registrar ingreso</span>
-        </a>
-        <a href="invetario.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <span class="nav-label">Inventario</span>
-        </a>
-        <a href="Historial.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="nav-label">Historial</span>
-        </a>
-        <a href="categorias.html" class="active" aria-current="page">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-          <span class="nav-label">Categorías</span>
-        </a>
-        <a href="presupuestos.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
-          <span class="nav-label">Presupuestos</span>
-        </a>
-        <a href="reportes.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
-          <span class="nav-label">Reportes</span>
-        </a>
-        <a href="configuracion.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-          <span class="nav-label">Configuración</span>
-        </a>
-      </nav>
-
-      <div class="logout">
-        <a href="login.html" id="btnCerrarSesion">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
-          <span class="logout-label">Cerrar sesión</span>
-        </a>
-      </div>
-    </aside>
+    <aside class="sidebar"></aside>
 
     <main class="contenido">
       <div class="encabezado-top">
@@ -426,6 +377,7 @@
         <button type="button" class="filtro-btn" data-filtro="ingreso">Ingresos</button>
         <button type="button" class="filtro-btn" data-filtro="gasto">Gastos</button>
       </div>
+      <div id="avisoError"></div>
 
       <section class="tabla-box">
         <table>
@@ -444,132 +396,96 @@
   </div>
 
   <script src="../js/api.js"></script>
+  <script src="../js/shell.js"></script>
   <script>
-    const DARK_MODE_KEY = 'mazcontrol_dark_mode';
-    const STORAGE_MOVS_KEY = 'mazcontrol_movimientos';
-
-    document.body.classList.toggle('dark-mode', localStorage.getItem(DARK_MODE_KEY) === 'true');
-    window.addEventListener('storage', (e) => {
-      if (e.key === DARK_MODE_KEY) {
-        document.body.classList.toggle('dark-mode', e.newValue === 'true');
-      }
-    });
-
-    document.getElementById('btnCerrarSesion').addEventListener('click', (e) => {
-      e.preventDefault();
-      if (typeof cerrarSesion === 'function') cerrarSesion('login.html');
-      else {
-        localStorage.removeItem('token');
-        window.location.href = 'login.html';
-      }
-    });
-
     const params = new URLSearchParams(window.location.search);
-    const categoriaActual = (params.get('categoria') || 'Categoría').trim();
-    document.getElementById('tituloCategoria').textContent = categoriaActual;
-    document.title = `Mazcontrol | ${categoriaActual}`;
-
-    const catEncoded = encodeURIComponent(categoriaActual);
-    document.getElementById('linkIngreso').href = `RegistrarIngreso.html?categoria=${catEncoded}`;
-    document.getElementById('linkGasto').href = `registrar_gasto.html?categoria=${catEncoded}`;
+    let categoriaId = (params.get('categoriaId') || '').trim();
+    let categoriaNombre = (params.get('categoria') || '').trim();
 
     let movimientosCategoria = [];
     let filtroActivo = 'todos';
 
-    function formatoMoneda(num) {
-      return Number(num || 0).toLocaleString('es-MX', {
-        style: 'currency',
-        currency: 'MXN'
-      });
+    function ponerTitulo() {
+      const nombre = categoriaNombre || 'Categoría';
+      document.getElementById('tituloCategoria').textContent = nombre;
+      document.title = `Mazcontrol | ${nombre}`;
+      const catEncoded = encodeURIComponent(categoriaNombre);
+      document.getElementById('linkIngreso').href = `RegistrarIngreso.html?categoria=${catEncoded}`;
+      document.getElementById('linkGasto').href = `registrar_gasto.html?categoria=${catEncoded}`;
     }
 
-    function obtenerCatMov(mov) {
-      return String(
-        mov.categoria || mov.categoria_nombre || mov.category || ''
-      ).trim().toLowerCase();
+    function fechaLegible(f) {
+      if (!f) return '—';
+      const [a, m, d] = String(f).slice(0, 10).split('-').map(Number);
+      if (!a) return escaparHtml(f);
+      return new Date(a, m - 1, d).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
     }
 
     function renderizar() {
-      const ingresos = movimientosCategoria
-        .filter((m) => String(m.tipo).toLowerCase() === 'ingreso')
+      const suma = (tipo) => movimientosCategoria
+        .filter((m) => m.tipo === tipo)
         .reduce((acc, m) => acc + (Number(m.monto) || 0), 0);
-
-      const gastos = movimientosCategoria
-        .filter((m) => String(m.tipo).toLowerCase() === 'gasto')
-        .reduce((acc, m) => acc + (Number(m.monto) || 0), 0);
-
-      const balance = ingresos - gastos;
-
+      const ingresos = suma('ingreso');
+      const gastos = suma('gasto');
       document.getElementById('totalIngresos').textContent = formatoMoneda(ingresos);
       document.getElementById('totalGastos').textContent = formatoMoneda(gastos);
-      document.getElementById('totalBalance').textContent = formatoMoneda(balance);
+      document.getElementById('totalBalance').textContent = formatoMoneda(ingresos - gastos);
 
-      const filtrados = movimientosCategoria.filter((m) => {
-        if (filtroActivo === 'todos') return true;
-        return String(m.tipo).toLowerCase() === filtroActivo;
-      });
-
+      const filtrados = movimientosCategoria.filter((m) => filtroActivo === 'todos' || m.tipo === filtroActivo);
       const tbody = document.getElementById('cuerpoMovimientos');
       if (!filtrados.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="vacio">No hay movimientos registrados en "${categoriaActual}".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="vacio">No hay movimientos registrados en "${escaparHtml(categoriaNombre || 'esta categoría')}".</td></tr>`;
         return;
       }
-
       tbody.innerHTML = filtrados.map((m) => {
-        const esIngreso = String(m.tipo).toLowerCase() === 'ingreso';
-        const desc = m.descripcion || m.concepto || 'Sin descripción';
-        const fecha = m.fecha || '—';
-        const signo = esIngreso ? '+' : '-';
+        const esIngreso = m.tipo === 'ingreso';
+        const href = `detalle-movimiento.html?id=${encodeURIComponent(m.id)}&tipo=${encodeURIComponent(m.tipo)}`;
+        const pend = m.detalles_pendientes ? '<span class="pend">Detalles pendientes</span>' : '';
         return `
           <tr>
-            <td>${fecha}</td>
+            <td>${fechaLegible(m.fecha)}</td>
             <td><span class="badge ${esIngreso ? 'badge-ingreso' : 'badge-gasto'}">${esIngreso ? 'Ingreso' : 'Gasto'}</span></td>
-            <td>${desc}</td>
-            <td class="${esIngreso ? 'monto-ingreso' : 'monto-gasto'}"><strong>${signo}${formatoMoneda(Math.abs(Number(m.monto) || 0))}</strong></td>
-          </tr>
-        `;
+            <td><a class="ver" href="${href}">${escaparHtml(m.concepto || 'Sin descripción')}</a>${pend}</td>
+            <td class="${esIngreso ? 'monto-ingreso' : 'monto-gasto'}"><strong>${esIngreso ? '+' : '-'}${escaparHtml(formatoMoneda(Math.abs(Number(m.monto) || 0)))}</strong></td>
+          </tr>`;
       }).join('');
     }
 
+    function mostrarVacio(texto) {
+      document.getElementById('cuerpoMovimientos').innerHTML = `<tr><td colspan="4" class="vacio">${escaparHtml(texto)}</td></tr>`;
+    }
+
     async function cargarMovimientos() {
-      let lista = [];
-
       try {
-        const locales = JSON.parse(localStorage.getItem(STORAGE_MOVS_KEY) || '[]');
-        if (Array.isArray(locales)) lista = [...locales];
-      } catch (_) {}
+        // Si solo viene el nombre, se busca el id real en /categorias
+        if (!categoriaId && categoriaNombre) {
+          const cats = await llamarApi('/categorias', 'GET', undefined, { cache: 'categorias-todas' });
+          const buscada = (Array.isArray(cats) ? cats : []).find(
+            (c) => String(c.nombre).trim().toLowerCase() === categoriaNombre.toLowerCase()
+          );
+          if (!buscada) { mostrarVacio(`No se encontró la categoría "${categoriaNombre}".`); return; }
+          categoriaId = String(buscada.id);
+        }
+        if (!categoriaId) { mostrarVacio('Selecciona una categoría desde la página de Categorías.'); return; }
 
-      if (typeof llamarApi === 'function') {
-        try {
-          const res = await llamarApi('/movimientos', 'GET', undefined, {
-            redirigirEn401: false,
-            mostrarError: false
-          });
-          const apiList = Array.isArray(res)
-            ? res
-            : Array.isArray(res?.movimientos)
-              ? res.movimientos
-              : Array.isArray(res?.data)
-                ? res.data
-                : [];
-          if (apiList.length) {
-            lista = [...apiList, ...lista];
-          }
-        } catch (_) {}
+        const datos = await llamarApi(`/movimientos?categoriaId=${encodeURIComponent(categoriaId)}`, 'GET', undefined,
+          { cache: `movimientos-categoria-${categoriaId}` });
+        movimientosCategoria = Array.isArray(datos) ? datos : [];
+        if (!categoriaNombre && movimientosCategoria[0] && movimientosCategoria[0].categoria) {
+          categoriaNombre = movimientosCategoria[0].categoria;
+        }
+        if (!categoriaNombre) {
+          try {
+            const cats = await llamarApi('/categorias', 'GET', undefined, { cache: 'categorias-todas', mostrarError: false });
+            const c = (Array.isArray(cats) ? cats : []).find((x) => String(x.id) === categoriaId);
+            if (c) categoriaNombre = c.nombre;
+          } catch (_) { /* el título queda genérico */ }
+        }
+        ponerTitulo();
+        renderizar();
+      } catch (e) {
+        mostrarVacio(e.message || 'No se pudieron cargar los movimientos.');
       }
-
-      const vistos = new Set();
-      const unicos = lista.filter((item) => {
-        const clave = item.id ?? `${item.tipo}-${item.fecha}-${item.monto}-${item.descripcion || item.concepto || ''}`;
-        if (vistos.has(clave)) return false;
-        vistos.add(clave);
-        return true;
-      });
-
-      movimientosCategoria = unicos.filter(
-        (m) => obtenerCatMov(m) === categoriaActual.toLowerCase()
-      );
-      renderizar();
     }
 
     document.querySelectorAll('.filtro-btn').forEach((btn) => {
@@ -581,6 +497,7 @@
       });
     });
 
+    ponerTitulo();
     cargarMovimientos();
   </script>
 </body>

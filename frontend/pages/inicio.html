@@ -363,15 +363,30 @@
     }
 
     .barra {
-      width: 36px;
+      width: 18px;
       height: calc(var(--valor) / var(--max) * 100%);
       min-height: 2px;
-      background: var(--azul-claro);
-      border-radius: 6px 6px 0 0;
+      border-radius: 5px 5px 0 0;
       transition: height .25s ease;
     }
-
-    .columna:last-child .barra { background: var(--azul); }
+    .barra.ingreso { background: var(--azul); }
+    .barra.gasto { background: var(--rojo); }
+    .area-barra { gap: 4px; }
+    .leyenda-grafica { display: flex; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--gris); }
+    .leyenda-grafica .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+    .leyenda-grafica .dot.ingreso { background: var(--azul); }
+    .leyenda-grafica .dot.gasto { background: var(--rojo); }
+    .vacio-grafica { margin: auto; color: var(--gris); font-size: 13px; }
+    .error-carga { margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-size: 14px; }
+    .aviso-presupuesto { margin-bottom: 20px; padding: 12px 16px; border-radius: 10px; font-size: 14px; border: 1px solid; }
+    .aviso-presupuesto.aviso { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .aviso-presupuesto.critico { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .aviso-presupuesto a { text-decoration: underline; font-weight: 600; }
+    body.dark-mode .aviso-presupuesto.aviso { background: rgba(245,158,11,.14); color: #fbbf24; border-color: rgba(245,158,11,.35); }
+    body.dark-mode .aviso-presupuesto.critico { background: rgba(239,68,68,.14); color: #fca5a5; border-color: rgba(239,68,68,.35); }
+    .enlace-pres { color: var(--azul); text-decoration: underline; font-weight: 600; }
+    .sin-consumo { color: var(--gris); font-size: 13px; }
+    [hidden] { display: none !important; }
 
     .columna span { margin-top: 12px; font-size: 12px; color: var(--gris); }
 
@@ -458,60 +473,7 @@
   <div class="app">
 
     <!-- ========== BARRA LATERAL ========== -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <span class="brand-name">Mazcontrol</span>
-      </div>
-
-      <nav class="nav" aria-label="Menú principal">
-        <a href="inicio.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-          <span class="nav-label">Inicio</span>
-        </a>
-        <a href="registrar_gasto.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
-          <span class="nav-label">Registrar gasto</span>
-        </a>
-        <a href="RegistrarIngreso.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
-          <span class="nav-label">Registrar ingreso</span>
-        </a>
-        <a href="invetario.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <span class="nav-label">Inventario</span>
-        </a>
-        <a href="Historial.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="nav-label">Historial</span>
-        </a>
-        <a href="categorias.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-          <span class="nav-label">Categorías</span>
-        </a>
-        <a href="presupuestos.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
-          <span class="nav-label">Presupuestos</span>
-        </a>
-        <a href="reportes.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
-          <span class="nav-label">Reportes</span>
-        </a>
-        <a href="configuracion.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-          <span class="nav-label">Configuración</span>
-        </a>
-      </nav>
-
-      <div class="logout">
-        <a href="login.html" id="btnCerrarSesion">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
-          <span class="logout-label">Cerrar sesión</span>
-        </a>
-      </div>
-    </aside>
+    <aside class="sidebar"></aside>
 
     <!-- ========== CONTENIDO PRINCIPAL ========== -->
     <main class="contenido">
@@ -526,6 +488,9 @@
           <button type="button" class="campana" aria-label="Notificaciones">🔔</button>
         </div>
       </header>
+
+      <div id="error-carga" class="error-carga" role="alert" hidden></div>
+      <div id="aviso-presupuesto" class="aviso-presupuesto" role="alert" hidden></div>
 
       <!-- Tarjetas de resumen -->
       <section class="resumen">
@@ -555,36 +520,11 @@
             <span class="unidad">Miles de pesos (MXN)</span>
           </div>
 
+          <div class="leyenda-grafica"><span><i class="dot ingreso"></i>Ingresos</span><span><i class="dot gasto"></i>Gastos</span></div>
+          <p class="vacio-grafica" id="grafica-vacia" hidden>Aún no hay movimientos en los últimos 6 meses.</p>
           <div class="grafica" id="grafica-contenedor">
-            <ul class="eje-y" id="eje-y">
-              <li>7</li><li>6</li><li>5</li><li>4</li><li>3</li><li>2</li><li>1</li><li>0</li>
-            </ul>
-            <div class="barras" id="grafica-barras">
-              <div class="columna" data-campo="mes-1">
-                <div class="area-barra"><div class="barra" style="--valor: 0"></div></div>
-                <span>Mes 1</span>
-              </div>
-              <div class="columna" data-campo="mes-2">
-                <div class="area-barra"><div class="barra" style="--valor: 0"></div></div>
-                <span>Mes 2</span>
-              </div>
-              <div class="columna" data-campo="mes-3">
-                <div class="area-barra"><div class="barra" style="--valor: 0"></div></div>
-                <span>Mes 3</span>
-              </div>
-              <div class="columna" data-campo="mes-4">
-                <div class="area-barra"><div class="barra" style="--valor: 0"></div></div>
-                <span>Mes 4</span>
-              </div>
-              <div class="columna" data-campo="mes-5">
-                <div class="area-barra"><div class="barra" style="--valor: 0"></div></div>
-                <span>Mes 5</span>
-              </div>
-              <div class="columna" data-campo="mes-6">
-                <div class="area-barra"><div class="barra" style="--valor: 0"></div></div>
-                <span>Mes 6</span>
-              </div>
-            </div>
+            <ul class="eje-y" id="eje-y"></ul>
+            <div class="barras" id="grafica-barras"></div>
           </div>
         </article>
 
@@ -595,23 +535,19 @@
             <span class="etiqueta">IA Stock</span>
           </div>
 
-          <p class="alerta-texto">
-            <span id="alerta-producto">Sin alertas por ahora</span>:
-            quedan <strong><span id="alerta-piezas">0</span> piezas</strong>
-            (<span id="alerta-dias">0</span> días de stock)
-          </p>
+          <p class="alerta-texto" id="alerta-texto">Cargando…</p>
 
-          <dl class="detalle">
+          <dl class="detalle" id="detalle-stock" hidden>
             <dt>Consumo promedio:</dt>
-            <dd><span id="consumo-promedio">0.0</span> pzas / día</dd>
-            <dt>Presupuesto mensual:</dt>
-            <dd>
-              <span id="presupuesto-porcentaje">0</span>% usado<br>
-              (<span id="presupuesto-usado">$0</span> / <span id="presupuesto-total">$0</span>)
-            </dd>
+            <dd id="consumo-promedio">—</dd>
           </dl>
 
-          <a href="invetario.html" class="boton">Ver inventario completo →</a>
+          <dl class="detalle">
+            <dt>Presupuesto mensual:</dt>
+            <dd id="presupuesto-detalle">—</dd>
+          </dl>
+
+          <a href="inventario.html" class="boton">Ver inventario completo →</a>
         </article>
 
       </section>
@@ -619,231 +555,138 @@
   </div>
 
   <script src="../js/api.js"></script>
+  <script src="../js/shell.js"></script>
   <script>
-    const DARK_MODE_KEY = 'mazcontrol_dark_mode';
-    const STORAGE_MOVS_KEY = 'mazcontrol_movimientos';
-    const STORAGE_BUDGETS_KEY = 'mazcontrol_presupuestos';
-
-    function aplicarModoOscuro(activo) {
-      document.body.classList.toggle('dark-mode', Boolean(activo));
-    }
-
-    aplicarModoOscuro(localStorage.getItem(DARK_MODE_KEY) === 'true');
-
-    window.addEventListener('storage', (event) => {
-      if (event.key === DARK_MODE_KEY) {
-        aplicarModoOscuro(event.newValue === 'true');
-      }
-      if (event.key === STORAGE_MOVS_KEY || event.key === STORAGE_BUDGETS_KEY) {
-        cargarResumenInicio();
-      }
-    });
-
-    const paginaActual = window.location.pathname.split('/').pop() || 'inicio.html';
-    document.querySelectorAll('.nav a').forEach((enlace) => {
-      const destino = enlace.getAttribute('href');
-      if (destino === paginaActual) {
-        enlace.classList.add('active');
-        enlace.setAttribute('aria-current', 'page');
-      } else {
-        enlace.classList.remove('active');
-        enlace.removeAttribute('aria-current');
-      }
-    });
-
-    if (typeof exigirSesion === 'function' && !exigirSesion('login.html')) {
-      throw new Error('Sesión requerida');
-    }
-
-    const usuarioNombreEl = document.getElementById('usuario-nombre');
-    const btnCerrarSesion = document.getElementById('btnCerrarSesion');
-
-    const nombreGuardado = localStorage.getItem('usuarioNombre');
-    if (nombreGuardado && usuarioNombreEl) {
-      usuarioNombreEl.textContent = nombreGuardado;
-    }
-
-    btnCerrarSesion.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (typeof cerrarSesion === 'function') {
-        cerrarSesion('login.html');
-      } else {
-        localStorage.removeItem('token');
-        window.location.href = 'login.html';
-      }
-    });
-
     function formatearPesos(monto) {
-      return new Intl.NumberFormat('es-MX', {
-        style: 'currency',
-        currency: 'MXN',
-        maximumFractionDigits: 0
-      }).format(Number(monto) || 0);
+      return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(Number(monto) || 0);
     }
 
-    async function obtenerMovimientos() {
-      let lista = [];
-      try {
-        const locales = JSON.parse(localStorage.getItem(STORAGE_MOVS_KEY) || '[]');
-        if (Array.isArray(locales)) lista = [...locales];
-      } catch (_) {}
-
-      if (typeof llamarApi === 'function') {
-        try {
-          const res = await llamarApi('/movimientos', 'GET', undefined, {
-            redirigirEn401: false,
-            mostrarError: false
-          });
-          const apiList = Array.isArray(res)
-            ? res
-            : Array.isArray(res?.movimientos)
-              ? res.movimientos
-              : Array.isArray(res?.data)
-                ? res.data
-                : [];
-          if (apiList.length) lista = [...apiList, ...lista];
-        } catch (_) {}
-      }
-
-      const vistos = new Set();
-      return lista.filter((m) => {
-        const key = m.id ?? `${m.tipo}-${m.fecha}-${m.monto}-${m.categoria || ''}-${m.descripcion || m.concepto || ''}`;
-        if (vistos.has(key)) return false;
-        vistos.add(key);
-        return true;
-      });
+    function mesActual() {
+      return fechaHoy().slice(0, 7);
     }
 
-    async function obtenerPresupuestoMensual() {
-      let mensual = 15000;
-      try {
-        const local = JSON.parse(localStorage.getItem(STORAGE_BUDGETS_KEY) || 'null');
-        if (local && Number(local.mensual) > 0) mensual = Number(local.mensual);
-      } catch (_) {}
+    function pintarNombre(perfil) {
+      const el = document.getElementById('usuario-nombre');
+      if (el && perfil && perfil.nombre) el.textContent = perfil.nombre;
+    }
+    pintarNombre(usuarioActual());
+    document.addEventListener('mazcontrol:perfil', (e) => pintarNombre(e.detail));
 
-      if (typeof llamarApi === 'function') {
-        try {
-          const res = await llamarApi('/presupuestos', 'GET', undefined, {
-            redirigirEn401: false,
-            mostrarError: false
-          });
-          const val = Number(res?.mensual ?? res?.presupuesto_mensual);
-          if (val > 0) mensual = val;
-        } catch (_) {}
-      }
-      return mensual;
+    // ---- Gráfica: ingresos vs gastos por mes (dos barras diferenciadas) ----
+    function dibujarGrafica(serie) {
+      const contenedor = document.getElementById('grafica-contenedor');
+      const barrasEl = document.getElementById('grafica-barras');
+      const vacio = document.getElementById('grafica-vacia');
+      const hayDatos = serie.some((s) => Number(s.ingresos) > 0 || Number(s.gastos) > 0);
+      vacio.hidden = hayDatos;
+
+      const maxMiles = Math.max(7, ...serie.map((s) => Math.ceil(Math.max(Number(s.ingresos) || 0, Number(s.gastos) || 0) / 1000)));
+      contenedor.style.setProperty('--max', String(maxMiles));
+      const items = [];
+      for (let i = 7; i >= 0; i--) items.push(`<li>${Math.round((maxMiles * i) / 7)}</li>`);
+      document.getElementById('eje-y').innerHTML = items.join('');
+
+      barrasEl.innerHTML = serie.map((s) => {
+        const ing = (Number(s.ingresos) || 0) / 1000;
+        const gas = (Number(s.gastos) || 0) / 1000;
+        const etiqueta = escaparHtml(s.etiqueta || s.clave);
+        return `<div class="columna">
+          <div class="area-barra">
+            <div class="barra ingreso" style="--valor: ${ing}" title="Ingresos ${escaparHtml(formatearPesos(s.ingresos))}"></div>
+            <div class="barra gasto" style="--valor: ${gas}" title="Gastos ${escaparHtml(formatearPesos(s.gastos))}"></div>
+          </div>
+          <span>${etiqueta}</span>
+        </div>`;
+      }).join('');
     }
 
-    function actualizarGraficaSeisMeses(movimientos) {
-      const nombresMes = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-      const hoy = new Date();
-      const meses = [];
-
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1);
-        meses.push({
-          anio: d.getFullYear(),
-          mes: d.getMonth(),
-          etiqueta: nombresMes[d.getMonth()],
-          totalMiles: 0
-        });
+    // ---- Presupuesto del mes actual (solo gastos de este mes) ----
+    function pintarPresupuesto(p) {
+      const aviso = document.getElementById('aviso-presupuesto');
+      const pctEl = document.getElementById('presupuesto-detalle');
+      const usado = Number(p.gastadoMes) || 0;
+      const total = Number(p.montoMensual) || 0;
+      aviso.hidden = true;
+      if (p.porcentaje === null || p.porcentaje === undefined || !(total > 0)) {
+        pctEl.innerHTML = 'Sin presupuesto definido<br><a class="enlace-pres" href="presupuestos.html">Definir presupuesto del mes</a>';
+        return;
       }
-
-      movimientos.forEach((m) => {
-        if (!m.fecha) return;
-        const partes = String(m.fecha).split('-');
-        if (partes.length < 2) return;
-        const anio = Number(partes[0]);
-        const mesIdx = Number(partes[1]) - 1;
-        const bucket = meses.find((b) => b.anio === anio && b.mes === mesIdx);
-        if (bucket) {
-          bucket.totalMiles += (Number(m.monto) || 0) / 1000;
-        }
-      });
-
-      const maxVal = Math.max(7, ...meses.map((b) => Math.ceil(b.totalMiles)));
-      const graficaEl = document.getElementById('grafica-contenedor');
-      if (graficaEl) graficaEl.style.setProperty('--max', String(maxVal));
-
-      const ejeY = document.getElementById('eje-y');
-      if (ejeY) {
-        const pasos = 7;
-        const items = [];
-        for (let i = pasos; i >= 0; i--) {
-          items.push(`<li>${Math.round((maxVal * i) / pasos)}</li>`);
-        }
-        ejeY.innerHTML = items.join('');
+      const pct = Math.round(Number(p.porcentaje));
+      pctEl.innerHTML = `${pct}% usado<br>(${escaparHtml(formatearPesos(usado))} / ${escaparHtml(formatearPesos(total))})`;
+      if (pct >= 80) {
+        const critico = pct >= 100;
+        aviso.className = 'aviso-presupuesto ' + (critico ? 'critico' : 'aviso');
+        aviso.innerHTML = critico
+          ? `<strong>Presupuesto superado:</strong> llevas ${pct}% del presupuesto de este mes (${escaparHtml(formatearPesos(usado))} de ${escaparHtml(formatearPesos(total))}). <a href="presupuestos.html">Revisar presupuestos</a>`
+          : `<strong>Atención:</strong> ya usaste ${pct}% del presupuesto de este mes (${escaparHtml(formatearPesos(usado))} de ${escaparHtml(formatearPesos(total))}). <a href="presupuestos.html">Revisar presupuestos</a>`;
+        aviso.hidden = false;
       }
+    }
 
-      const columnas = document.querySelectorAll('#grafica-barras .columna');
-      columnas.forEach((col, idx) => {
-        const dataMes = meses[idx];
-        if (!dataMes) return;
-        const barra = col.querySelector('.barra');
-        const label = col.querySelector('span');
-        if (barra) barra.style.setProperty('--valor', String(dataMes.totalMiles));
-        if (label) label.textContent = dataMes.etiqueta;
+    // ---- IA Stock: producto más urgente según datos reales del backend ----
+    function pintarResurtido(productos) {
+      const candidatos = (Array.isArray(productos) ? productos : []).filter((p) => {
+        const stock = Number(p.stock_actual) || 0;
+        const minimo = Number(p.stock_minimo) || 0;
+        const dias = p.dias_stock_restantes;
+        return stock <= minimo || (dias !== null && dias !== undefined && Number(dias) <= 7);
       });
+      const texto = document.getElementById('alerta-texto');
+      const detalle = document.getElementById('detalle-stock');
+      if (!candidatos.length) {
+        texto.textContent = 'Sin alertas por ahora: ningún producto necesita resurtido.';
+        detalle.hidden = true;
+        return;
+      }
+      const diasDe = (p) => (p.dias_stock_restantes === null || p.dias_stock_restantes === undefined ? Infinity : Number(p.dias_stock_restantes));
+      candidatos.sort((a, b) => diasDe(a) - diasDe(b));
+      const p = candidatos[0];
+      const piezas = Number(p.stock_actual) || 0;
+      const unidad = escaparHtml(p.unidad || 'pzas');
+      const sinConsumo = diasDe(p) === Infinity;
+      const consumo = Number(p.consumo_promedio_diario_30d);
+      texto.innerHTML = `<strong>${escaparHtml(p.nombre || 'Producto')}</strong>: quedan <strong>${piezas} ${unidad}</strong>` +
+        (sinConsumo ? '<br><span class="sin-consumo">Sin consumo registrado en 30 días</span>'
+                    : ` (${Math.round(diasDe(p))} días de stock)`);
+      document.getElementById('consumo-promedio').textContent =
+        consumo > 0 ? `${consumo.toFixed(1)} ${p.unidad || 'pzas'} / día` : 'Sin consumo registrado en 30 días';
+      detalle.hidden = false;
     }
 
     async function cargarResumenInicio() {
-      const [movimientos, presupuestoMensual] = await Promise.all([
-        obtenerMovimientos(),
-        obtenerPresupuestoMensual()
+      const errorEl = document.getElementById('error-carga');
+      errorEl.hidden = true;
+      const mes = mesActual();
+      const opts = { redirigirEn401: false, mostrarError: false };
+      const [movs, rep, pres, prods] = await Promise.allSettled([
+        llamarApi('/movimientos?mes=' + mes, 'GET', undefined, { ...opts, cache: 'inicio-movimientos-' + mes }),
+        llamarApi('/reportes?periodo=mensual', 'GET', undefined, { ...opts, cache: 'inicio-reporte-mensual' }),
+        llamarApi('/presupuestos', 'GET', undefined, { ...opts, cache: 'inicio-presupuesto' }),
+        llamarApi('/productos', 'GET', undefined, { ...opts, cache: 'inicio-productos' })
       ]);
 
-      let totalIngresos = 0;
-      let totalGastos = 0;
+      if (movs.status === 'fulfilled' && Array.isArray(movs.value)) {
+        let ing = 0, gas = 0;
+        movs.value.forEach((m) => {
+          const monto = Number(m.monto) || 0;
+          if (m.tipo === 'ingreso') ing += monto;
+          if (m.tipo === 'gasto') gas += monto;
+        });
+        document.getElementById('total-ingresos').textContent = formatearPesos(ing);
+        document.getElementById('total-gastos').textContent = formatearPesos(gas);
+        document.getElementById('total-diferencia').textContent = formatearPesos(ing - gas);
+      }
+      if (rep.status === 'fulfilled' && rep.value && Array.isArray(rep.value.serie)) dibujarGrafica(rep.value.serie.slice(-6));
+      if (pres.status === 'fulfilled' && pres.value) pintarPresupuesto(pres.value);
+      if (prods.status === 'fulfilled') pintarResurtido(prods.value);
 
-      movimientos.forEach((m) => {
-        const tipo = String(m.tipo || '').toLowerCase();
-        const monto = Number(m.monto) || 0;
-        if (tipo === 'ingreso') totalIngresos += monto;
-        if (tipo === 'gasto') totalGastos += monto;
-      });
-
-      const diferencia = totalIngresos - totalGastos;
-
-      document.getElementById('total-ingresos').textContent = formatearPesos(totalIngresos);
-      document.getElementById('total-gastos').textContent = formatearPesos(totalGastos);
-      document.getElementById('total-diferencia').textContent = formatearPesos(diferencia);
-
-      const pctPresupuesto = presupuestoMensual > 0
-        ? Math.min(100, Math.round((totalGastos / presupuestoMensual) * 100))
-        : 0;
-      document.getElementById('presupuesto-porcentaje').textContent = String(pctPresupuesto);
-      document.getElementById('presupuesto-usado').textContent = formatearPesos(totalGastos);
-      document.getElementById('presupuesto-total').textContent = formatearPesos(presupuestoMensual);
-
-      actualizarGraficaSeisMeses(movimientos);
-
-      if (typeof llamarApi === 'function') {
-        try {
-          const productos = await llamarApi('/productos', 'GET', undefined, {
-            redirigirEn401: false,
-            mostrarError: false
-          });
-          if (Array.isArray(productos) && productos.length) {
-            const bajoStock = productos.find(
-              (p) => Number(p.stock_actual) <= Number(p.stock_minimo ?? 0)
-            ) || productos[0];
-
-            if (bajoStock) {
-              const piezas = Number(bajoStock.stock_actual) || 0;
-              const consumoDia = Number(bajoStock.consumo_diario || bajoStock.consumo_promedio) || 2.5;
-              const diasRestantes = consumoDia > 0 ? Math.max(0, Math.round(piezas / consumoDia)) : 0;
-
-              document.getElementById('alerta-producto').textContent = bajoStock.nombre || 'Producto';
-              document.getElementById('alerta-piezas').textContent = String(piezas);
-              document.getElementById('alerta-dias').textContent = String(diasRestantes);
-              document.getElementById('consumo-promedio').textContent = consumoDia.toFixed(1);
-            }
-          }
-        } catch (_) {}
+      if ([movs, rep, pres, prods].every((r) => r.status === 'rejected')) {
+        errorEl.textContent = 'No se pudieron cargar los datos. Verifica tu conexión e inténtalo de nuevo.';
+        errorEl.hidden = false;
       }
     }
 
-    cargarResumenInicio();
+    document.addEventListener('DOMContentLoaded', cargarResumenInicio);
   </script>
 </body>
 </html>

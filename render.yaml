@@ -1,0 +1,38 @@
+# Blueprint de Render para Mazcontrol (plan gratuito).
+# El backend sirve también el frontend (../frontend), por eso la raíz del servicio es la raíz del repositorio.
+# Las claves NO van aquí: se escriben en el panel de Render (sync: false las deja en blanco hasta que las captures).
+services:
+  - type: web
+    name: mazcontrol
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix backend ci --omit=dev
+    startCommand: npm --prefix backend start
+    healthCheckPath: /api/salud
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BACKUP_AUTO        # el disco gratuito de Render es temporal; el respaldo lo hace GitHub Actions
+        value: "false"
+      - key: TIDB_HOST
+        sync: false
+      - key: TIDB_PORT
+        sync: false
+      - key: TIDB_USER
+        sync: false
+      - key: TIDB_PASSWORD
+        sync: false
+      - key: TIDB_DATABASE
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      # Opcionales: correo real para recuperar contraseña (sin ellos el código solo se imprime en los logs)
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

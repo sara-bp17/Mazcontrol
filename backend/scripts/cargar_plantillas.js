@@ -2,6 +2,7 @@ const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const { mongoose, conectarMongo } = require('../src/config/mongodb');
 const PlantillaGiro = require('../src/models/PlantillaGiro');
+const { GIROS, UNIDADES } = require('../src/config/giros');
 
 const plantillas = [
   {
@@ -9,7 +10,7 @@ const plantillas = [
     productos: [
       { nombre: 'Lápiz', unidad: 'pieza', campos: { marca: '', tamaño: '' } },
       { nombre: 'Cuaderno', unidad: 'pieza', campos: { hojas: 100, rayado: '' } },
-      { nombre: 'Colores', unidad: 'caja', campos: {} }
+      { nombre: 'Colores', unidad: 'caja', campos: { marca: '', tamaño: '' } }
     ],
     categorias: [
       { nombre: 'Insumos', tipo: 'gasto' },
@@ -22,9 +23,9 @@ const plantillas = [
   {
     giro: 'Ferretería',
     productos: [
-      { nombre: 'Tornillo galvanizado', unidad: 'pieza', campos: { medida: '', material: '' } },
-      { nombre: 'Pintura vinílica', unidad: 'litro', campos: { color: '', acabado: '' } },
-      { nombre: 'Cemento gris', unidad: 'bulto', campos: { pesoKg: 50 } }
+      { nombre: 'Tornillo galvanizado', unidad: 'pieza', campos: { medida: '', calibre: '', material: '' } },
+      { nombre: 'Pintura vinílica', unidad: 'litro', campos: { medida: '', calibre: '', material: '' } },
+      { nombre: 'Cemento gris', unidad: 'pieza', campos: { medida: '50 kg', calibre: '', material: 'Cemento' } }
     ],
     categorias: [
       { nombre: 'Insumos', tipo: 'gasto' },
@@ -37,9 +38,9 @@ const plantillas = [
   {
     giro: 'Carnicería',
     productos: [
-      { nombre: 'Bistec de res', unidad: 'kg', campos: { corte: '', caducidad: '', merma: 0 } },
-      { nombre: 'Pechuga de pollo', unidad: 'kg', campos: { corte: '', caducidad: '', merma: 0 } },
-      { nombre: 'Chorizo casero', unidad: 'kg', campos: { tipo: '', caducidad: '' } }
+      { nombre: 'Bistec de res', unidad: 'kilo', campos: { corte: '', caducidad: '', merma: 0 } },
+      { nombre: 'Pechuga de pollo', unidad: 'kilo', campos: { corte: '', caducidad: '', merma: 0 } },
+      { nombre: 'Chorizo casero', unidad: 'kilo', campos: { tipo: '', caducidad: '' } }
     ],
     categorias: [
       { nombre: 'Insumos', tipo: 'gasto' },
@@ -52,9 +53,9 @@ const plantillas = [
   {
     giro: 'Cafetería',
     productos: [
-      { nombre: 'Café en grano', unidad: 'kg', campos: { tueste: '', origen: '' } },
-      { nombre: 'Leche entera', unidad: 'litro', campos: { marca: '', caducidad: '' } },
-      { nombre: 'Vaso desechable 12oz', unidad: 'paquete', campos: { piezas: 50 } }
+      { nombre: 'Café en grano', unidad: 'kilo', campos: { presentacion: '', fechaCaducidad: '' } },
+      { nombre: 'Leche entera', unidad: 'litro', campos: { presentacion: '', fechaCaducidad: '' } },
+      { nombre: 'Vaso desechable 12oz', unidad: 'caja', campos: { presentacion: 'Caja con 50 piezas', fechaCaducidad: '' } }
     ],
     categorias: [
       { nombre: 'Insumos', tipo: 'gasto' },
@@ -69,7 +70,7 @@ const plantillas = [
     productos: [
       { nombre: 'Aceite sintético 5W-30', unidad: 'litro', campos: { marca: '', viscosidad: '5W-30' } },
       { nombre: 'Filtro de aceite', unidad: 'pieza', campos: { compatibilidad: '' } },
-      { nombre: 'Balatas delanteras', unidad: 'juego', campos: { modeloAuto: '' } }
+      { nombre: 'Balatas delanteras', unidad: 'caja', campos: { modeloAuto: '' } }
     ],
     categorias: [
       { nombre: 'Refacciones', tipo: 'gasto' },
@@ -82,7 +83,7 @@ const plantillas = [
   {
     giro: 'Estética',
     productos: [
-      { nombre: 'Tinte permanente', unidad: 'tubo', campos: { tono: '', marca: '' } },
+      { nombre: 'Tinte permanente', unidad: 'pieza', campos: { tono: '', marca: '' } },
       { nombre: 'Shampoo profesional', unidad: 'litro', campos: { tipoCabello: '' } },
       { nombre: 'Peróxido 20 vol', unidad: 'litro', campos: { volumen: 20 } }
     ],
@@ -108,8 +109,24 @@ const plantillas = [
   }
 ];
 
+// Verifica que las plantillas coincidan con la lista única de giros y las unidades oficiales
+function validarPlantillas() {
+  const giros = plantillas.map((p) => p.giro);
+  const faltan = GIROS.filter((g) => !giros.includes(g));
+  const sobran = giros.filter((g) => !GIROS.includes(g));
+  if (faltan.length || sobran.length) {
+    throw new Error(`Giros inconsistentes. Faltan: [${faltan}] Sobran: [${sobran}]`);
+  }
+  for (const p of plantillas) {
+    for (const prod of p.productos) {
+      if (!UNIDADES.includes(prod.unidad)) throw new Error(`Unidad inválida "${prod.unidad}" en ${p.giro} / ${prod.nombre}`);
+    }
+  }
+}
+
 async function ejecutar() {
   try {
+    validarPlantillas();
     if (typeof conectarMongo === 'function') {
       await conectarMongo();
     } else if (mongoose.connection.readyState === 0) {

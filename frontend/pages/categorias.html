@@ -386,6 +386,35 @@
     .save { background: var(--azul); color: #fff; }
     .save:hover { background: var(--azul-hover); }
 
+    .giro {
+      display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
+      font-weight: 600; font-size: 13px; background: rgba(37, 99, 235, 0.1); color: var(--azul);
+    }
+    .filtro-tipo { display: flex; gap: 8px; margin: 0 0 18px; }
+    .filtro {
+      height: 34px; padding: 0 16px; border: 1px solid var(--borde); border-radius: 999px;
+      background: var(--blanco); color: var(--texto-label); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .filtro.active { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .grupo { margin: 0 0 26px; max-width: 1040px; }
+    .grupo[hidden] { display: none; }
+    .grupo-titulo { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--texto-secundario); }
+    .estado-lista { color: var(--texto-secundario); font-size: 14px; }
+    .category-card { position: relative; }
+    .badge-tipo { font-size: 11px; font-weight: 600; color: var(--texto-secundario); text-transform: uppercase; letter-spacing: .04em; }
+    .card-actions { display: flex; gap: 6px; margin-top: 4px; }
+    .mini {
+      height: 26px; padding: 0 10px; border: 1px solid var(--borde); border-radius: 6px;
+      background: var(--blanco); color: var(--texto-label); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .mini.peligro { color: #b91c1c; border-color: #fecaca; }
+    .modal select {
+      width: 100%; height: 40px; margin-bottom: 18px; padding: 0 13px; border: 1px solid var(--borde);
+      border-radius: 8px; background: var(--blanco); color: var(--texto); font-family: inherit; font-size: 14px;
+    }
+    .modal-error { margin: -8px 0 14px; padding: 8px 10px; border-radius: 8px; background: #fef2f2; color: #991b1b; font-size: 13px; }
+    .modal-error[hidden] { display: none; }
+
     @media (max-width: 768px) {
       .sidebar {
         width: 68px;
@@ -419,71 +448,12 @@
 <body>
   <div class="app">
 
-    <!-- MENÚ LATERAL -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <span class="brand-name">Mazcontrol</span>
-      </div>
-
-      <nav class="nav" aria-label="Menú principal">
-        <a href="inicio.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-          <span class="nav-label">Inicio</span>
-        </a>
-        <a href="registrar_gasto.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
-          <span class="nav-label">Registrar gasto</span>
-        </a>
-        <a href="RegistrarIngreso.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
-          <span class="nav-label">Registrar ingreso</span>
-        </a>
-        <a href="invetario.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <span class="nav-label">Inventario</span>
-        </a>
-        <a href="Historial.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="nav-label">Historial</span>
-        </a>
-        <a href="categorias.html" class="active" aria-current="page">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-          <span class="nav-label">Categorías</span>
-        </a>
-        <a href="presupuestos.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
-          <span class="nav-label">Presupuestos</span>
-        </a>
-        <a href="reportes.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
-          <span class="nav-label">Reportes</span>
-        </a>
-        <a href="configuracion.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-          <span class="nav-label">Configuración</span>
-        </a>
-      </nav>
-
-      <div class="logout">
-        <a href="login.html" id="btnLogout">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
-          <span class="logout-label">Cerrar sesión</span>
-        </a>
-      </div>
-    </aside>
+    <!-- MENÚ LATERAL (lo rellena shell.js) -->
+    <aside class="sidebar"></aside>
 
     <main class="main">
       <header class="topbar">
-        <select class="business-select" id="businessSelect" aria-label="Giro del negocio">
-          <option value="papeleria">Giro: Papelería</option>
-          <option value="cafeteria">Giro: Cafetería</option>
-          <option value="taller">Giro: Taller</option>
-          <option value="estetica">Giro: Estética</option>
-          <option value="abarrotes">Giro: Abarrotes</option>
-        </select>
+        <div class="giro">Giro: <span id="negocio-giro">…</span></div>
         <button class="notification" type="button" aria-label="Notificaciones" title="Notificaciones">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
@@ -496,47 +466,41 @@
         <button class="add-button" id="btnAgregar" type="button" aria-label="Agregar categoría" title="Agregar categoría">+</button>
       </div>
 
-      <section class="categories-grid" id="categoriesGrid" aria-label="Lista de categorías">
-        <button class="category-card renta" type="button" data-category="Renta">
-          <span class="emoji">🏠</span>
-          <span class="category-name">Renta</span>
-        </button>
+      <div class="filtro-tipo" role="tablist" aria-label="Filtrar por tipo">
+        <button type="button" class="filtro active" data-filtro="todas">Todas</button>
+        <button type="button" class="filtro" data-filtro="gasto">Gastos</button>
+        <button type="button" class="filtro" data-filtro="ingreso">Ingresos</button>
+      </div>
 
-        <button class="category-card mercancia" type="button" data-category="Mercancía">
-          <span class="emoji">🛒</span>
-          <span class="category-name">Mercancía</span>
-        </button>
+      <div id="errorLista"></div>
+      <p class="estado-lista" id="estadoLista">Cargando categorías…</p>
 
-        <button class="category-card servicios" type="button" data-category="Servicios">
-          <span class="emoji">🔧</span>
-          <span class="category-name">Servicios</span>
-        </button>
+      <section class="grupo" id="grupoGasto" hidden>
+        <h2 class="grupo-titulo">Categorías de gasto</h2>
+        <div class="categories-grid" id="gridGasto" aria-label="Categorías de gasto"></div>
+      </section>
 
-        <button class="category-card transporte" type="button" data-category="Transporte">
-          <span class="emoji">🚗</span>
-          <span class="category-name">Transporte</span>
-        </button>
-
-        <button class="category-card comida" type="button" data-category="Comida">
-          <span class="emoji">🍴</span>
-          <span class="category-name">Comida</span>
-        </button>
-
-        <button class="category-card otros" type="button" data-category="Otros">
-          <span class="emoji">•••</span>
-          <span class="category-name">Otros</span>
-        </button>
+      <section class="grupo" id="grupoIngreso" hidden>
+        <h2 class="grupo-titulo">Categorías de ingreso</h2>
+        <div class="categories-grid" id="gridIngreso" aria-label="Categorías de ingreso"></div>
       </section>
     </main>
   </div>
 
-  <!-- Modal de nueva categoría -->
+  <!-- Modal de categoría (crear / editar) -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <h2 id="modalTitle">Agregar categoría</h2>
       <form id="formCategoria">
+        <label for="tipoCategoria">Tipo</label>
+        <select id="tipoCategoria" name="tipoCategoria" required>
+          <option value="gasto">Gasto</option>
+          <option value="ingreso">Ingreso</option>
+        </select>
         <label for="nombreCategoria">Nombre de la categoría</label>
         <input id="nombreCategoria" name="nombreCategoria" type="text" maxlength="50" placeholder="Ej. Papelería" required>
+        <p class="modal-error" id="errorModal" role="alert" hidden></p>
+        <div id="errorTransaccion"></div>
         <div class="modal-actions">
           <button class="cancel" id="btnCancelar" type="button">Cancelar</button>
           <button class="save" type="submit">Guardar</button>
@@ -545,171 +509,181 @@
     </div>
   </div>
 
+  <script src="../js/api.js"></script>
+  <script src="../js/shell.js"></script>
   <script>
-    const DARK_MODE_KEY = 'mazcontrol_dark_mode';
-    const STORAGE_CATS_KEY = 'mazcontrol_categorias';
-    const CATEGORIAS_BASE = ['Renta', 'Mercancía', 'Servicios', 'Transporte', 'Comida', 'Otros'];
+    const btnAgregar = document.getElementById('btnAgregar');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const btnCancelar = document.getElementById('btnCancelar');
+    const formCategoria = document.getElementById('formCategoria');
+    const nombreCategoria = document.getElementById('nombreCategoria');
+    const tipoCategoria = document.getElementById('tipoCategoria');
+    const errorModal = document.getElementById('errorModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const estadoLista = document.getElementById('estadoLista');
 
-    function aplicarModoOscuro(activo) {
-      document.body.classList.toggle('dark-mode', Boolean(activo));
+    let categorias = [];
+    let editandoId = null;   // null = crear
+    let filtroTipo = 'todas';
+
+    const ICONOS = { gasto: '↓', ingreso: '↑' };
+
+    function renderTarjeta(c) {
+      const tipoClase = c.tipo === 'ingreso' ? 'servicios' : 'mercancia';
+      const nombre = escaparHtml(c.nombre);
+      return '<div class="category-card ' + tipoClase + '" role="link" tabindex="0" data-id="' + escaparHtml(c.id) + '">' +
+        '<span class="emoji">' + (ICONOS[c.tipo] || '•') + '</span>' +
+        '<span class="category-name">' + nombre + '</span>' +
+        '<span class="badge-tipo">' + escaparHtml(c.tipo === 'ingreso' ? 'Ingreso' : 'Gasto') + '</span>' +
+        '<span class="card-actions">' +
+          '<button type="button" class="mini" data-accion="editar" data-id="' + escaparHtml(c.id) + '" aria-label="Editar ' + nombre + '" title="Editar">Editar</button>' +
+          '<button type="button" class="mini peligro" data-accion="eliminar" data-id="' + escaparHtml(c.id) + '" aria-label="Eliminar ' + nombre + '" title="Eliminar">Eliminar</button>' +
+        '</span></div>';
     }
 
-    aplicarModoOscuro(localStorage.getItem(DARK_MODE_KEY) === 'true');
+    function renderLista() {
+      const gastos = categorias.filter((c) => c.tipo === 'gasto');
+      const ingresos = categorias.filter((c) => c.tipo === 'ingreso');
+      const verGasto = filtroTipo !== 'ingreso';
+      const verIngreso = filtroTipo !== 'gasto';
 
-    window.addEventListener('storage', (event) => {
-      if (event.key === DARK_MODE_KEY) {
-        aplicarModoOscuro(event.newValue === 'true');
-      }
-    });
+      document.getElementById('gridGasto').innerHTML = gastos.map(renderTarjeta).join('');
+      document.getElementById('gridIngreso').innerHTML = ingresos.map(renderTarjeta).join('');
+      document.getElementById('grupoGasto').hidden = !verGasto || !gastos.length;
+      document.getElementById('grupoIngreso').hidden = !verIngreso || !ingresos.length;
 
-    const btnAgregar = document.getElementById("btnAgregar");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const btnCancelar = document.getElementById("btnCancelar");
-    const formCategoria = document.getElementById("formCategoria");
-    const nombreCategoria = document.getElementById("nombreCategoria");
-    const categoriesGrid = document.getElementById("categoriesGrid");
-    const businessSelect = document.getElementById("businessSelect");
-    const btnLogout = document.getElementById("btnLogout");
-    const navLinks = Array.from(document.querySelectorAll(".nav a"));
-
-    function normalizarRuta(ruta) {
-      return (ruta || "")
-        .split("?")[0]
-        .split("#")[0]
-        .split("/")
-        .pop()
-        .toLowerCase()
-        .trim();
+      const visibles = (verGasto ? gastos.length : 0) + (verIngreso ? ingresos.length : 0);
+      estadoLista.hidden = visibles > 0;
+      if (!visibles) estadoLista.textContent = 'No hay categorías en esta vista. Usa el botón + para agregar una.';
     }
 
-    function marcarEnlaceActivo(archivoObjetivo) {
-      const objetivo = normalizarRuta(archivoObjetivo);
-      navLinks.forEach((enlace) => {
-        const destino = normalizarRuta(enlace.getAttribute("href"));
-        const esActivo = Boolean(objetivo) && destino === objetivo;
-        enlace.classList.toggle("active", esActivo);
-        if (esActivo) {
-          enlace.setAttribute("aria-current", "page");
-        } else {
-          enlace.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    marcarEnlaceActivo(normalizarRuta(window.location.pathname) || "categorias.html");
-
-    navLinks.forEach((enlace) => {
-      enlace.addEventListener("click", function () {
-        marcarEnlaceActivo(this.getAttribute("href"));
-      });
-    });
-
-    if (btnLogout) {
-      btnLogout.addEventListener("click", () => {
-        localStorage.removeItem("token");
-      });
-    }
-
-    function obtenerCategoriasGuardadas() {
+    async function cargarCategorias() {
+      document.getElementById('errorLista').style.display = 'none';
+      estadoLista.hidden = false;
+      estadoLista.textContent = 'Cargando categorías…';
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY) || "[]");
-        const baseDom = Array.from(categoriesGrid.querySelectorAll(".category-card"))
-          .map((c) => (c.dataset.category || "").trim())
-          .filter(Boolean);
-        const combinadas = [...CATEGORIAS_BASE, ...baseDom, ...(Array.isArray(raw) ? raw : [])];
-        return Array.from(new Set(combinadas.map((n) => String(n).trim()).filter(Boolean)));
-      } catch (_) {
-        return [...CATEGORIAS_BASE];
+        const datos = await llamarApi('/categorias', 'GET', undefined, { cache: 'categorias', mostrarError: false });
+        categorias = Array.isArray(datos) ? datos : [];
+        renderLista();
+      } catch (e) {
+        categorias = [];
+        renderLista();
+        estadoLista.hidden = false;
+        estadoLista.textContent = e.sinConexion ? 'Sin conexión con la base de datos' : ('No se pudieron cargar las categorías: ' + e.message);
       }
     }
 
-    function guardarCategoriaEnStorage(nombre) {
-      const actual = obtenerCategoriasGuardadas();
-      const existe = actual.some((c) => c.toLowerCase() === nombre.toLowerCase());
-      if (!existe) {
-        actual.push(nombre);
-      }
-      localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(actual));
-    }
-
-    function crearTarjetaCategoria(nombre) {
-      const tarjeta = document.createElement("button");
-      tarjeta.type = "button";
-      tarjeta.className = "category-card otros";
-      tarjeta.dataset.category = nombre;
-
-      const emoji = document.createElement("span");
-      emoji.className = "emoji";
-      emoji.textContent = "•••";
-
-      const texto = document.createElement("span");
-      texto.className = "category-name";
-      texto.textContent = nombre;
-
-      tarjeta.append(emoji, texto);
-      return tarjeta;
-    }
-
-    (function cargarCategoriasPersistidas() {
-      const todas = obtenerCategoriasGuardadas();
-      todas.forEach((nombre) => {
-        const yaExiste = Array.from(categoriesGrid.querySelectorAll(".category-card")).some(
-          (card) => (card.dataset.category || "").trim().toLowerCase() === nombre.toLowerCase()
-        );
-        if (!yaExiste) {
-          categoriesGrid.appendChild(crearTarjetaCategoria(nombre));
-        }
-      });
-      localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(todas));
-    })();
-
-    function abrirModal() {
-      modalBackdrop.classList.add("open");
+    function abrirModal(categoria) {
+      editandoId = categoria ? categoria.id : null;
+      modalTitle.textContent = categoria ? 'Editar categoría' : 'Agregar categoría';
+      nombreCategoria.value = categoria ? categoria.nombre : '';
+      tipoCategoria.value = categoria ? categoria.tipo : (filtroTipo === 'ingreso' ? 'ingreso' : 'gasto');
+      errorModal.hidden = true;
+      document.getElementById('errorTransaccion').style.display = 'none';
+      modalBackdrop.classList.add('open');
       nombreCategoria.focus();
     }
 
     function cerrarModal() {
-      modalBackdrop.classList.remove("open");
+      modalBackdrop.classList.remove('open');
       formCategoria.reset();
+      editandoId = null;
     }
 
-    btnAgregar.addEventListener("click", abrirModal);
-    btnCancelar.addEventListener("click", cerrarModal);
+    btnAgregar.addEventListener('click', () => abrirModal(null));
+    btnCancelar.addEventListener('click', cerrarModal);
+    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) cerrarModal(); });
 
-    modalBackdrop.addEventListener("click", function (event) {
-      if (event.target === modalBackdrop) cerrarModal();
+    document.querySelectorAll('.filtro').forEach((b) => {
+      b.addEventListener('click', () => {
+        filtroTipo = b.dataset.filtro;
+        document.querySelectorAll('.filtro').forEach((x) => x.classList.toggle('active', x === b));
+        renderLista();
+      });
     });
 
-    categoriesGrid.addEventListener("click", function (event) {
-      const tarjeta = event.target.closest(".category-card");
-      if (!tarjeta) return;
-      const categoria = encodeURIComponent((tarjeta.dataset.category || "").trim());
-      if (categoria) {
-        window.location.href = `movimientos_categoria.html?categoria=${categoria}`;
+    function irAMovimientos(id) {
+      window.location.href = 'movimientos_categoria.html?categoriaId=' + encodeURIComponent(id);
+    }
+
+    async function eliminarCategoria(id) {
+      const cat = categorias.find((c) => String(c.id) === String(id));
+      if (!cat) return;
+      if (!window.confirm('¿Eliminar la categoría "' + cat.nombre + '"? Esta acción no se puede deshacer.')) return;
+      try {
+        await llamarApi('/categorias/' + encodeURIComponent(id), 'DELETE', undefined, { mostrarError: false });
+        mostrarAviso('Categoría eliminada');
+        await cargarCategorias();
+      } catch (e) {
+        if (e.sinConexion) {
+          mostrarErrorTransaccion('errorLista', () => eliminarCategoria(id));
+        } else {
+          // 409: "no se puede eliminar: tiene movimientos", etc.
+          mostrarAviso(e.message);
+        }
       }
+    }
+
+    function manejarClicLista(event) {
+      const boton = event.target.closest('button[data-accion]');
+      if (boton) {
+        event.stopPropagation();
+        const id = boton.dataset.id;
+        if (boton.dataset.accion === 'editar') {
+          const cat = categorias.find((c) => String(c.id) === String(id));
+          if (cat) abrirModal(cat);
+        } else {
+          eliminarCategoria(id);
+        }
+        return;
+      }
+      const tarjeta = event.target.closest('.category-card');
+      if (tarjeta) irAMovimientos(tarjeta.dataset.id);
+    }
+
+    ['gridGasto', 'gridIngreso'].forEach((id) => {
+      const grid = document.getElementById(id);
+      grid.addEventListener('click', manejarClicLista);
+      grid.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('category-card')) {
+          e.preventDefault();
+          irAMovimientos(e.target.dataset.id);
+        }
+      });
     });
 
-    formCategoria.addEventListener("submit", function (event) {
-      event.preventDefault();
-
+    async function guardarCategoria() {
       const nombre = nombreCategoria.value.trim();
+      const tipo = tipoCategoria.value;
       if (!nombre) return;
-
-      const yaExiste = Array.from(categoriesGrid.querySelectorAll(".category-card")).some(
-        (card) => (card.dataset.category || "").trim().toLowerCase() === nombre.toLowerCase()
-      );
-
-      if (!yaExiste) {
-        categoriesGrid.appendChild(crearTarjetaCategoria(nombre));
+      errorModal.hidden = true;
+      const cuerpo = { nombre, tipo };
+      try {
+        if (editandoId) {
+          await llamarApi('/categorias/' + encodeURIComponent(editandoId), 'PUT', cuerpo, { mostrarError: false });
+        } else {
+          await llamarApi('/categorias', 'POST', cuerpo, { mostrarError: false });
+        }
+        cerrarModal();
+        mostrarAviso('Categoría guardada');
+        await cargarCategorias();
+      } catch (e) {
+        if (e.sinConexion) {
+          // Se conserva lo capturado en el modal
+          mostrarErrorTransaccion('errorTransaccion', guardarCategoria);
+        } else {
+          errorModal.textContent = e.message;
+          errorModal.hidden = false;
+        }
       }
+    }
 
-      guardarCategoriaEnStorage(nombre);
-      cerrarModal();
+    formCategoria.addEventListener('submit', (event) => {
+      event.preventDefault();
+      guardarCategoria();
     });
 
-    businessSelect.addEventListener("change", function () {
-      // Consulta al backend para cargar categorías del giro
-    });
+    cargarCategorias();
   </script>
 </body>
 </html>

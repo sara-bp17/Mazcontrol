@@ -2,22 +2,37 @@ const router = require('express').Router();
 const { randomUUID } = require('crypto');
 const pool = require('../config/tidb');
 const auth = require('../middleware/auth');
+const { guardarDetalle, limpiarTicket } = require('../services/detalles');
+const { validarCategoria, fechaValida } = require('../services/validaciones');
 
-// POST /api/ingresos -> Registra un ingreso
+// POST /api/ingresos -> Registra un ingreso (otro ingreso / servicio) y su detalle en MongoDB
 router.post('/', auth, async (req, res) => {
-  const { categoriaId, monto, fecha, concepto } = req.body;
+  const { categoriaId, monto, fecha, concepto, observaciones, ticket } = req.body;
 
-  if (!monto || Number(monto) <= 0 || !fecha) {
+  if (!monto || !(Number(monto) > 0) || !fecha) {
     return res.status(400).json({ error: 'Monto mayor a 0 y fecha son obligatorios' });
   }
+  if (!fechaValida(fecha)) return res.status(400).json({ error: 'La fecha debe tener formato AAAA-MM-DD' });
 
   try {
+    const errCat = await validarCategoria(categoriaId, req.usuario.negocioId, 'ingreso');
+    if (errCat) return res.status(400).json({ error: errCat });
+
     const id = randomUUID();
     await pool.query(
       'INSERT INTO ingresos (id, negocio_id, categoria_id, monto, fecha, concepto) VALUES (?, ?, ?, ?, ?, ?)',
       [id, req.usuario.negocioId, categoriaId || null, monto, fecha, concepto || null]
     );
-    res.status(201).json({ id, mensaje: 'Ingreso registrado' });
+
+    const detalleGuardado = await guardarDetalle({
+      tipo: 'ingreso',
+      movimientoId: id,
+      negocioId: req.usuario.negocioId,
+      observaciones: observaciones || concepto || '',
+      ticket: limpiarTicket(ticket),
+    });
+
+    res.status(201).json({ id, mensaje: 'Ingreso registrado', detallesPendientes: !detalleGuardado });
   } catch (e) {
     console.error('Error al registrar ingreso:', e.message);
     res.status(500).json({ error: 'No se pudo registrar el ingreso' });
@@ -30,7 +45,7 @@ router.get('/', auth, async (req, res) => {
 
   try {
     let sql = `
-      SELECT i.id, i.monto, i.fecha, i.concepto, i.categoria_id, c.nombre AS categoria
+      SELECT i.id, i.monto, i.fecha, i.concepto, i.categoria_id, c.nombre AS categoria, i.detalles_pendientes
       FROM ingresos i
       LEFT JOIN categorias c ON c.id = i.categoria_id
       WHERE i.negocio_id = ?
@@ -52,17 +67,22 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// POST /api/ingresos/venta -> Registra venta de mercancía y actualiza stock
+// POST /api/ingresos/venta -> Registra venta de mercancía (varios productos) y descuenta stock
 router.post('/venta', auth, async (req, res) => {
-  const { monto, fecha, categoriaId = null, concepto = 'Venta de mercancía', items } = req.body;
+  const { monto, fecha, categoriaId = null, concepto = 'Venta de mercancía', items, observaciones, ticket } = req.body;
   const negocioId = req.usuario.negocioId;
 
-  if (!monto || monto <= 0 || !fecha || !Array.isArray(items) || items.length === 0) {
+  if (!monto || !(Number(monto) > 0) || !fecha || !Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'Monto, fecha e items son obligatorios' });
   }
+  if (!fechaValida(fecha)) return res.status(400).json({ error: 'La fecha debe tener formato AAAA-MM-DD' });
 
-  const conn = await pool.getConnection();
+  let conn;
   try {
+    const errCat = await validarCategoria(categoriaId, negocioId, 'ingreso');
+    if (errCat) return res.status(400).json({ error: errCat });
+
+    conn = await pool.getConnection();
     await conn.beginTransaction();
 
     const ingresoId = randomUUID();
@@ -72,9 +92,10 @@ router.post('/venta', auth, async (req, res) => {
     );
 
     for (const item of items) {
-      if (!item.productoId || !item.cantidad || item.cantidad <= 0) {
-        await conn.rollback();
-        return res.status(400).json({ error: 'Cantidad o producto inválido' });
+      if (!item.productoId || !(Number(item.cantidad) > 0)) {
+        const err = new Error('Cantidad o producto inválido');
+        err.http = 400;
+        throw err;
       }
 
       // Verificar stock con bloqueo de fila
@@ -84,37 +105,52 @@ router.post('/venta', auth, async (req, res) => {
       );
 
       if (filas.length === 0) {
-        await conn.rollback();
-        return res.status(404).json({ error: 'Producto no encontrado' });
+        const err = new Error('Producto no encontrado');
+        err.http = 404;
+        throw err;
       }
 
       if (Number(filas[0].stock_actual) < Number(item.cantidad)) {
-        await conn.rollback();
-        return res.status(400).json({ error: 'Stock insuficiente' });
+        const err = new Error('Stock insuficiente');
+        err.http = 400;
+        throw err;
       }
 
-      // Restar stock
       await conn.query(
         'UPDATE productos SET stock_actual = stock_actual - ? WHERE id = ? AND negocio_id = ?',
         [item.cantidad, item.productoId, negocioId]
       );
 
-      // Registrar movimiento de salida
       await conn.query(
-        `INSERT INTO movimientos_inventario 
-         (id, negocio_id, producto_id, tipo, cantidad, fecha, ingreso_id) 
-         VALUES (?, ?, ?, 'salida', ?, ?, ?)`,
+        `INSERT INTO movimientos_inventario
+         (id, negocio_id, producto_id, tipo, cantidad, fecha, ingreso_id, motivo)
+         VALUES (?, ?, ?, 'salida', ?, ?, ?, 'venta')`,
         [randomUUID(), negocioId, item.productoId, item.cantidad, fecha, ingresoId]
       );
     }
 
     await conn.commit();
-    res.status(201).json({ id: ingresoId, mensaje: 'Venta registrada y stock actualizado' });
+
+    const detalleGuardado = await guardarDetalle({
+      tipo: 'ingreso',
+      movimientoId: ingresoId,
+      negocioId,
+      observaciones: observaciones || concepto || '',
+      ticket: limpiarTicket(ticket),
+    });
+
+    res.status(201).json({
+      id: ingresoId,
+      mensaje: 'Venta registrada y stock actualizado',
+      detallesPendientes: !detalleGuardado,
+    });
   } catch (e) {
-    await conn.rollback();
+    if (conn) await conn.rollback();
+    console.error('Error en venta:', e.message);
+    if (e.http) return res.status(e.http).json({ error: `${e.message}. No se registró ningún cambio.` });
     res.status(500).json({ error: 'La transacción no se completó. No se registró ningún cambio.' });
   } finally {
-    conn.release();
+    if (conn) conn.release();
   }
 });
 

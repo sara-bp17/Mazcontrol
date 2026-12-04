@@ -362,6 +362,20 @@
       color: var(--text);
     }
 
+    .totales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1040px; margin-bottom: 20px; }
+    .total-card { background: var(--surface); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px 20px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 4px; }
+    .total-card span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .total-card strong { font-size: 22px; letter-spacing: -0.02em; }
+    #totalIngresos { color: var(--blue); }
+    #totalGastos { color: #ef4444; }
+    #totalBalance { color: #10b981; }
+    #totalBalance.negativo { color: #ef4444; }
+    .error-reporte { max-width: 1040px; margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-size: 14px; }
+    .estado-vacio, .sin-categorias { max-width: 1040px; padding: 28px; text-align: center; color: var(--muted); font-size: 14px; }
+    .estado-vacio { background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) { .totales { grid-template-columns: 1fr; } }
+
     @media (max-width: 900px) {
       .charts-grid {
         grid-template-columns: 1fr;
@@ -394,65 +408,12 @@
 <body>
   <div class="app">
     <!-- Barra lateral -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <span class="brand-name">Mazcontrol</span>
-      </div>
-
-      <nav class="nav" aria-label="Menú principal">
-        <a href="inicio.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-          <span class="nav-label">Inicio</span>
-        </a>
-        <a href="registrar_gasto.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
-          <span class="nav-label">Registrar gasto</span>
-        </a>
-        <a href="RegistrarIngreso.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
-          <span class="nav-label">Registrar ingreso</span>
-        </a>
-        <a href="invetario.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <span class="nav-label">Inventario</span>
-        </a>
-        <a href="Historial.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="nav-label">Historial</span>
-        </a>
-        <a href="categorias.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-          <span class="nav-label">Categorías</span>
-        </a>
-        <a href="presupuestos.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
-          <span class="nav-label">Presupuestos</span>
-        </a>
-        <a href="reportes.html" class="active" aria-current="page">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
-          <span class="nav-label">Reportes</span>
-        </a>
-        <a href="configuracion.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-          <span class="nav-label">Configuración</span>
-        </a>
-      </nav>
-
-      <div class="logout">
-        <a href="login.html" id="btnLogout">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
-          <span class="logout-label">Cerrar sesión</span>
-        </a>
-      </div>
-    </aside>
+    <aside class="sidebar"></aside>
 
     <!-- Área principal -->
     <main class="main-content">
       <div class="topbar">
-        <div class="giro-badge" id="giroNegocio">Giro: Papelería</div>
+        <div class="giro-badge" id="giroNegocio">Giro: —</div>
         <button class="notif-btn" type="button" title="Notificaciones" aria-label="Notificaciones">
           🔔
           <span class="notif-dot"></span>
@@ -467,7 +428,16 @@
         <button class="filter-pill" type="button" data-periodo="anual">Anual</button>
       </div>
 
-      <div class="charts-grid">
+      <div class="totales" id="totalesReporte">
+        <div class="total-card"><span>Ingresos</span><strong id="totalIngresos">$0</strong></div>
+        <div class="total-card"><span>Gastos</span><strong id="totalGastos">$0</strong></div>
+        <div class="total-card"><span>Balance</span><strong id="totalBalance">$0</strong></div>
+      </div>
+
+      <div id="errorReporte" class="error-reporte" role="alert" hidden></div>
+      <div id="estadoVacio" class="estado-vacio" hidden>Aún no hay ingresos ni gastos registrados en este periodo.</div>
+
+      <div class="charts-grid" id="chartsGrid">
         <!-- Gráfica de líneas curvas -->
         <section class="card">
           <div class="line-legend">
@@ -491,6 +461,7 @@
           <div class="doughnut-wrapper">
             <canvas id="graficaDona"></canvas>
           </div>
+          <p class="sin-categorias" id="sinCategorias" hidden>Sin gastos por categoría en este periodo.</p>
           <ul class="category-list" id="listaCategorias"></ul>
         </section>
       </div>
@@ -498,144 +469,61 @@
   </div>
 
   <script src="../js/api.js"></script>
+  <script src="../js/shell.js"></script>
   <script>
-    const DARK_MODE_KEY = 'mazcontrol_dark_mode';
+    const COLORES_CATEGORIA = ['#2563eb', '#facc15', '#f97316', '#22c55e', '#a855f7', '#06b6d4', '#ec4899', '#84cc16', '#64748b'];
     let periodoActual = 'mensual';
+    let ultimoReporte = null;
+    let chartLineas = null;
+    let chartDona = null;
+
+    function formatoPesos(n) {
+      return Number(n || 0).toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+    }
 
     function esModoOscuro() {
       return document.body.classList.contains('dark-mode');
     }
 
-    function aplicarModoOscuro(activo) {
-      document.body.classList.toggle('dark-mode', Boolean(activo));
-      renderizarReportes(periodoActual);
+    function destruirGraficas() {
+      if (chartLineas) { chartLineas.destroy(); chartLineas = null; }
+      if (chartDona) { chartDona.destroy(); chartDona = null; }
     }
 
-    document.body.classList.toggle('dark-mode', localStorage.getItem(DARK_MODE_KEY) === 'true');
-
-    window.addEventListener('storage', (event) => {
-      if (event.key === DARK_MODE_KEY) {
-        aplicarModoOscuro(event.newValue === 'true');
-      }
-    });
-
-    const navLinks = Array.from(document.querySelectorAll(".nav a"));
-    const btnLogout = document.getElementById("btnLogout");
-
-    function normalizarRuta(ruta) {
-      return (ruta || "")
-        .split("?")[0]
-        .split("#")[0]
-        .split("/")
-        .pop()
-        .toLowerCase()
-        .trim();
+    function pintarTotales(t) {
+      const tot = t || { ingresos: 0, gastos: 0, balance: 0 };
+      document.getElementById('totalIngresos').textContent = formatoPesos(tot.ingresos);
+      document.getElementById('totalGastos').textContent = formatoPesos(tot.gastos);
+      const bal = document.getElementById('totalBalance');
+      bal.textContent = formatoPesos(tot.balance);
+      bal.classList.toggle('negativo', Number(tot.balance) < 0);
     }
 
-    function marcarEnlaceActivo(archivoObjetivo) {
-      const objetivo = normalizarRuta(archivoObjetivo);
-      navLinks.forEach((enlace) => {
-        const destino = normalizarRuta(enlace.getAttribute("href"));
-        const esActivo = Boolean(objetivo) && destino === objetivo;
-        enlace.classList.toggle("active", esActivo);
-        if (esActivo) {
-          enlace.setAttribute("aria-current", "page");
-        } else {
-          enlace.removeAttribute("aria-current");
-        }
-      });
-    }
+    function renderizarReportes(datos) {
+      ultimoReporte = datos;
+      const serie = Array.isArray(datos.serie) ? datos.serie : [];
+      const categorias = Array.isArray(datos.gastosPorCategoria) ? datos.gastosPorCategoria : [];
+      const totales = datos.totales || {};
+      const hayDatos = serie.some((s) => Number(s.ingresos) > 0 || Number(s.gastos) > 0) ||
+        Number(totales.ingresos) > 0 || Number(totales.gastos) > 0;
 
-    marcarEnlaceActivo(normalizarRuta(window.location.pathname) || "reportes.html");
+      pintarTotales(totales);
+      document.getElementById('estadoVacio').hidden = hayDatos;
+      document.getElementById('chartsGrid').hidden = !hayDatos;
+      destruirGraficas();
+      if (!hayDatos) return;
 
-    navLinks.forEach((enlace) => {
-      enlace.addEventListener("click", function () {
-        marcarEnlaceActivo(this.getAttribute("href"));
-      });
-    });
-
-    if (btnLogout) {
-      btnLogout.addEventListener("click", function (e) {
-        if (typeof cerrarSesion === "function") {
-          e.preventDefault();
-          cerrarSesion("login.html");
-        } else {
-          localStorage.removeItem("token");
-        }
-      });
-    }
-
-    const datosPorPeriodo = {
-      mensual: {
-        etiquetas: ['May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct'],
-        ingresos: [12500, 14200, 15000, 13400, 12800, 17800],
-        gastos:   [7200,  8900,  8300,  7100,  6900,  11200],
-        categorias: [
-          { nombre: 'Renta',     porcentaje: 35, color: '#2563eb' },
-          { nombre: 'Mercancía', porcentaje: 30, color: '#facc15' },
-          { nombre: 'Servicios', porcentaje: 20, color: '#f97316' },
-          { nombre: 'Otros',     porcentaje: 15, color: '#22c55e' }
-        ]
-      },
-      trimestral: {
-        etiquetas: ['Q1', 'Q2', 'Q3', 'Q4'],
-        ingresos: [38000, 41700, 41200, 49500],
-        gastos:   [22500, 24400, 22300, 28100],
-        categorias: [
-          { nombre: 'Mercancía', porcentaje: 40, color: '#facc15' },
-          { nombre: 'Renta',     porcentaje: 32, color: '#2563eb' },
-          { nombre: 'Servicios', porcentaje: 18, color: '#f97316' },
-          { nombre: 'Otros',     porcentaje: 10, color: '#22c55e' }
-        ]
-      },
-      anual: {
-        etiquetas: ['2023', '2024', '2025', '2026'],
-        ingresos: [142000, 168000, 189000, 215000],
-        gastos:   [98000,  112000, 121000, 134000],
-        categorias: [
-          { nombre: 'Mercancía', porcentaje: 38, color: '#facc15' },
-          { nombre: 'Renta',     porcentaje: 34, color: '#2563eb' },
-          { nombre: 'Servicios', porcentaje: 16, color: '#f97316' },
-          { nombre: 'Otros',     porcentaje: 12, color: '#22c55e' }
-        ]
-      }
-    };
-
-    let chartLineas = null;
-    let chartDona = null;
-
-    function renderizarReportes(periodo) {
-      const datos = datosPorPeriodo[periodo] || datosPorPeriodo.mensual;
       const oscuro = esModoOscuro();
-      const colorTick = oscuro ? '#94a3b8' : '#94a3b8';
+      const colorTick = '#94a3b8';
       const colorTooltipBg = oscuro ? '#1e293b' : '#0f172a';
 
-      if (chartLineas) chartLineas.destroy();
       chartLineas = new Chart(document.getElementById('graficaLineas'), {
         type: 'line',
         data: {
-          labels: datos.etiquetas,
+          labels: serie.map((s) => s.etiqueta || s.clave),
           datasets: [
-            {
-              label: 'Ingresos',
-              data: datos.ingresos,
-              borderColor: '#2563eb',
-              borderWidth: 2.5,
-              tension: 0.42,
-              pointRadius: 0,
-              pointHoverRadius: 5,
-              fill: false
-            },
-            {
-              label: 'Gastos',
-              data: datos.gastos,
-              borderColor: '#ef4444',
-              borderWidth: 2.5,
-              tension: 0.42,
-              pointRadius: 0,
-              pointHoverRadius: 5,
-              fill: false
-            }
+            { label: 'Ingresos', data: serie.map((s) => Number(s.ingresos) || 0), borderColor: '#2563eb', borderWidth: 2.5, tension: 0.42, pointRadius: 2, pointHoverRadius: 5, fill: false },
+            { label: 'Gastos', data: serie.map((s) => Number(s.gastos) || 0), borderColor: '#ef4444', borderWidth: 2.5, tension: 0.42, pointRadius: 2, pointHoverRadius: 5, fill: false }
           ]
         },
         options: {
@@ -645,33 +533,33 @@
             legend: { display: false },
             tooltip: {
               backgroundColor: colorTooltipBg,
-              callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.y.toLocaleString('es-MX')}`
-              }
+              callbacks: { label: (ctx) => `${ctx.dataset.label}: ${formatoPesos(ctx.parsed.y)}` }
             }
           },
           scales: {
-            x: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: { color: colorTick, font: { size: 11 } }
-            },
-            y: {
-              display: false,
-              suggestedMin: 3000
-            }
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: colorTick, font: { size: 11 } } },
+            y: { display: false, beginAtZero: true }
           }
         }
       });
 
-      if (chartDona) chartDona.destroy();
+      const totalCat = categorias.reduce((a, c) => a + (Number(c.total) || 0), 0);
+      const lista = document.getElementById('listaCategorias');
+      const vacioCat = document.getElementById('sinCategorias');
+      vacioCat.hidden = categorias.length > 0 && totalCat > 0;
+      document.querySelector('.doughnut-wrapper').hidden = !vacioCat.hidden;
+      if (!vacioCat.hidden) {
+        lista.innerHTML = '';
+        return;
+      }
+
       chartDona = new Chart(document.getElementById('graficaDona'), {
         type: 'doughnut',
         data: {
-          labels: datos.categorias.map(c => c.nombre),
+          labels: categorias.map((c) => c.categoria),
           datasets: [{
-            data: datos.categorias.map(c => c.porcentaje),
-            backgroundColor: datos.categorias.map(c => c.color),
+            data: categorias.map((c) => Number(c.total) || 0),
+            backgroundColor: categorias.map((_, i) => COLORES_CATEGORIA[i % COLORES_CATEGORIA.length]),
             borderWidth: 0
           }]
         },
@@ -683,36 +571,57 @@
             legend: { display: false },
             tooltip: {
               backgroundColor: colorTooltipBg,
-              callbacks: {
-                label: (ctx) => `${ctx.label}: ${ctx.parsed}%`
-              }
+              callbacks: { label: (ctx) => `${ctx.label}: ${formatoPesos(ctx.parsed)}` }
             }
           }
         }
       });
 
-      const lista = document.getElementById('listaCategorias');
-      lista.innerHTML = datos.categorias.map(cat => `
+      lista.innerHTML = categorias.map((cat, i) => {
+        const pct = totalCat > 0 ? Math.round(((Number(cat.total) || 0) / totalCat) * 100) : 0;
+        return `
         <li class="category-row">
           <span class="category-label">
-            <span class="category-dot" style="background: ${cat.color};"></span>
-            <span>${cat.nombre}</span>
+            <span class="category-dot" style="background: ${COLORES_CATEGORIA[i % COLORES_CATEGORIA.length]};"></span>
+            <span>${escaparHtml(cat.categoria)}</span>
           </span>
-          <span class="category-percent">${cat.porcentaje}%</span>
-        </li>
-      `).join('');
+          <span class="category-percent">${pct}% · ${escaparHtml(formatoPesos(cat.total))}</span>
+        </li>`;
+      }).join('');
     }
 
-    document.querySelectorAll('.filter-pill').forEach(btn => {
+    async function cargarReporte(periodo) {
+      const errorEl = document.getElementById('errorReporte');
+      errorEl.hidden = true;
+      try {
+        const datos = await llamarApi('/reportes?periodo=' + encodeURIComponent(periodo), 'GET', undefined, {
+          cache: 'reportes-' + periodo,
+          mostrarError: false
+        });
+        if (periodo !== periodoActual) return; // el usuario ya cambió de filtro
+        renderizarReportes(datos);
+      } catch (e) {
+        if (periodo !== periodoActual) return;
+        errorEl.textContent = (e && e.message) || 'No se pudo cargar el reporte.';
+        errorEl.hidden = false;
+      }
+    }
+
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         periodoActual = btn.dataset.periodo;
-        renderizarReportes(periodoActual);
+        cargarReporte(periodoActual);
       });
     });
 
-    renderizarReportes(periodoActual);
+    // Al cambiar el modo oscuro en otra pestaña, repinta con los datos ya cargados
+    window.addEventListener('storage', (e) => {
+      if (e.key === window.DARK_MODE_KEY && ultimoReporte) setTimeout(() => renderizarReportes(ultimoReporte), 0);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => cargarReporte(periodoActual));
   </script>
 </body>
 </html>

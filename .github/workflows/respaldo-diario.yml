@@ -1,0 +1,61 @@
+# Respaldo diario de TiDB y MongoDB, ejecutado por GitHub (independiente del hosting).
+# El respaldo se CIFRA antes de guardarse y se conserva 30 días como "artifact" del workflow.
+# Secrets necesarios (Settings > Secrets and variables > Actions):
+#   TIDB_HOST, TIDB_PORT, TIDB_USER, TIDB_PASSWORD, TIDB_DATABASE, MONGO_URI, BACKUP_PASSPHRASE
+name: Respaldo diario
+
+on:
+  schedule:
+    - cron: '0 9 * * *'   # 09:00 UTC = 03:00 hora del centro de México
+  workflow_dispatch:      # permite lanzarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependencias
+        working-directory: backend
+        run: npm ci --omit=dev
+
+      - name: Crear respaldo (falla el job si TiDB o Mongo fallan)
+        working-directory: backend
+        env:
+          TIDB_HOST: ${{ secrets.TIDB_HOST }}
+          TIDB_PORT: ${{ secrets.TIDB_PORT }}
+          TIDB_USER: ${{ secrets.TIDB_USER }}
+          TIDB_PASSWORD: ${{ secrets.TIDB_PASSWORD }}
+          TIDB_DATABASE: ${{ secrets.TIDB_DATABASE }}
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+        run: node scripts/respaldo.js "$RUNNER_TEMP/respaldo"
+
+      - name: Cifrar (AES-256) y comprimir
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          test -n "$BACKUP_PASSPHRASE" || { echo "Falta el secret BACKUP_PASSPHRASE"; exit 1; }
+          FECHA=$(date -u +%Y-%m-%d_%H%M%S)
+          mkdir -p salida
+          tar -czf - -C "$RUNNER_TEMP" respaldo \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSPHRASE \
+            > "salida/mazcontrol_${FECHA}.tar.gz.enc"
+          ls -l salida
+
+      - name: Guardar respaldo cifrado (30 días)
+        uses: actions/upload-artifact@v4
+        with:
+          name: respaldo-mazcontrol
+          path: salida/*.enc
+          retention-days: 30
+          if-no-files-found: error

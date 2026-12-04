@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mazcontrol | Inventario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --sidebar: #0a192f;
+      --sidebar-hover: #132847;
+      --sidebar-text: #94a3b8;
+      --azul: #2563eb;
+      --azul-claro: #3b82f6;
+      --azul-hover: #1d4ed8;
+      --rojo: #ef4444;
+      --texto: #0f172a;
+      --texto-label: #334155;
+      --texto-sub: #475569;
+      --gris: #64748b;
+      --gris-claro: #94a3b8;
+      --borde: #e2e8f0;
+      --borde-panel: #eef1f6;
+      --borde-fila: #f1f5f9;
+      --fondo: #f5f7fb;
+      --superficie: #ffffff;
+      --th-bg: #f8fafc;
+      --hover-suave: #f1f5f9;
+      --caja-prod-bg: #f8fafc;
+      --caja-resurtir-bg: #fefce8;
+      --caja-resurtir-borde: #fef08a;
+      --caja-resurtir-texto: #d97706;
+      --caja-margen-bg: #ecfdf5;
+      --caja-margen-borde: #a7f3d0;
+      --caja-margen-texto: #059669;
+      --sombra-panel: 0 1px 3px rgba(15, 23, 42, .04);
+      --sombra-modal: 0 20px 40px rgba(15, 23, 42, .2);
+    }
+
+    body.dark-mode {
+      --texto: #f9fafb;
+      --texto-label: #e2e8f0;
+      --texto-sub: #cbd5e1;
+      --gris: #94a3b8;
+      --gris-claro: #64748b;
+      --borde: #1f2937;
+      --borde-panel: #1f2937;
+      --borde-fila: #1f2937;
+      --fondo: #0b1220;
+      --superficie: #111827;
+      --th-bg: #182234;
+      --hover-suave: #1e293b;
+      --caja-prod-bg: #182234;
+      --caja-resurtir-bg: rgba(245, 158, 11, 0.14);
+      --caja-resurtir-borde: rgba(245, 158, 11, 0.35);
+      --caja-resurtir-texto: #fbbf24;
+      --caja-margen-bg: rgba(16, 185, 129, 0.14);
+      --caja-margen-borde: rgba(16, 185, 129, 0.35);
+      --caja-margen-texto: #34d399;
+      --sombra-panel: 0 1px 3px rgba(0, 0, 0, .35);
+      --sombra-modal: 0 20px 40px rgba(0, 0, 0, .55);
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      background: var(--fondo);
+    }
+
+    .sidebar {
+      width: 235px;
+      flex: 0 0 235px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 10px 30px;
+      color: #fff;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      height: 22px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .brand-icon span {
+      width: 4px;
+      display: block;
+      background: var(--azul-claro);
+      border-radius: 2px;
+    }
+    .brand-icon span:nth-child(1) { height: 9px; }
+    .brand-icon span:nth-child(2) { height: 15px; }
+    .brand-icon span:nth-child(3) { height: 21px; }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav a {
+      min-height: 40px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 8px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .nav a:hover {
+      background: var(--sidebar-hover);
+      color: #e2e8f0;
+    }
+
+    .nav a.active {
+      background: var(--azul);
+      color: #fff;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .logout {
+      margin-top: auto;
+      padding: 16px 14px 4px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .logout a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .15s ease;
+    }
+
+    .logout a:hover {
+      color: #fff;
+    }
+
+    .contenido {
+      flex: 1;
+      min-width: 0;
+      max-width: 1170px;
+      padding: 32px 36px 40px;
+    }
+
+    .encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .encabezado h1 { margin: 0; font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; }
+    .encabezado p { margin: 2px 0 0; font-size: 13px; color: var(--gris); }
+
+    .acciones { display: flex; align-items: center; gap: 12px; }
+
+    .giro,
+    .campana {
+      height: 40px;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      color: var(--texto);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .giro {
+      display: flex;
+      align-items: center;
+      width: 224px;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+
+    .giro span { margin-left: 4px; font-weight: 500; }
+
+    .campana {
+      position: relative;
+      width: 38px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .campana.con-alerta::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rojo);
+    }
+
+    .seccion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .seccion h2 { margin: 0; font-size: 20px; }
+
+    .nuevo {
+      height: 40px;
+      padding: 0 18px;
+      background: var(--azul);
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .nuevo:hover:not(:disabled) { background: var(--azul-hover); }
+    .nuevo:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .indicadores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .indicador,
+    .tabla-contenedor {
+      background: var(--superficie);
+      border: 1px solid var(--borde-panel);
+      border-radius: 12px;
+      box-shadow: var(--sombra-panel);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .indicador {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 74px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .indicador .icono-caja {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border: 1px solid;
+      border-radius: 8px;
+    }
+
+    .icono-caja.productos { background: var(--caja-prod-bg); border-color: var(--borde); }
+    .icono-caja.resurtir  { background: var(--caja-resurtir-bg); border-color: var(--caja-resurtir-borde); color: var(--caja-resurtir-texto); }
+    .icono-caja.margen    { background: var(--caja-margen-bg); border-color: var(--caja-margen-borde); color: var(--caja-margen-texto); }
+
+    .margen-texto { font-size: 12px; }
+    .margen-texto p { margin: 2px 0 0; font-weight: 400; color: var(--texto-sub); }
+
+    .positivo { font-weight: 600; color: var(--caja-margen-texto); }
+
+    .tabla-contenedor { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    th, td { padding: 0 8px; white-space: nowrap; }
+    th:first-child, td:first-child { padding-left: 20px; }
+    th:last-child, td:last-child { padding-right: 20px; text-align: right; }
+
+    th {
+      height: 53px;
+      background: var(--th-bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--texto-sub);
+    }
+
+    td { height: 54px; border-top: 1px solid var(--borde-fila); }
+
+    td.producto { font-size: 14px; font-weight: 500; }
+    td.datos { color: var(--gris); }
+    td.stock { font-weight: 500; }
+
+    .estado {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .estado.critico { background: var(--rojo); color: #fff; }
+    .estado.optimo  { background: #10b981; color: #fff; }
+    .estado.pronto  { background: #facc15; color: #422006; }
+
+    .accion {
+      padding: 4px 6px;
+      background: none;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .accion:hover { background: var(--hover-suave); }
+
+    .modal-fondo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-fondo.abierto { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--sombra-modal);
+    }
+
+    .modal h3 { margin: 0 0 16px; font-size: 18px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .campo-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .campo-modal.ancho { grid-column: 1 / -1; }
+
+    .campo-modal label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--texto-label);
+    }
+
+    .campo-modal input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      background: var(--superficie);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .modal-botones {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-secundario {
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: var(--superficie);
+      color: var(--texto);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .campo-modal select {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      background: var(--superficie);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .modal-ancho { max-width: 560px; max-height: 92vh; overflow-y: auto; }
+    .modal-historial { max-width: 680px; }
+    .giro { width: auto; min-width: 150px; }
+    table { min-width: 1000px; }
+    td.vacio { text-align: center; color: var(--gris); }
+    td .sub { font-size: 11px; font-weight: 400; color: var(--gris); }
+    td.datos { white-space: normal; max-width: 230px; font-size: 12px; }
+    td.sin-datos { font-style: italic; }
+    td.dias { white-space: normal; max-width: 150px; }
+    td.dias.sin-consumo { color: var(--gris); font-size: 11px; }
+    td:last-child { white-space: nowrap; }
+
+    .ayuda { font-size: 11px; color: var(--gris); }
+    .error-form {
+      margin: 12px 0 0; padding: 8px 10px; border-radius: 8px;
+      background: #fef2f2; color: #991b1b; font-size: 13px;
+    }
+    .error-form[hidden] { display: none; }
+
+    .campos-extra {
+      margin: 16px 0 0; padding: 12px 14px 14px; border: 1px solid var(--borde); border-radius: 10px;
+    }
+    .campos-extra legend { padding: 0 6px; font-size: 12px; font-weight: 600; color: var(--texto-label); }
+    .campos-extra:disabled { opacity: .65; }
+    .aviso-campos { margin: 0 0 10px; font-size: 12px; color: var(--caja-resurtir-texto); }
+    .aviso-campos[hidden] { display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      padding: 4px 10px; border: 1px dashed var(--azul); border-radius: 999px; background: transparent;
+      color: var(--azul); font: inherit; font-size: 12px; cursor: pointer;
+    }
+    .chip:disabled { opacity: .5; cursor: not-allowed; }
+    .fila-campo { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; margin-bottom: 8px; }
+    .fila-campo input {
+      height: 36px; padding: 0 10px; background: var(--superficie); color: var(--texto);
+      border: 1px solid var(--borde); border-radius: 8px; font: inherit; font-size: 13px; min-width: 0;
+    }
+    .quitar-campo {
+      width: 34px; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie);
+      color: var(--rojo); cursor: pointer;
+    }
+    .btn-chico { height: 32px; font-size: 12px; }
+
+    .historial-scroll { max-height: 55vh; overflow: auto; border: 1px solid var(--borde); border-radius: 8px; }
+    .tabla-historial { min-width: 520px; }
+    .tabla-historial th { height: 40px; }
+    .tabla-historial td { height: 44px; }
+    .tabla-historial td:last-child, .tabla-historial th:last-child { text-align: left; }
+    .tabla-historial td.nota { white-space: normal; }
+    .etiqueta-mov { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+    .etiqueta-mov.entrada { background: #d1fae5; color: #065f46; }
+    .etiqueta-mov.salida { background: #fee2e2; color: #991b1b; }
+
+    @media (max-width: 1000px) {
+      .indicadores { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 68px;
+        flex: 0 0 68px;
+        height: 100vh;
+        padding: 20px 10px;
+      }
+      .brand {
+        justify-content: center;
+        padding: 0 0 26px;
+      }
+      .brand-name, .nav-label, .logout-label { display: none; }
+      .nav a, .logout a {
+        justify-content: center;
+        padding: 10px;
+      }
+      .contenido { padding: 24px 18px 32px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <aside class="sidebar"></aside>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main class="contenido">
+
+      <header class="encabezado">
+        <div>
+          <h1>Hola, <span id="usuario-nombre">Usuario</span> 👋</h1>
+          <p>Control de existencias y precios de tu negocio</p>
+        </div>
+        <div class="acciones">
+          <div class="giro">Giro: <span id="negocio-giro">…</span></div>
+          <button type="button" class="campana" id="btnNotificaciones" aria-label="Notificaciones">🔔</button>
+        </div>
+      </header>
+
+      <div class="seccion">
+        <h2>Inventario</h2>
+        <button type="button" class="nuevo" id="btn-nuevo-producto" data-guardar>+ Nuevo producto</button>
+      </div>
+
+      <div id="errorLista"></div>
+
+      <section class="indicadores">
+        <article class="indicador">
+          <span class="icono-caja productos">📦</span>
+          <span>Total productos: <span id="total-productos">0</span></span>
+        </article>
+        <article class="indicador">
+          <span class="icono-caja resurtir">⚠</span>
+          <span>Por resurtir: <span id="total-resurtir">0</span></span>
+        </article>
+        <article class="indicador">
+          <span class="icono-caja margen">$↑</span>
+          <div class="margen-texto">
+            Mayor margen:
+            <p><span id="margen-producto">Sin productos</span> <span class="positivo" id="margen-porcentaje">+0%</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 17%">Producto</th>
+              <th style="width: 18%">Datos del giro</th>
+              <th style="width: 7%">Unidad</th>
+              <th style="width: 11%">Stock / Mínimo</th>
+              <th style="width: 12%">Días de stock</th>
+              <th style="width: 12%">Ganancia real</th>
+              <th style="width: 12%">Estado</th>
+              <th style="width: 11%">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos">
+            <tr>
+              <td colspan="8" class="vacio">Cargando inventario...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Crear / Editar Producto -->
+  <div class="modal-fondo" id="modalProducto" aria-hidden="true">
+    <div class="modal modal-ancho">
+      <h3 id="tituloModalProducto">Nuevo producto</h3>
+      <form id="formProducto" novalidate>
+        <input type="hidden" id="productoId">
+        <div class="form-grid">
+          <div class="campo-modal ancho">
+            <label for="prodNombre">Nombre del producto</label>
+            <input type="text" id="prodNombre" required maxlength="120" placeholder="Ej. Cuaderno profesional">
+          </div>
+          <div class="campo-modal">
+            <label for="prodUnidad">Unidad de medida</label>
+            <select id="prodUnidad" required></select>
+          </div>
+          <div class="campo-modal">
+            <label for="prodCategoria">Categoría (opcional)</label>
+            <select id="prodCategoria"><option value="">Sin categoría</option></select>
+          </div>
+          <div class="campo-modal">
+            <label for="prodCompra">Precio compra / costo</label>
+            <input type="number" id="prodCompra" step="0.01" min="0" value="0" required>
+          </div>
+          <div class="campo-modal">
+            <label for="prodVenta">Precio venta</label>
+            <input type="number" id="prodVenta" step="0.01" min="0" value="0" required>
+          </div>
+          <div class="campo-modal">
+            <label for="prodStock">Stock actual</label>
+            <input type="number" id="prodStock" step="any" min="0" value="0" required>
+          </div>
+          <div class="campo-modal">
+            <label for="prodMinimo">Stock mínimo</label>
+            <input type="number" id="prodMinimo" step="any" min="0" value="0" required>
+          </div>
+        </div>
+
+        <fieldset class="campos-extra" id="camposExtra">
+          <legend>Campos del giro <span id="giroModal"></span></legend>
+          <p class="aviso-campos" id="avisoCampos" hidden>Campos extra no disponibles por ahora. Se conservan sin cambios y no se pueden editar hasta que el servicio responda.</p>
+          <div id="sugerenciasCampos" class="chips"></div>
+          <div id="filasCampos"></div>
+          <button type="button" class="btn-secundario btn-chico" id="btnAgregarCampo">+ Agregar campo personalizado</button>
+        </fieldset>
+
+        <p class="error-form" id="errorProducto" role="alert" hidden></p>
+        <div id="errorTransaccion"></div>
+        <div class="modal-botones">
+          <button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button>
+          <button type="submit" class="nuevo" id="btnGuardarProducto">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ajuste / Merma -->
+  <div class="modal-fondo" id="modalAjuste" aria-hidden="true">
+    <div class="modal">
+      <h3 id="tituloAjuste">Ajuste de stock</h3>
+      <form id="formAjuste" novalidate>
+        <input type="hidden" id="ajusteProductoId">
+        <div class="form-grid">
+          <div class="campo-modal ancho">
+            <label for="ajusteTipo">Tipo de movimiento</label>
+            <select id="ajusteTipo">
+              <option value="merma">Merma (resta stock)</option>
+              <option value="ajuste">Ajuste (suma o resta stock)</option>
+            </select>
+          </div>
+          <div class="campo-modal ancho">
+            <label for="ajusteCantidad" id="labelAjusteCantidad">Cantidad</label>
+            <input type="number" id="ajusteCantidad" step="any" required>
+            <small id="ayudaAjuste" class="ayuda"></small>
+          </div>
+          <div class="campo-modal ancho">
+            <label for="ajusteNota">Nota (opcional)</label>
+            <input type="text" id="ajusteNota" maxlength="200" placeholder="Ej. producto dañado, conteo físico">
+          </div>
+        </div>
+        <p class="error-form" id="errorAjuste" role="alert" hidden></p>
+        <div id="errorTransaccionAjuste"></div>
+        <div class="modal-botones">
+          <button type="button" class="btn-secundario" id="btnCancelarAjuste">Cancelar</button>
+          <button type="submit" class="nuevo">Registrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Historial de movimientos del producto -->
+  <div class="modal-fondo" id="modalHistorial" aria-hidden="true">
+    <div class="modal modal-ancho modal-historial">
+      <h3 id="tituloHistorial">Movimientos de inventario</h3>
+      <div class="historial-scroll">
+        <table class="tabla-historial">
+          <thead>
+            <tr><th>Fecha</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th><th>Nota</th></tr>
+          </thead>
+          <tbody id="cuerpoHistorial"></tbody>
+        </table>
+      </div>
+      <div class="modal-botones">
+        <button type="button" class="btn-secundario" id="btnCerrarHistorial">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/shell.js"></script>
+  <script>
+    const tablaBody = document.getElementById('tabla-productos');
+    const modal = document.getElementById('modalProducto');
+    const modalAjuste = document.getElementById('modalAjuste');
+    const modalHistorial = document.getElementById('modalHistorial');
+    const formProducto = document.getElementById('formProducto');
+    const formAjuste = document.getElementById('formAjuste');
+    const errorProducto = document.getElementById('errorProducto');
+    const errorAjuste = document.getElementById('errorAjuste');
+    const selUnidad = document.getElementById('prodUnidad');
+    const selCategoria = document.getElementById('prodCategoria');
+    const filasCampos = document.getElementById('filasCampos');
+
+    let productosCache = [];
+    let categoriasGasto = [];
+    let productoEditando = null; // producto original al editar (null = nuevo)
+
+    // Campos sugeridos por giro (claves de MongoDB / ProductoExtra)
+    const CAMPOS_POR_GIRO = {
+      'Cafetería': ['presentacion', 'fechaCaducidad'],
+      'Ferretería': ['medida', 'calibre', 'material'],
+      'Papelería': ['marca', 'tamaño'],
+      'Carnicería': ['corte', 'caducidad', 'merma'],
+      'Taller mecánico': ['marca', 'compatibilidad'],
+      'Estética': ['tono', 'marca']
+    };
+
+    function giroActual() { return usuarioActual().giro || ''; }
+    function sugerenciasDelGiro() { return CAMPOS_POR_GIRO[giroActual()] || []; }
+
+    // ---------- Encabezado (nombre real; el giro lo pinta shell.js) ----------
+    function pintarNombre(p) {
+      const nombre = (p && p.nombre) || usuarioActual().nombre;
+      if (nombre) document.getElementById('usuario-nombre').textContent = nombre;
+    }
+    pintarNombre();
+    document.addEventListener('mazcontrol:perfil', (e) => pintarNombre(e.detail));
+
+    function notificar(mensaje) { mostrarAviso(mensaje); }
+
+    // ---------- Utilidades de producto ----------
+    function obtenerCosto(p) { return Number(p.costo ?? 0) || 0; }
+    function obtenerVenta(p) { return Number(p.precio_venta ?? 0) || 0; }
+    function camposNoDisponibles(p) {
+      return p.camposDisponibles === false || typeof p.campos === 'string';
+    }
+
+    function formatearDatosGiro(p) {
+      if (camposNoDisponibles(p)) return 'no disponibles por ahora';
+      if (p.campos && typeof p.campos === 'object') {
+        const pares = Object.entries(p.campos)
+          .filter(([, v]) => v !== null && v !== undefined && String(v) !== '')
+          .map(([k, v]) => `${k}: ${v}`);
+        if (pares.length) return pares.join(' · ');
+      }
+      return '—';
+    }
+
+    function textoDiasStock(p) {
+      const d = p.dias_stock_restantes;
+      if (d === null || d === undefined) return 'Sin consumo registrado en 30 días';
+      const n = Number(d);
+      if (!Number.isFinite(n)) return 'Sin consumo registrado en 30 días';
+      return `${n < 10 ? n.toFixed(1) : Math.round(n)} días`;
+    }
+
+    function obtenerEstadoStock(stock, minimo) {
+      if (stock <= 0 || stock <= minimo) return { clase: 'critico', texto: 'Crítico / Resurtir' };
+      if (stock <= minimo * 1.5) return { clase: 'pronto', texto: 'Resurtir pronto' };
+      return { clase: 'optimo', texto: 'Óptimo' };
+    }
+
+    function renderizarIndicadores(productos) {
+      document.getElementById('total-productos').textContent = productos.length;
+      const bajos = productos.filter((p) => (Number(p.stock_actual) || 0) <= (Number(p.stock_minimo) || 0));
+      document.getElementById('total-resurtir').textContent = bajos.length;
+
+      let mejorProducto = null;
+      let mejorMargenPct = -Infinity;
+      for (const p of productos) {
+        const costo = obtenerCosto(p);
+        const venta = obtenerVenta(p);
+        if (venta > 0) {
+          const pct = ((venta - costo) / venta) * 100;
+          if (pct > mejorMargenPct) { mejorMargenPct = pct; mejorProducto = p; }
+        }
+      }
+      if (mejorProducto && Number.isFinite(mejorMargenPct)) {
+        document.getElementById('margen-producto').textContent = mejorProducto.nombre;
+        document.getElementById('margen-porcentaje').textContent = `${mejorMargenPct >= 0 ? '+' : ''}${mejorMargenPct.toFixed(0)}%`;
+      } else {
+        document.getElementById('margen-producto').textContent = 'Sin datos';
+        document.getElementById('margen-porcentaje').textContent = '0%';
+      }
+    }
+
+    function renderizarTabla(productos) {
+      renderizarIndicadores(productos);
+      if (!productos.length) {
+        tablaBody.innerHTML = '<tr><td colspan="8" class="vacio">No hay productos registrados todavía.</td></tr>';
+        return;
+      }
+      tablaBody.innerHTML = productos.map((p) => {
+        const stock = Number(p.stock_actual) || 0;
+        const minimo = Number(p.stock_minimo) || 0;
+        const ganancia = obtenerVenta(p) - obtenerCosto(p);
+        const pct = obtenerVenta(p) > 0 ? ((ganancia / obtenerVenta(p)) * 100).toFixed(0) : 0;
+        const estado = obtenerEstadoStock(stock, minimo);
+        const unidad = p.unidad || 'pieza';
+        const claseDatos = camposNoDisponibles(p) ? 'datos sin-datos' : 'datos';
+        const sinConsumo = p.dias_stock_restantes === null || p.dias_stock_restantes === undefined;
+        return `
+          <tr data-producto-id="${escaparHtml(p.id)}">
+            <td class="producto">${escaparHtml(p.nombre)}${p.categoria ? `<div class="sub">${escaparHtml(p.categoria)}</div>` : ''}</td>
+            <td class="${claseDatos}">${escaparHtml(formatearDatosGiro(p))}</td>
+            <td>${escaparHtml(unidad)}</td>
+            <td class="stock">${stock} / ${minimo} ${escaparHtml(unidad)}</td>
+            <td class="dias${sinConsumo ? ' sin-consumo' : ''}">${escaparHtml(textoDiasStock(p))}</td>
+            <td class="positivo">${ganancia >= 0 ? '+' : ''}$${ganancia.toFixed(2)} (${pct}%)</td>
+            <td><span class="estado ${estado.clase}">${estado.texto}</span></td>
+            <td>
+              <button type="button" class="accion" data-accion="editar" title="Editar" aria-label="Editar producto">✏️</button>
+              <button type="button" class="accion" data-accion="ajuste" title="Registrar merma o ajuste de stock" aria-label="Merma o ajuste">⚖️</button>
+              <button type="button" class="accion" data-accion="historial" title="Historial de movimientos" aria-label="Historial de movimientos">📜</button>
+              <button type="button" class="accion" data-accion="desactivar" title="Desactivar producto" aria-label="Desactivar producto">🗑️</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // ---------- Carga desde la API ----------
+    async function cargarProductos() {
+      document.getElementById('errorLista').style.display = 'none';
+      try {
+        const datos = await llamarApi('/productos', 'GET', undefined, { mostrarError: false, cache: 'productos' });
+        const lista = Array.isArray(datos) ? datos : [];
+        productosCache = lista.filter((p) => p.activo !== false && p.activo !== 0);
+      } catch (e) {
+        productosCache = [];
+        tablaBody.innerHTML = `<tr><td colspan="8" class="vacio">${escaparHtml(e.sinConexion ? 'Sin conexión con la base de datos' : 'No se pudo cargar el inventario: ' + e.message)}</td></tr>`;
+        renderizarIndicadores([]);
+        return;
+      }
+      renderizarTabla(productosCache);
+      if (typeof refrescarAlertas === 'function') refrescarAlertas();
+    }
+
+    async function cargarCategorias() {
+      try {
+        const datos = await llamarApi('/categorias?tipo=gasto', 'GET', undefined, { mostrarError: false, cache: 'categorias-gasto' });
+        categoriasGasto = Array.isArray(datos) ? datos : [];
+      } catch (_) {
+        categoriasGasto = [];
+      }
+    }
+
+    // ---------- Campos dinámicos (clave / valor) ----------
+    function crearFilaCampo(clave = '', valor = '') {
+      const fila = document.createElement('div');
+      fila.className = 'fila-campo';
+      fila.innerHTML =
+        '<input type="text" class="campo-clave" maxlength="40" placeholder="Campo (ej. marca)" aria-label="Nombre del campo" value="' + escaparHtml(clave) + '">' +
+        '<input type="text" class="campo-valor" maxlength="120" placeholder="Valor" aria-label="Valor del campo" value="' + escaparHtml(valor) + '">' +
+        '<button type="button" class="quitar-campo" title="Quitar campo" aria-label="Quitar campo">✕</button>';
+      fila.querySelector('.quitar-campo').addEventListener('click', () => { fila.remove(); pintarSugerencias(); });
+      fila.querySelector('.campo-clave').addEventListener('input', pintarSugerencias);
+      filasCampos.appendChild(fila);
+      return fila;
+    }
+
+    function clavesEnUso() {
+      return Array.from(filasCampos.querySelectorAll('.campo-clave')).map((i) => i.value.trim().toLowerCase());
+    }
+
+    function pintarSugerencias() {
+      const cont = document.getElementById('sugerenciasCampos');
+      const enUso = clavesEnUso();
+      const bloqueado = document.getElementById('camposExtra').disabled;
+      const faltan = sugerenciasDelGiro().filter((s) => !enUso.includes(s.toLowerCase()));
+      cont.innerHTML = faltan.map((s) =>
+        '<button type="button" class="chip" data-sugerido="' + escaparHtml(s) + '"' + (bloqueado ? ' disabled' : '') + '>+ ' + escaparHtml(s) + '</button>'
+      ).join('');
+    }
+
+    document.getElementById('sugerenciasCampos').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip || chip.disabled) return;
+      const fila = crearFilaCampo(chip.dataset.sugerido, '');
+      pintarSugerencias();
+      fila.querySelector('.campo-valor').focus();
+    });
+
+    document.getElementById('btnAgregarCampo').addEventListener('click', () => {
+      const fila = crearFilaCampo('', '');
+      pintarSugerencias();
+      fila.querySelector('.campo-clave').focus();
+    });
+
+    // Lee el editor; devuelve {campos} o {error}
+    function leerCampos() {
+      const campos = {};
+      for (const fila of filasCampos.querySelectorAll('.fila-campo')) {
+        const clave = fila.querySelector('.campo-clave').value.trim();
+        const valor = fila.querySelector('.campo-valor').value.trim();
+        if (!clave && !valor) continue;
+        if (!clave) return { error: 'Hay un valor de campo sin nombre. Escribe el nombre o quita la fila.' };
+        if (Object.prototype.hasOwnProperty.call(campos, clave)) return { error: `El campo "${clave}" está repetido.` };
+        campos[clave] = valor;
+      }
+      return { campos };
+    }
+
+    // ---------- Modal producto ----------
+    function mostrarErrorProducto(texto) {
+      errorProducto.textContent = texto || '';
+      errorProducto.hidden = !texto;
+    }
+
+    function llenarUnidades(seleccionada) {
+      const lista = UNIDADES.slice();
+      if (seleccionada && !lista.includes(seleccionada)) lista.push(seleccionada);
+      selUnidad.innerHTML = lista.map((u) => `<option value="${escaparHtml(u)}">${escaparHtml(u)}</option>`).join('');
+      selUnidad.value = seleccionada || 'pieza';
+    }
+
+    function llenarCategorias(seleccionada) {
+      selCategoria.innerHTML = '<option value="">Sin categoría</option>' +
+        categoriasGasto.map((c) => `<option value="${escaparHtml(c.id)}">${escaparHtml(c.nombre)}</option>`).join('');
+      selCategoria.value = seleccionada ? String(seleccionada) : '';
+    }
+
+    function abrirModal(producto = null) {
+      formProducto.reset();
+      productoEditando = producto;
+      mostrarErrorProducto('');
+      document.getElementById('errorTransaccion').style.display = 'none';
+      filasCampos.innerHTML = '';
+      document.getElementById('giroModal').textContent = giroActual() ? '(' + giroActual() + ')' : '';
+
+      const bloqueado = Boolean(producto && camposNoDisponibles(producto));
+      document.getElementById('camposExtra').disabled = bloqueado;
+      document.getElementById('avisoCampos').hidden = !bloqueado;
+      document.getElementById('btnAgregarCampo').disabled = bloqueado;
+
+      llenarCategorias(producto ? producto.categoria_id : '');
+      if (producto) {
+        document.getElementById('tituloModalProducto').textContent = 'Editar producto';
+        document.getElementById('productoId').value = producto.id ?? '';
+        document.getElementById('prodNombre').value = producto.nombre || '';
+        llenarUnidades(producto.unidad || 'pieza');
+        document.getElementById('prodCompra').value = obtenerCosto(producto);
+        document.getElementById('prodVenta').value = obtenerVenta(producto);
+        document.getElementById('prodStock').value = Number(producto.stock_actual) || 0;
+        document.getElementById('prodMinimo').value = Number(producto.stock_minimo) || 0;
+        if (!bloqueado && producto.campos && typeof producto.campos === 'object') {
+          Object.entries(producto.campos).forEach(([k, v]) => crearFilaCampo(k, v === null || v === undefined ? '' : String(v)));
+        }
+      } else {
+        document.getElementById('tituloModalProducto').textContent = 'Nuevo producto';
+        document.getElementById('productoId').value = '';
+        llenarUnidades('pieza');
+        // Nuevo producto: se ofrecen los campos del giro vacíos para llenarlos
+        sugerenciasDelGiro().forEach((s) => crearFilaCampo(s, ''));
+      }
+      pintarSugerencias();
+      modal.classList.add('abierto');
+      modal.setAttribute('aria-hidden', 'false');
+      document.getElementById('prodNombre').focus();
+    }
+
+    function cerrarModal() {
+      modal.classList.remove('abierto');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('btn-nuevo-producto').addEventListener('click', () => abrirModal());
+    document.getElementById('btnCancelarModal').addEventListener('click', cerrarModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) cerrarModal(); });
+
+    function validarNumero(valor, etiqueta) {
+      if (valor === '' || !Number.isFinite(Number(valor))) return `${etiqueta} debe ser un número.`;
+      if (Number(valor) < 0) return `${etiqueta} no puede ser negativo.`;
+      return '';
+    }
+
+    async function guardarProducto() {
+      mostrarErrorProducto('');
+      document.getElementById('errorTransaccion').style.display = 'none';
+
+      const idRaw = document.getElementById('productoId').value.trim();
+      const nombre = document.getElementById('prodNombre').value.trim();
+      if (!nombre) { mostrarErrorProducto('Ingresa el nombre del producto.'); return; }
+
+      const crudos = [
+        [document.getElementById('prodCompra').value, 'El costo'],
+        [document.getElementById('prodVenta').value, 'El precio de venta'],
+        [document.getElementById('prodStock').value, 'El stock actual'],
+        [document.getElementById('prodMinimo').value, 'El stock mínimo']
+      ];
+      for (const [valor, etiqueta] of crudos) {
+        const msg = validarNumero(valor, etiqueta);
+        if (msg) { mostrarErrorProducto(msg); return; }
+      }
+
+      const payload = {
+        nombre,
+        unidad: selUnidad.value,
+        costo: Number(crudos[0][0]),
+        precio_venta: Number(crudos[1][0]),
+        stock_actual: Number(crudos[2][0]),
+        stock_minimo: Number(crudos[3][0])
+      };
+      if (selCategoria.value) payload.categoriaId = Number(selCategoria.value);
+
+      // Campos extra: si están "no disponibles" NO se envían (no se borra nada)
+      const bloqueado = Boolean(productoEditando && camposNoDisponibles(productoEditando));
+      if (!bloqueado) {
+        const lectura = leerCampos();
+        if (lectura.error) { mostrarErrorProducto(lectura.error); return; }
+        payload.campos = lectura.campos;
+      }
+
+      try {
+        let respuesta;
+        if (idRaw) {
+          respuesta = await llamarApi(`/productos/${encodeURIComponent(idRaw)}`, 'PUT', payload, { mostrarError: false, redirigirEn401: true });
+        } else {
+          respuesta = await llamarApi('/productos', 'POST', payload, { mostrarError: false, redirigirEn401: true });
+        }
+        cerrarModal();
+        notificar(respuesta && respuesta.camposPendientes
+          ? 'Producto guardado. Los campos extra se guardarán en cuanto el servicio esté disponible.'
+          : (idRaw ? 'Producto actualizado' : 'Producto agregado'));
+        await cargarProductos();
+      } catch (err) {
+        if (err.sinConexion) {
+          // Se conserva todo lo capturado en el modal
+          mostrarErrorTransaccion('errorTransaccion', guardarProducto);
+        } else {
+          mostrarErrorProducto(err.message);
+        }
+      }
+    }
+
+    formProducto.addEventListener('submit', (e) => { e.preventDefault(); guardarProducto(); });
+
+    // ---------- Desactivar ----------
+    async function desactivarProducto(id) {
+      const prod = productosCache.find((p) => String(p.id) === String(id));
+      if (!window.confirm(`¿Desactivar "${prod ? prod.nombre : 'este producto'}"? Dejará de aparecer en el inventario.`)) return;
+      try {
+        await llamarApi(`/productos/${encodeURIComponent(id)}`, 'DELETE', undefined, { mostrarError: false });
+        notificar('Producto desactivado');
+        await cargarProductos();
+      } catch (e) {
+        if (e.sinConexion) mostrarErrorTransaccion('errorLista', () => desactivarProducto(id));
+        else notificar(e.message);
+      }
+    }
+
+    // ---------- Merma / ajuste ----------
+    const ajusteTipo = document.getElementById('ajusteTipo');
+    const ajusteCantidad = document.getElementById('ajusteCantidad');
+
+    function actualizarAyudaAjuste() {
+      const merma = ajusteTipo.value === 'merma';
+      document.getElementById('ayudaAjuste').textContent = merma
+        ? 'La merma resta esta cantidad del stock (debe ser mayor a 0).'
+        : 'Positiva suma al stock; negativa resta (no puede dejar el stock en negativo).';
+      ajusteCantidad.min = merma ? '0' : '';
+    }
+    ajusteTipo.addEventListener('change', actualizarAyudaAjuste);
+
+    function abrirAjuste(producto) {
+      formAjuste.reset();
+      errorAjuste.hidden = true;
+      document.getElementById('errorTransaccionAjuste').style.display = 'none';
+      document.getElementById('ajusteProductoId').value = producto.id;
+      document.getElementById('tituloAjuste').textContent = `Merma o ajuste: ${producto.nombre} (${Number(producto.stock_actual) || 0} ${producto.unidad || 'pieza'} en stock)`;
+      actualizarAyudaAjuste();
+      modalAjuste.classList.add('abierto');
+      modalAjuste.setAttribute('aria-hidden', 'false');
+      ajusteCantidad.focus();
+    }
+
+    function cerrarAjuste() {
+      modalAjuste.classList.remove('abierto');
+      modalAjuste.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('btnCancelarAjuste').addEventListener('click', cerrarAjuste);
+    modalAjuste.addEventListener('click', (e) => { if (e.target === modalAjuste) cerrarAjuste(); });
+
+    function mostrarErrorAjuste(texto) {
+      errorAjuste.textContent = texto || '';
+      errorAjuste.hidden = !texto;
+    }
+
+    async function guardarAjuste() {
+      mostrarErrorAjuste('');
+      document.getElementById('errorTransaccionAjuste').style.display = 'none';
+      const id = document.getElementById('ajusteProductoId').value;
+      const tipo = ajusteTipo.value;
+      const cantidad = Number(ajusteCantidad.value);
+      if (ajusteCantidad.value === '' || !Number.isFinite(cantidad) || cantidad === 0) {
+        mostrarErrorAjuste('Escribe una cantidad distinta de 0.');
+        return;
+      }
+      if (tipo === 'merma' && cantidad < 0) {
+        mostrarErrorAjuste('La merma debe ser mayor a 0 (es lo que se resta del stock).');
+        return;
+      }
+      const cuerpo = { tipo, cantidad, nota: document.getElementById('ajusteNota').value.trim() };
+      try {
+        await llamarApi(`/productos/${encodeURIComponent(id)}/ajuste`, 'POST', cuerpo, { mostrarError: false });
+        cerrarAjuste();
+        notificar(tipo === 'merma' ? 'Merma registrada' : 'Ajuste de stock registrado');
+        await cargarProductos();
+      } catch (e) {
+        if (e.sinConexion) mostrarErrorTransaccion('errorTransaccionAjuste', guardarAjuste);
+        else mostrarErrorAjuste(e.message); // p. ej. "Stock insuficiente para ese ajuste"
+      }
+    }
+    formAjuste.addEventListener('submit', (e) => { e.preventDefault(); guardarAjuste(); });
+
+    // ---------- Historial de movimientos del producto ----------
+    function cerrarHistorial() {
+      modalHistorial.classList.remove('abierto');
+      modalHistorial.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('btnCerrarHistorial').addEventListener('click', cerrarHistorial);
+    modalHistorial.addEventListener('click', (e) => { if (e.target === modalHistorial) cerrarHistorial(); });
+
+    const ETIQUETA_MOTIVO = { compra: 'Compra', venta: 'Venta', ajuste: 'Ajuste', merma: 'Merma' };
+
+    async function abrirHistorial(producto) {
+      const cuerpo = document.getElementById('cuerpoHistorial');
+      document.getElementById('tituloHistorial').textContent = `Movimientos: ${producto.nombre}`;
+      cuerpo.innerHTML = '<tr><td colspan="5" class="vacio">Cargando…</td></tr>';
+      modalHistorial.classList.add('abierto');
+      modalHistorial.setAttribute('aria-hidden', 'false');
+      try {
+        const datos = await llamarApi(`/productos/${encodeURIComponent(producto.id)}/movimientos`, 'GET', undefined,
+          { mostrarError: false, cache: 'prod-mov-' + producto.id });
+        const lista = Array.isArray(datos) ? datos : [];
+        if (!lista.length) {
+          cuerpo.innerHTML = '<tr><td colspan="5" class="vacio">Este producto aún no tiene movimientos.</td></tr>';
+          return;
+        }
+        cuerpo.innerHTML = lista.map((m) => {
+          const entrada = m.tipo === 'entrada';
+          return `<tr>
+            <td>${escaparHtml(String(m.fecha || '').slice(0, 10))}</td>
+            <td><span class="etiqueta-mov ${entrada ? 'entrada' : 'salida'}">${entrada ? 'Entrada' : 'Salida'}</span></td>
+            <td>${entrada ? '+' : '−'}${escaparHtml(Math.abs(Number(m.cantidad) || 0))} ${escaparHtml(m.unidad || producto.unidad || '')}</td>
+            <td>${escaparHtml(ETIQUETA_MOTIVO[m.motivo] || m.motivo || '—')}</td>
+            <td class="nota">${escaparHtml(m.nota || '—')}</td>
+          </tr>`;
+        }).join('');
+      } catch (e) {
+        cuerpo.innerHTML = `<tr><td colspan="5" class="vacio">${escaparHtml(e.sinConexion ? 'Sin conexión con la base de datos' : e.message)}</td></tr>`;
+      }
+    }
+
+    // ---------- Acciones de la tabla ----------
+    tablaBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-accion]');
+      if (!btn) return;
+      const fila = btn.closest('tr[data-producto-id]');
+      const id = fila && fila.dataset.productoId;
+      if (!id) return;
+      const prod = productosCache.find((p) => String(p.id) === String(id));
+      if (!prod) return;
+      switch (btn.dataset.accion) {
+        case 'editar': abrirModal(prod); break;
+        case 'ajuste': abrirAjuste(prod); break;
+        case 'historial': abrirHistorial(prod); break;
+        case 'desactivar': desactivarProducto(id); break;
+      }
+    });
+
+    cargarCategorias();
+    cargarProductos();
+  </script>
+</body>
+</html>

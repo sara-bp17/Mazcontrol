@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mazcontrol</title>
+  <noscript><meta http-equiv="refresh" content="0; url=pages/login.html"></noscript>
+</head>
+<body>
+  <p style="font-family:system-ui,sans-serif;padding:24px">Cargando Mazcontrol… Si no avanza, <a href="pages/login.html">entra aquí</a>.</p>
+  <script>
+    // Con sesión iniciada va al inicio; si no, al login. (http://localhost:3000/ ya no da 404)
+    window.location.replace(localStorage.getItem('token') ? 'pages/inicio.html' : 'pages/login.html');
+  </script>
+</body>
+</html>

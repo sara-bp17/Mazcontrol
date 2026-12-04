@@ -602,6 +602,21 @@
       transform: translateY(0);
     }
 
+    .giro {
+      display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 8px;
+      font-weight: 600; font-size: 13px; background: rgba(37, 99, 235, 0.1); color: var(--blue);
+    }
+    select.text-input { cursor: pointer; }
+    .form-error {
+      padding: 8px 10px; border-radius: 8px; background: #fef2f2; color: #991b1b; font-size: 12.5px;
+    }
+    .form-error[hidden] { display: none; }
+    .btn-guardar {
+      height: 38px; border: 0; border-radius: 8px; background: var(--blue); color: #fff;
+      font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer;
+    }
+    .btn-guardar:disabled { opacity: .6; cursor: not-allowed; }
+
     @media (max-width: 768px) {
       .sidebar {
         width: 68px;
@@ -628,91 +643,19 @@
 <body>
   <div class="app-shell">
     <!-- Barra lateral izquierda -->
-    <aside class="sidebar" aria-label="Navegación principal">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <span class="brand-name">Mazcontrol</span>
-      </div>
-
-      <nav class="nav" aria-label="Menú principal">
-        <a href="inicio.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-          <span class="nav-label">Inicio</span>
-        </a>
-        <a href="registrar_gasto.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
-          <span class="nav-label">Registrar gasto</span>
-        </a>
-        <a href="RegistrarIngreso.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
-          <span class="nav-label">Registrar ingreso</span>
-        </a>
-        <a href="invetario.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <span class="nav-label">Inventario</span>
-        </a>
-        <a href="Historial.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="nav-label">Historial</span>
-        </a>
-        <a href="categorias.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-          <span class="nav-label">Categorías</span>
-        </a>
-        <a href="presupuestos.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
-          <span class="nav-label">Presupuestos</span>
-        </a>
-        <a href="reportes.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
-          <span class="nav-label">Reportes</span>
-        </a>
-        <a href="configuracion.html" class="active" aria-current="page">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-          <span class="nav-label">Configuración</span>
-        </a>
-      </nav>
-
-      <div class="logout">
-        <a href="login.html" id="btnLogout">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
-          <span class="logout-label">Cerrar sesión</span>
-        </a>
-      </div>
-    </aside>
+    <aside class="sidebar"></aside>
 
     <!-- Panel principal -->
     <main class="main-area">
       <header class="topbar">
         <div class="topbar-controls">
-          <div class="giro-pill" title="Cambiar giro del negocio">
-            <span>Giro:</span>
-            <select id="giroSelect" class="giro-select-inline" aria-label="Giro del negocio">
-              <option value="Papelería" selected>Papelería</option>
-              <option value="Abarrotes">Abarrotes</option>
-              <option value="Cafetería">Cafetería</option>
-              <option value="Ferretería">Ferretería</option>
-              <option value="Farmacia">Farmacia</option>
-            </select>
-          </div>
-
+          <div class="giro">Giro: <span id="negocio-giro">…</span></div>
           <div class="notif-wrapper">
-            <button type="button" class="notif-btn" id="notifBtn" aria-label="Notificaciones" aria-expanded="false">
+            <button type="button" class="notif-btn" id="notifBtn" aria-label="Notificaciones">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" color="#f59e0b">
                 <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
               </svg>
             </button>
-            <div class="notif-popover" id="notifPopover">
-              <div class="notif-popover-header">
-                <span>Notificaciones</span>
-                <span style="font-size: 11px; color: var(--text-muted);">1 nueva</span>
-              </div>
-              <div class="notif-item">
-                Configuración de negocio lista para el giro <strong id="notifGiroText">Papelería</strong>.
-              </div>
-            </div>
           </div>
         </div>
       </header>
@@ -734,23 +677,52 @@
                 <img id="customLogoImg" alt="Logotipo del negocio" />
               </div>
 
-              <div class="business-title" id="businessNameDisplay">Mi Negocio</div>
+              <div class="business-title" id="businessNameDisplay">—</div>
 
               <button type="button" class="btn-change-logo" id="openLogoModalBtn">Cambiar logo</button>
             </div>
 
-            <!-- Tarjeta de nombre del negocio y usuario -->
-            <div class="card form-card">
+            <!-- Perfil del negocio y usuario (GET/PUT /api/auth/me) -->
+            <form class="card form-card" id="formPerfil" novalidate>
               <div class="field-group">
                 <label class="field-label" for="businessNameInput">Nombre del negocio</label>
-                <input type="text" class="text-input" id="businessNameInput" value="Mi Negocio" />
+                <input type="text" class="text-input" id="businessNameInput" maxlength="100" autocomplete="organization" />
               </div>
 
               <div class="field-group">
-                <label class="field-label" for="userEmailInput">Usuario</label>
-                <input type="email" class="text-input" id="userEmailInput" value="manuel@correo.com" />
+                <label class="field-label" for="giroSelect">Giro del negocio</label>
+                <select class="text-input" id="giroSelect"></select>
               </div>
-            </div>
+
+              <div class="field-group">
+                <label class="field-label" for="userNameInput">Nombre</label>
+                <input type="text" class="text-input" id="userNameInput" maxlength="100" autocomplete="name" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="userEmailInput">Correo (usuario)</label>
+                <input type="email" class="text-input" id="userEmailInput" autocomplete="email" />
+              </div>
+
+              <div class="section-subtitle">Cambiar contraseña (opcional)</div>
+
+              <div class="field-group">
+                <label class="field-label" for="passActual">Contraseña actual</label>
+                <input type="password" class="text-input" id="passActual" autocomplete="current-password" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="passNueva">Contraseña nueva (mínimo 8 caracteres)</label>
+                <input type="password" class="text-input" id="passNueva" autocomplete="new-password" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="passConfirmar">Confirmar contraseña nueva</label>
+                <input type="password" class="text-input" id="passConfirmar" autocomplete="new-password" />
+              </div>
+
+              <p class="form-error" id="errorPerfil" role="alert" hidden></p>
+              <div id="errorTransaccion"></div>
+              <button type="submit" class="btn-guardar">Guardar cambios</button>
+            </form>
 
             <!-- Preferencias -->
             <div class="preferences-section">
@@ -767,6 +739,18 @@
                 </span>
                 <input type="checkbox" class="dark-checkbox" id="darkModeCheckbox" />
               </label>
+            </div>
+
+            <!-- Respaldo de los datos del negocio -->
+            <div class="preferences-section">
+              <div class="section-subtitle">Respaldo</div>
+              <div class="card pref-row" style="cursor: default; gap: 12px;">
+                <span class="pref-left" style="flex-direction: column; align-items: flex-start; gap: 2px;">
+                  <span>Hacer respaldo</span>
+                  <span style="font-size: 11px; font-weight: 400; color: var(--text-secondary, #6b7280);">Descarga un archivo con todos los datos de tu negocio.</span>
+                </span>
+                <button type="button" class="btn-change-logo" id="btnRespaldo">Descargar</button>
+              </div>
             </div>
 
             <!-- Cerrar sesión -->
@@ -827,19 +811,22 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="../js/api.js"></script>
+  <script src="../js/shell.js"></script>
   <script>
     const DARK_MODE_KEY = "mazcontrol_dark_mode";
 
-    const navLinks = Array.from(document.querySelectorAll(".nav a"));
-    const btnLogout = document.getElementById("btnLogout");
+    const formPerfil = document.getElementById("formPerfil");
     const businessNameInput = document.getElementById("businessNameInput");
     const businessNameDisplay = document.getElementById("businessNameDisplay");
+    const userNameInput = document.getElementById("userNameInput");
     const userEmailInput = document.getElementById("userEmailInput");
-    const darkModeCheckbox = document.getElementById("darkModeCheckbox");
     const giroSelect = document.getElementById("giroSelect");
-    const notifGiroText = document.getElementById("notifGiroText");
-    const notifBtn = document.getElementById("notifBtn");
-    const notifPopover = document.getElementById("notifPopover");
+    const passActual = document.getElementById("passActual");
+    const passNueva = document.getElementById("passNueva");
+    const passConfirmar = document.getElementById("passConfirmar");
+    const errorPerfil = document.getElementById("errorPerfil");
+    const darkModeCheckbox = document.getElementById("darkModeCheckbox");
     const logoPreviewBox = document.getElementById("logoPreviewBox");
     const defaultLogoSvg = document.getElementById("defaultLogoSvg");
     const customLogoImg = document.getElementById("customLogoImg");
@@ -849,107 +836,152 @@
     const logoFileInput = document.getElementById("logoFileInput");
     const toast = document.getElementById("toast");
 
-    function aplicarModoOscuro(activo, guardar = false) {
-      const habilitado = Boolean(activo);
-      document.body.classList.toggle("dark-mode", habilitado);
-      if (darkModeCheckbox) {
-        darkModeCheckbox.checked = habilitado;
-      }
-      if (guardar) {
-        localStorage.setItem(DARK_MODE_KEY, habilitado ? "true" : "false");
-      }
-    }
-
-    aplicarModoOscuro(localStorage.getItem(DARK_MODE_KEY) === "true", false);
-
-    function normalizarRuta(ruta) {
-      return (ruta || "")
-        .split("?")[0]
-        .split("#")[0]
-        .split("/")
-        .pop()
-        .toLowerCase()
-        .trim();
-    }
-
-    function marcarEnlaceActivo(archivoObjetivo) {
-      const objetivo = normalizarRuta(archivoObjetivo);
-      navLinks.forEach((enlace) => {
-        const destino = normalizarRuta(enlace.getAttribute("href"));
-        const esActivo = Boolean(objetivo) && destino === objetivo;
-        enlace.classList.toggle("active", esActivo);
-        if (esActivo) {
-          enlace.setAttribute("aria-current", "page");
-        } else {
-          enlace.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    marcarEnlaceActivo(normalizarRuta(window.location.pathname) || "configuracion.html");
-
-    navLinks.forEach((enlace) => {
-      enlace.addEventListener("click", function () {
-        marcarEnlaceActivo(this.getAttribute("href"));
-      });
-    });
+    // El modo oscuro lo aplica shell.js; aquí solo se refleja y se guarda el interruptor
+    darkModeCheckbox.checked = localStorage.getItem(DARK_MODE_KEY) === "true";
 
     let toastTimer = null;
     function showToast(message) {
       toast.textContent = message;
       toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2200);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    // ---- Respaldo del negocio (descarga un JSON con los datos del propio negocio) ----
+    document.getElementById("btnRespaldo").addEventListener("click", async (ev) => {
+      const boton = ev.currentTarget;
+      const textoOriginal = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = "Generando…";
+      try {
+        const respuesta = await fetch("/api/respaldo/exportar", { headers: { Authorization: `Bearer ${obtenerToken()}` } });
+        if (respuesta.status === 401) { cerrarSesion(); return; }
+        if (!respuesta.ok) {
+          const err = await respuesta.json().catch(() => ({}));
+          throw new Error(err.error || "No se pudo generar el respaldo");
+        }
+        const blob = await respuesta.blob();
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement("a");
+        enlace.href = url;
+        enlace.download = `mazcontrol_respaldo_${fechaHoy()}.json`;
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+        URL.revokeObjectURL(url);
+        showToast("Respaldo descargado");
+      } catch (e) {
+        showToast(e.message || "No se pudo generar el respaldo");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoOriginal;
+      }
+    });
+
+    darkModeCheckbox.addEventListener("change", () => {
+      const activo = darkModeCheckbox.checked;
+      localStorage.setItem(DARK_MODE_KEY, activo ? "true" : "false");
+      document.body.classList.toggle("dark-mode", activo);
+      showToast(activo ? "Modo oscuro activado" : "Modo claro activado");
+    });
+
+    // ---- Perfil real (TiDB) ----
+    function pintarPerfil(p) {
+      if (!p) return;
+      businessNameInput.value = p.nombreNegocio || "";
+      businessNameDisplay.textContent = p.nombreNegocio || "—";
+      userNameInput.value = p.nombre || "";
+      userEmailInput.value = p.correo || "";
+      if (p.giro) {
+        if (![...giroSelect.options].some((o) => o.value === p.giro)) {
+          giroSelect.add(new Option(p.giro, p.giro));
+        }
+        giroSelect.value = p.giro;
+      }
+    }
+
+    async function cargarGiros() {
+      const giros = await obtenerGiros();
+      giroSelect.innerHTML = giros.map((g) => '<option value="' + escaparHtml(g) + '">' + escaparHtml(g) + '</option>').join("");
+    }
+
+    async function cargarDatos() {
+      await cargarGiros();
+      pintarPerfil(usuarioActual());   // lo último conocido mientras llega el real
+      try {
+        const real = await cargarPerfil(); // GET /api/auth/me
+        pintarPerfil(real);
+      } catch (e) {
+        if (e.sinConexion) {
+          mostrarAviso("Sin conexión con la base de datos: se muestra el último perfil conocido");
+        }
+      }
     }
 
     businessNameInput.addEventListener("input", () => {
-      const value = businessNameInput.value.trim() || "Mi Negocio";
-      businessNameDisplay.textContent = value;
+      businessNameDisplay.textContent = businessNameInput.value.trim() || "—";
     });
 
-    userEmailInput.addEventListener("change", () => {
-      if (userEmailInput.value.trim()) {
-        showToast("Usuario actualizado: " + userEmailInput.value.trim());
+    function mostrarErrorPerfil(texto) {
+      errorPerfil.textContent = texto;
+      errorPerfil.hidden = !texto;
+    }
+
+    async function guardarPerfilRemoto() {
+      mostrarErrorPerfil("");
+      document.getElementById("errorTransaccion").style.display = "none";
+
+      const cuerpo = {
+        nombre: userNameInput.value.trim(),
+        correo: userEmailInput.value.trim(),
+        nombreNegocio: businessNameInput.value.trim(),
+        giro: giroSelect.value
+      };
+      if (!cuerpo.nombre || !cuerpo.correo || !cuerpo.nombreNegocio) {
+        mostrarErrorPerfil("Nombre, correo y nombre del negocio son obligatorios.");
+        return;
       }
+
+      const quiereClave = passActual.value || passNueva.value || passConfirmar.value;
+      if (quiereClave) {
+        if (!passActual.value) { mostrarErrorPerfil("Escribe tu contraseña actual para cambiarla."); return; }
+        if (passNueva.value.length < 8) { mostrarErrorPerfil("La contraseña nueva debe tener al menos 8 caracteres."); return; }
+        if (passNueva.value !== passConfirmar.value) { mostrarErrorPerfil("La confirmación no coincide con la contraseña nueva."); return; }
+        cuerpo.contrasenaActual = passActual.value;
+        cuerpo.contrasenaNueva = passNueva.value;
+      }
+
+      try {
+        const actualizado = await llamarApi("/auth/me", "PUT", cuerpo, { mostrarError: false, redirigirEn401: false });
+        guardarPerfil(actualizado || cuerpo);
+        const perfil = usuarioActual();
+        pintarPerfil(perfil);
+        passActual.value = passNueva.value = passConfirmar.value = "";
+        // Refresca el giro mostrado en la barra superior
+        const spanGiro = document.getElementById("negocio-giro");
+        if (spanGiro) spanGiro.textContent = perfil.giro || "—";
+        showToast(quiereClave ? "Perfil y contraseña actualizados" : "Perfil actualizado");
+      } catch (e) {
+        if (e.sinConexion) {
+          // Se conserva lo capturado en el formulario
+          mostrarErrorTransaccion("errorTransaccion", guardarPerfilRemoto);
+        } else {
+          // 401 "contraseña actual incorrecta", 409 correo repetido, 400 validación
+          mostrarErrorPerfil(e.message);
+        }
+      }
+    }
+
+    formPerfil.addEventListener("submit", (e) => {
+      e.preventDefault();
+      guardarPerfilRemoto();
     });
 
-    giroSelect.addEventListener("change", () => {
-      if (notifGiroText) notifGiroText.textContent = giroSelect.value;
-      showToast("Giro cambiado a " + giroSelect.value);
-    });
-
-    notifBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = notifPopover.classList.toggle("open");
-      notifBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    document.addEventListener("click", () => {
-      notifPopover.classList.remove("open");
-      notifBtn.setAttribute("aria-expanded", "false");
-    });
-
-    notifPopover.addEventListener("click", (e) => e.stopPropagation());
-
-    darkModeCheckbox.addEventListener("change", () => {
-      aplicarModoOscuro(darkModeCheckbox.checked, true);
-      showToast(darkModeCheckbox.checked ? "Modo oscuro activado" : "Modo claro activado");
-    });
-
-    openLogoModalBtn.addEventListener("click", () => {
-      logoModal.classList.add("open");
-    });
-
-    closeLogoModalBtn.addEventListener("click", () => {
-      logoModal.classList.remove("open");
-    });
-
+    // ---- Logotipo (solo vista local, no se guarda en el servidor) ----
+    openLogoModalBtn.addEventListener("click", () => logoModal.classList.add("open"));
+    closeLogoModalBtn.addEventListener("click", () => logoModal.classList.remove("open"));
     logoModal.addEventListener("click", (e) => {
-      if (e.target === logoModal) {
-        logoModal.classList.remove("open");
-      }
+      if (e.target === logoModal) logoModal.classList.remove("open");
     });
 
     const presetSvgs = {
@@ -967,7 +999,7 @@
         defaultLogoSvg.setAttribute("viewBox", key === "robot" ? "0 0 28 28" : "0 0 24 24");
         defaultLogoSvg.innerHTML = presetSvgs[key] || presetSvgs.robot;
         logoModal.classList.remove("open");
-        showToast("Logotipo actualizado");
+        showToast("Vista del logotipo actualizada (solo en este navegador)");
       });
     });
 
@@ -979,25 +1011,14 @@
         customLogoImg.src = reader.result;
         logoPreviewBox.classList.add("has-custom-img");
         logoModal.classList.remove("open");
-        showToast("Imagen de logotipo cargada");
+        showToast("Imagen cargada (solo vista en este navegador)");
       };
       reader.readAsDataURL(file);
     });
 
-    function handleLogout() {
-      localStorage.removeItem("token");
-      window.location.href = "login.html";
-    }
+    document.getElementById("mainLogoutBtn").addEventListener("click", () => cerrarSesion("login.html"));
 
-    document.getElementById("mainLogoutBtn").addEventListener("click", handleLogout);
-    if (btnLogout) {
-      btnLogout.addEventListener("click", () => {
-        localStorage.removeItem("token");
-      });
-    }
+    cargarDatos();
   </script>
 </body>
 </html>
-```[cite: 6]
-
-Si quieres que también le agreguemos el soporte de modo oscuro a alguna otra página en específico, pásame su archivo y lo integramos.

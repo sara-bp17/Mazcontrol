@@ -424,6 +424,21 @@
     .product-row { flex-direction: column; }
     .qty-col { width: 100%; }
   }
+
+  .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+  .fila-producto { display: grid; grid-template-columns: 1fr 7rem 2.4rem; gap: 0.6rem; align-items: start; margin-bottom: 0.8rem; }
+  .fila-producto .stock-info { grid-column: 1 / -1; font-size: 0.75rem; color: var(--muted); margin-top: -0.3rem; }
+  .fila-producto .stock-info.excede { color: #b91c1c; font-weight: 600; }
+  .btn-quitar {
+    height: 2.4rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface);
+    color: #ef4444; font-size: 1rem; cursor: pointer; margin-top: 1.35rem;
+  }
+  .btn-sec {
+    padding: 0.5rem 0.9rem; background: var(--surface); border: 1px solid var(--blue); border-radius: 0.5rem;
+    font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--blue); cursor: pointer;
+  }
+  .msg-error { display: none; margin-bottom: 1rem; padding: 0.7rem 0.9rem; border-radius: 0.6rem; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-size: 0.85rem; }
+  @media (max-width: 560px) { .fila-producto { grid-template-columns: 1fr 5.5rem 2.4rem; } }
 </style>
 </head>
 <body>
@@ -431,69 +446,16 @@
 
   <div class="overlay" id="overlay"></div>
 
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-icon" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
-      <span class="brand-name">Mazcontrol</span>
-    </div>
-
-    <nav class="nav" aria-label="Menú principal">
-      <a href="inicio.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-        <span class="nav-label">Inicio</span>
-      </a>
-      <a href="registrar_gasto.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
-        <span class="nav-label">Registrar gasto</span>
-      </a>
-      <a href="RegistrarIngreso.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
-        <span class="nav-label">Registrar ingreso</span>
-      </a>
-      <a href="invetario.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-        <span class="nav-label">Inventario</span>
-      </a>
-      <a href="Historial.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-        <span class="nav-label">Historial</span>
-      </a>
-      <a href="categorias.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-        <span class="nav-label">Categorías</span>
-      </a>
-      <a href="presupuestos.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
-        <span class="nav-label">Presupuestos</span>
-      </a>
-      <a href="reportes.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
-        <span class="nav-label">Reportes</span>
-      </a>
-      <a href="configuracion.html">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-        <span class="nav-label">Configuración</span>
-      </a>
-    </nav>
-
-    <div class="logout">
-      <a href="login.html" id="btnCerrarSesion">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
-        <span class="logout-label">Cerrar sesión</span>
-      </a>
-    </div>
-  </aside>
+  <aside class="sidebar" id="sidebar"></aside>
 
   <main class="main">
     <header class="topbar">
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <div class="topbar-right">
-        <div class="giro" id="giroNegocio">Giro: Negocio</div>
-        <button class="bell" id="btnCampana" aria-label="Notificaciones">
+        <div class="giro" id="giroNegocio" data-mz-giro>Giro: —</div>
+        <button type="button" class="bell" id="btnCampana" aria-label="Notificaciones">
           🔔<span class="dot"></span>
         </button>
       </div>
@@ -507,15 +469,15 @@
         <h1>Nuevo ingreso</h1>
       </div>
 
-      <form class="card" id="formIngreso">
+      <form class="card" id="formIngreso" novalidate>
         <div class="field">
           <label for="monto">$ Monto</label>
-          <input id="monto" type="number" step="0.01" min="0" placeholder="0.00" required>
+          <input id="monto" type="number" step="0.01" min="0" placeholder="0.00">
         </div>
 
         <div class="field">
           <label for="fecha">📆 Fecha</label>
-          <input id="fecha" type="date" required>
+          <input id="fecha" type="date">
         </div>
 
         <div class="field">
@@ -527,27 +489,17 @@
         </div>
 
         <div class="field">
-          <label for="categoria">🏷️ Categoría</label>
-          <select id="categoria" required>
+          <label for="categoria" id="lblCategoria">🏷️ Categoría</label>
+          <select id="categoria">
             <option value="">Selecciona una categoría</option>
           </select>
         </div>
 
         <div class="product-box" id="cajaProducto">
-          <div class="product-row">
-            <div class="product-col">
-              <label class="mini-label" for="producto">Producto vendido</label>
-              <select id="producto" class="small">
-                <option value="">Cargando productos...</option>
-              </select>
-            </div>
-            <div class="qty-col">
-              <label class="mini-label" for="cantidad">Cantidad</label>
-              <input id="cantidad" type="number" min="1" step="1" class="small" value="1">
-            </div>
-          </div>
+          <div id="filasProductos"></div>
+          <button type="button" class="btn-sec" id="btnAgregarFila">+ Agregar producto</button>
           <p class="summary" id="resumenStock">
-            Selecciona un producto para calcular el descuento de stock.
+            Selecciona productos para calcular el descuento de stock.
           </p>
         </div>
 
@@ -555,6 +507,14 @@
           <label for="desc">Descripción</label>
           <input id="desc" type="text" placeholder="Ej. Venta mostrador">
         </div>
+
+        <div class="field">
+          <label for="obs">Observaciones (opcional)</label>
+          <input id="obs" type="text" placeholder="Notas adicionales">
+        </div>
+
+        <div id="errorForm" class="msg-error" role="alert"></div>
+        <div id="errorTransaccion" style="display:none"></div>
 
         <button type="submit" class="btn-primary" id="btnGuardarIngreso">Guardar ingreso y descontar stock</button>
       </form>
@@ -564,218 +524,248 @@
 </div>
 
 <script src="../js/api.js"></script>
+<script src="../js/shell.js"></script>
 <script>
-  const DARK_MODE_KEY = 'mazcontrol_dark_mode';
-  const STORAGE_CATS_KEY = 'mazcontrol_categorias';
-  const STORAGE_MOVS_KEY = 'mazcontrol_movimientos';
-  const CATEGORIAS_BASE = ['Renta', 'Mercancía', 'Servicios', 'Transporte', 'Comida', 'Otros'];
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(window.location.search);
+  const categoriaParam = (params.get('categoria') || '').trim();
 
-  function aplicarModoOscuro(activo) {
-    document.body.classList.toggle('dark-mode', Boolean(activo));
-  }
+  let categorias = [];
+  let productos = [];
+  let montoEditadoManual = false;
 
-  aplicarModoOscuro(localStorage.getItem(DARK_MODE_KEY) === 'true');
+  $('fecha').value = fechaHoy();
 
-  window.addEventListener('storage', (event) => {
-    if (event.key === DARK_MODE_KEY) {
-      aplicarModoOscuro(event.newValue === 'true');
-    }
-  });
-
-  const paginaActual = window.location.pathname.split('/').pop() || 'RegistrarIngreso.html';
-  document.querySelectorAll('.nav a').forEach((enlace) => {
-    const destino = enlace.getAttribute('href');
-    if (destino === paginaActual) {
-      enlace.classList.add('active');
-      enlace.setAttribute('aria-current', 'page');
-    } else {
-      enlace.classList.remove('active');
-      enlace.removeAttribute('aria-current');
-    }
-  });
-
-  if (typeof exigirSesion === 'function' && !exigirSesion('login.html')) {
-    throw new Error('Sesión requerida');
-  }
-
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('overlay');
-  const toggle  = document.getElementById('menuToggle');
-
+  // Menú lateral en móvil (el contenido del menú lo pinta shell.js)
+  const sidebar = $('sidebar');
+  const overlay = $('overlay');
   function setMenu(open) {
     sidebar.classList.toggle('open', open);
     overlay.classList.toggle('show', open);
   }
-  toggle.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+  $('menuToggle').addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
   overlay.addEventListener('click', () => setMenu(false));
   window.addEventListener('resize', () => { if (window.innerWidth > 900) setMenu(false); });
 
-  document.getElementById('btnCerrarSesion').addEventListener('click', function (e) {
-    e.preventDefault();
-    if (typeof cerrarSesion === 'function') {
-      cerrarSesion('login.html');
-    } else {
-      localStorage.removeItem('token');
-      window.location.href = 'login.html';
-    }
-  });
+  function normalizar(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+  function esVenta() { return $('tipo').value === 'venta_producto'; }
 
-  const fechaInput = document.getElementById('fecha');
-  fechaInput.value = new Date().toISOString().split('T')[0];
-
-  const selectCategoria = document.getElementById('categoria');
-  const params = new URLSearchParams(window.location.search);
-  const categoriaParam = (params.get('categoria') || '').trim();
-  let categoriasApi = [];
-
-  function obtenerCategoriasLocales() {
-    try {
-      const guardadas = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY) || '[]');
-      const lista = Array.isArray(guardadas) && guardadas.length ? [...CATEGORIAS_BASE, ...guardadas] : CATEGORIAS_BASE;
-      if (categoriaParam) lista.push(categoriaParam);
-      return Array.from(new Set(lista.map((c) => String(c).trim()).filter(Boolean)));
-    } catch (_) {
-      return [...CATEGORIAS_BASE];
-    }
+  function mostrarValidacion(msg) {
+    const el = $('errorForm');
+    el.textContent = msg || '';
+    el.style.display = msg ? 'block' : 'none';
   }
 
-  async function cargarCategoriasSelect() {
-    let nombres = obtenerCategoriasLocales();
-
-    if (typeof llamarApi === 'function') {
-      try {
-        const res = await llamarApi('/categorias', 'GET', undefined, { mostrarError: false });
-        const arr = Array.isArray(res)
-          ? res
-          : Array.isArray(res?.categorias)
-            ? res.categorias
-            : Array.isArray(res?.data)
-              ? res.data
-              : [];
-        categoriasApi = arr;
-        const desdeApi = arr.map((c) => c?.nombre || c?.titulo).filter(Boolean);
-        nombres = Array.from(new Set([...nombres, ...desdeApi]));
-      } catch (_) {}
+  /* ------------------------------------------------------------ categorías */
+  async function cargarCategorias() {
+    try {
+      const res = await llamarApi('/categorias?tipo=ingreso', 'GET', undefined, { mostrarError: false, cache: 'categorias-ingreso' });
+      categorias = Array.isArray(res) ? res.filter((c) => !c.tipo || c.tipo === 'ingreso') : [];
+    } catch (_) {
+      categorias = [];
     }
-
-    selectCategoria.innerHTML =
-      '<option value="">Selecciona una categoría</option>' +
-      nombres.map((cat) => `<option value="${cat.replace(/"/g, '&quot;')}">${cat}</option>`).join('');
-
+    $('categoria').innerHTML =
+      '<option value="">' + (esVenta() ? 'Sin categoría' : 'Selecciona una categoría') + '</option>' +
+      categorias.map((c) => `<option value="${escaparHtml(c.id)}">${escaparHtml(c.nombre)}</option>`).join('');
     if (categoriaParam) {
-      const match = Array.from(selectCategoria.options).find(
-        (opt) => opt.value.toLowerCase() === categoriaParam.toLowerCase()
-      );
-      if (match) selectCategoria.value = match.value;
-    } else if (selectCategoria.options.length > 1 && !selectCategoria.value) {
-      selectCategoria.value = selectCategoria.options[1].value;
+      const m = categorias.find((c) => normalizar(c.nombre) === normalizar(categoriaParam));
+      if (m) $('categoria').value = String(m.id);
     }
   }
 
-  const selectProducto = document.getElementById('producto');
-  const inputCantidad = document.getElementById('cantidad');
-  const inputMonto = document.getElementById('monto');
-  const resumenStock = document.getElementById('resumenStock');
-  let productos = [];
+  /* ------------------------------------------------------------ productos */
+  function opcionesProductos(seleccionado) {
+    return '<option value="">Selecciona un producto</option>' +
+      productos.map((p) =>
+        `<option value="${escaparHtml(p.id)}"${String(p.id) === String(seleccionado) ? ' selected' : ''}>${escaparHtml(p.nombre)}</option>`
+      ).join('');
+  }
 
-  function actualizarResumen() {
-    const prod = productos.find((p) => String(p.id) === String(selectProducto.value));
-    const cant = Math.max(0, parseInt(inputCantidad.value, 10) || 0);
-    if (!prod) {
-      resumenStock.textContent = 'Sin producto seleccionado.';
-      return;
-    }
+  function productoPorId(id) {
+    return productos.find((p) => String(p.id) === String(id));
+  }
+
+  function actualizarFila(fila) {
+    const prod = productoPorId(fila.querySelector('select').value);
+    const cant = Number(fila.querySelector('input').value) || 0;
+    const info = fila.querySelector('.stock-info');
+    info.classList.remove('excede');
+    if (!prod) { info.textContent = ''; return; }
     const stock = Number(prod.stock_actual) || 0;
-    const unidad = prod.unidad || 'pzas';
-    resumenStock.innerHTML = `<strong>${prod.nombre}</strong> (Stock actual: ${stock} ${unidad}) — Cantidad: <strong>${cant}</strong> — Descuento automático: <span class="discount">-${cant} ${unidad}</span>`;
-    if (Number(prod.precio_venta) > 0 && cant > 0) {
-      inputMonto.value = (Number(prod.precio_venta) * cant).toFixed(2);
+    const unidad = prod.unidad || '';
+    info.textContent = `Stock disponible: ${stock} ${unidad}` + (Number(prod.precio_venta) > 0 ? ` · Precio: ${formatoMoneda(prod.precio_venta)}` : '');
+    if (cant > stock) {
+      info.textContent += ` — La cantidad (${cant}) excede el stock disponible.`;
+      info.classList.add('excede');
     }
   }
 
-  async function cargarProductosSelect() {
-    if (typeof llamarApi !== 'function') return;
+  function agregarFila(productoId, cantidad) {
+    const fila = document.createElement('div');
+    fila.className = 'fila-producto';
+    fila.innerHTML =
+      `<div><label class="mini-label">Producto vendido</label><select class="small">${opcionesProductos(productoId)}</select></div>` +
+      `<div><label class="mini-label">Cantidad</label><input class="small" type="number" min="0.01" step="any" value="${escaparHtml(cantidad || 1)}"></div>` +
+      '<button type="button" class="btn-quitar" aria-label="Quitar producto">✕</button>' +
+      '<div class="stock-info"></div>';
+    fila.querySelector('select').addEventListener('change', cambioFilas);
+    fila.querySelector('input').addEventListener('input', cambioFilas);
+    fila.querySelector('.btn-quitar').addEventListener('click', () => { fila.remove(); cambioFilas(); });
+    $('filasProductos').appendChild(fila);
+    cambioFilas();
+  }
+
+  function obtenerItems() {
+    const mapa = new Map();
+    document.querySelectorAll('#filasProductos .fila-producto').forEach((fila) => {
+      const id = fila.querySelector('select').value;
+      const cant = Number(fila.querySelector('input').value) || 0;
+      if (!id || cant <= 0) return;
+      mapa.set(id, (mapa.get(id) || 0) + cant);
+    });
+    return Array.from(mapa, ([id, cantidad]) => ({ productoId: Number(id) || id, cantidad }));
+  }
+
+  function cambioFilas() {
+    document.querySelectorAll('#filasProductos .fila-producto').forEach(actualizarFila);
+    const items = obtenerItems();
+    const resumen = $('resumenStock');
+    if (!items.length) {
+      resumen.textContent = 'Selecciona productos para calcular el descuento de stock.';
+    } else {
+      const partes = items.map((it) => {
+        const p = productoPorId(it.productoId);
+        return `<strong>${escaparHtml(p ? p.nombre : 'Producto')}</strong> <span class="discount">-${escaparHtml(it.cantidad)} ${escaparHtml(p ? (p.unidad || '') : '')}</span>`;
+      });
+      resumen.innerHTML = `Descuento automático de stock: ${partes.join(', ')}`;
+    }
+    // Sugerencia de monto (editable): suma cantidad x precio_venta mientras el usuario no lo haya escrito
+    if (esVenta() && !montoEditadoManual) {
+      const total = items.reduce((s, it) => {
+        const p = productoPorId(it.productoId);
+        return s + (p ? Number(p.precio_venta) || 0 : 0) * it.cantidad;
+      }, 0);
+      $('monto').value = total > 0 ? total.toFixed(2) : '';
+    }
+  }
+
+  async function cargarProductos() {
     try {
-      const data = await llamarApi('/productos', 'GET', undefined, { mostrarError: false });
-      productos = Array.isArray(data) ? data : [];
-      if (productos.length === 0) {
-        selectProducto.innerHTML = '<option value="">No hay productos en inventario</option>';
-        actualizarResumen();
-        return;
-      }
-      selectProducto.innerHTML = productos
-        .map((p) => `<option value="${p.id}">${p.nombre} (Stock actual: ${Number(p.stock_actual) || 0} ${p.unidad || 'pzas'})</option>`)
-        .join('');
-      actualizarResumen();
+      const res = await llamarApi('/productos', 'GET', undefined, { mostrarError: false, cache: 'productos' });
+      productos = Array.isArray(res) ? res.filter((p) => p.activo === undefined || p.activo) : [];
     } catch (_) {
-      selectProducto.innerHTML = '<option value="">No se pudieron cargar los productos</option>';
+      productos = [];
+    }
+    document.querySelectorAll('#filasProductos .fila-producto').forEach((fila) => {
+      const sel = fila.querySelector('select');
+      sel.innerHTML = opcionesProductos(sel.value);
+    });
+    if (!productos.length) {
+      $('resumenStock').textContent = 'No hay productos en el inventario. Agrégalos en Inventario o registra un "Otro ingreso".';
+    } else {
+      cambioFilas();
     }
   }
 
-  selectProducto.addEventListener('change', actualizarResumen);
-  inputCantidad.addEventListener('input', actualizarResumen);
+  $('monto').addEventListener('input', () => { montoEditadoManual = $('monto').value !== ''; });
+  $('btnAgregarFila').addEventListener('click', () => agregarFila('', 1));
 
-  document.getElementById('formIngreso').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const monto = Number(inputMonto.value) || 0;
-    const fecha = fechaInput.value;
-    const tipo = document.getElementById('tipo').value;
-    const categoriaElegida = selectCategoria.value.trim();
-    const productoId = selectProducto.value || null;
-    const cantidad = Math.max(0, parseInt(inputCantidad.value, 10) || 0);
-    const descripcion = document.getElementById('desc').value.trim();
+  function setTextoBoton(texto) {
+    const btn = $('btnGuardarIngreso');
+    if (btn.dataset.textoOriginal !== undefined) btn.dataset.textoOriginal = texto;
+    else btn.textContent = texto;
+  }
 
-    if (monto <= 0) {
-      alert('Ingresa un monto mayor a 0.');
-      return;
+  function cambiarTipo() {
+    const venta = esVenta();
+    $('cajaProducto').style.display = venta ? '' : 'none';
+    const primera = $('categoria').options[0];
+    if (primera && !$('categoria').value) primera.textContent = venta ? 'Sin categoría' : 'Selecciona una categoría';
+    $('desc').placeholder = venta ? 'Ej. Venta mostrador' : 'Ej. Servicio de reparación';
+    setTextoBoton(venta ? 'Guardar ingreso y descontar stock' : 'Guardar ingreso');
+    if (venta && !$('filasProductos').children.length) agregarFila('', 1);
+    if (venta) cambioFilas();
+  }
+  $('tipo').addEventListener('change', cambiarTipo);
+
+  /* ------------------------------------------------------------ guardar */
+  function limpiarFormulario() {
+    $('monto').value = '';
+    montoEditadoManual = false;
+    $('desc').value = '';
+    $('obs').value = '';
+    $('fecha').value = fechaHoy();
+    $('categoria').value = '';
+    $('filasProductos').innerHTML = '';
+    if (esVenta()) agregarFila('', 1);
+    cambioFilas();
+  }
+
+  async function guardar() {
+    mostrarValidacion('');
+    $('errorTransaccion').style.display = 'none';
+
+    const venta = esVenta();
+    const monto = Number($('monto').value) || 0;
+    const fecha = $('fecha').value;
+    const categoriaId = $('categoria').value;
+    const concepto = $('desc').value.trim();
+    const observaciones = $('obs').value.trim();
+
+    if (monto <= 0) return mostrarValidacion('Ingresa un monto mayor a 0.');
+    if (!fecha) return mostrarValidacion('Selecciona la fecha.');
+
+    let ruta;
+    const cuerpo = { monto, fecha };
+    if (venta) {
+      const items = obtenerItems();
+      if (!items.length) return mostrarValidacion('Agrega al menos un producto con cantidad mayor a 0.');
+      ruta = '/ingresos/venta';
+      cuerpo.items = items;
+      if (categoriaId) cuerpo.categoriaId = Number(categoriaId) || categoriaId;
+      if (concepto) cuerpo.concepto = concepto;
+    } else {
+      if (!categoriaId) return mostrarValidacion('Selecciona una categoría.');
+      if (!concepto) return mostrarValidacion('Escribe una descripción.');
+      ruta = '/ingresos';
+      cuerpo.categoriaId = Number(categoriaId) || categoriaId;
+      cuerpo.concepto = concepto;
     }
-    if (!categoriaElegida) {
-      alert('Selecciona una categoría.');
-      return;
-    }
+    if (observaciones) cuerpo.observaciones = observaciones;
 
-    const catObj = categoriasApi.find(
-      (c) => String(c?.nombre || c?.titulo || '').trim().toLowerCase() === categoriaElegida.toLowerCase()
-    );
-
-    const payload = {
-      id: Date.now(),
-      tipo: 'ingreso',
-      subtipo: tipo,
-      monto,
-      fecha,
-      categoria: categoriaElegida,
-      categoria_nombre: categoriaElegida,
-      categoria_id: catObj ? catObj.id : null,
-      producto_id: productoId,
-      cantidad,
-      concepto: descripcion || undefined,
-      descripcion
-    };
-
-    const btn = document.getElementById('btnGuardarIngreso');
+    const btn = $('btnGuardarIngreso');
     btn.disabled = true;
     try {
-      await llamarApi('/movimientos', 'POST', payload);
-      const actuales = JSON.parse(localStorage.getItem(STORAGE_MOVS_KEY) || '[]');
-      actuales.unshift(payload);
-      localStorage.setItem(STORAGE_MOVS_KEY, JSON.stringify(actuales));
-
-      if (typeof mostrarAviso === 'function') {
-        mostrarAviso(`Ingreso registrado en "${categoriaElegida}"`);
-      } else {
-        alert(`Ingreso registrado en "${categoriaElegida}"`);
-      }
-      await cargarProductosSelect();
+      const r = await llamarApi(ruta, 'POST', cuerpo, { mostrarError: false });
+      mostrarAviso(r && r.detallesPendientes
+        ? 'Ingreso registrado. Las observaciones se sincronizarán cuando el servicio esté disponible.'
+        : 'Ingreso registrado correctamente.');
+      limpiarFormulario();
+      if (venta) cargarProductos();
     } catch (err) {
-      alert(err.message || 'No se pudo guardar el ingreso');
+      const esValidacion = err && err.status && err.status >= 400 && err.status < 500 && !err.sinConexion;
+      if (esValidacion) {
+        mostrarValidacion(err.message);
+        mostrarAviso(err.message);
+        if (/stock/i.test(err.message)) cargarProductos();
+      } else {
+        mostrarErrorTransaccion('errorTransaccion', guardar);
+      }
     } finally {
-      btn.disabled = false;
+      btn.disabled = MazEstado.tidbCaida;
     }
+  }
+
+  $('formIngreso').addEventListener('submit', function (e) {
+    e.preventDefault();
+    guardar();
   });
 
-  cargarCategoriasSelect();
-  cargarProductosSelect();
+  cambiarTipo();
+  cargarCategorias();
+  cargarProductos();
 </script>
 </body>
 </html>

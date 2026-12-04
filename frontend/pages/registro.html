@@ -271,12 +271,6 @@ input:focus, select:focus {
                     <option value="" disabled selected>
                         Selecciona un giro
                     </option>
-                    <option value="Papelería">Papelería</option>
-                    <option value="Cafetería">Cafetería</option>
-                    <option value="Taller">Taller</option>
-                    <option value="Estética">Estética</option>
-                    <option value="Abarrotes">Abarrotes</option>
-                    <option value="Otro">Otro</option>
                 </select>
             </div>
 
@@ -335,6 +329,17 @@ input:focus, select:focus {
 
 <script src="/js/api.js"></script>
 <script>
+// Los giros salen de la lista única del backend (misma que usan plantillas y configuración)
+obtenerGiros().then(function (giros) {
+    const select = document.getElementById("giro");
+    giros.forEach(function (g) {
+        const opcion = document.createElement("option");
+        opcion.value = g;
+        opcion.textContent = g;
+        select.appendChild(opcion);
+    });
+});
+
 const registroForm = document.getElementById("registroForm");
 const errorEl = document.getElementById("error");
 const btnCrear = registroForm.querySelector('button[type="submit"]');
@@ -367,6 +372,11 @@ registroForm.addEventListener("submit", async function(e) {
 
     if (!nombre || !correo || !nombreNegocio || !giro || !contrasena) {
         mostrarErrorRegistro("Completa todos los campos obligatorios.");
+        return;
+    }
+
+    if (contrasena.length < 8) {
+        mostrarErrorRegistro("La contraseña debe tener al menos 8 caracteres.");
         return;
     }
 

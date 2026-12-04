@@ -387,74 +387,47 @@
       .formulario { grid-template-columns: 1fr; padding: 18px; }
       .guardar { height: auto; min-height: 45px; padding: 10px; }
     }
+
+    .guardar:disabled { opacity: .7; cursor: not-allowed; }
+    .campo select.chico, .campo input.chico { height: 38px; font-size: 13px; }
+    .comprobante .fila-ticket { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+    .btn-sec {
+      padding: 8px 14px; background: var(--superficie); border: 1px solid var(--azul); border-radius: 8px;
+      font: inherit; font-size: 12px; font-weight: 600; color: var(--azul); cursor: pointer;
+    }
+    .btn-sec:hover { background: rgba(37, 99, 235, .08); }
+    .btn-sec:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-peligro { border-color: var(--rojo); color: var(--rojo); }
+    .ticket-estado { margin-top: 10px; font-size: 12px; color: var(--texto-subtitulo); text-align: center; }
+    .ticket-estado.error { color: #b91c1c; }
+    .ticket-foto { max-width: 160px; max-height: 200px; margin-top: 12px; border-radius: 6px; border: 1px solid var(--borde); display: none; }
+    .ticket-datos { width: 100%; margin-top: 12px; padding: 12px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; font-size: 12px; color: var(--texto-subtitulo); display: none; }
+    .ticket-datos h3 { margin: 0 0 8px; font-size: 12px; color: var(--texto); }
+    .ticket-datos ul { list-style: none; margin: 6px 0; padding: 0; }
+    .ticket-datos li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+    .ticket-datos .nota { margin: 8px 0 0; font-size: 11px; color: var(--gris); }
+    .caja-compra { padding: 14px; background: var(--comprobante-bg); border: 1px solid var(--comprobante-borde); border-radius: 12px; }
+    .fila-producto { display: grid; grid-template-columns: 1fr 110px 36px; gap: 8px; align-items: end; margin-bottom: 10px; }
+    .fila-producto .mini { display: block; font-size: 11px; color: var(--gris); margin-bottom: 4px; }
+    .btn-quitar {
+      height: 38px; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie);
+      color: var(--rojo); font-size: 16px; cursor: pointer;
+    }
+    .msg-error { padding: 10px 14px; border-radius: 8px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-size: 13px; display: none; }
+    @media (max-width: 560px) { .fila-producto { grid-template-columns: 1fr 90px 36px; } }
   </style>
 </head>
 <body>
 
   <div class="app">
 
-    <!-- ========== BARRA LATERAL ========== -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <span class="brand-name">Mazcontrol</span>
-      </div>
+    <aside class="sidebar"></aside>
 
-      <nav class="nav" aria-label="Menú principal">
-        <a href="inicio.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-          <span class="nav-label">Inicio</span>
-        </a>
-        <a href="registrar_gasto.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg></span>
-          <span class="nav-label">Registrar gasto</span>
-        </a>
-        <a href="RegistrarIngreso.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="m8 12 4-4 4 4"/></svg></span>
-          <span class="nav-label">Registrar ingreso</span>
-        </a>
-        <a href="invetario.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <span class="nav-label">Inventario</span>
-        </a>
-        <a href="Historial.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="nav-label">Historial</span>
-        </a>
-        <a href="categorias.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-          <span class="nav-label">Categorías</span>
-        </a>
-        <a href="presupuestos.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
-          <span class="nav-label">Presupuestos</span>
-        </a>
-        <a href="reportes.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span>
-          <span class="nav-label">Reportes</span>
-        </a>
-        <a href="configuracion.html">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-          <span class="nav-label">Configuración</span>
-        </a>
-      </nav>
-
-      <div class="logout">
-        <a href="login.html" id="btnCerrarSesion">
-          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
-          <span class="logout-label">Cerrar sesión</span>
-        </a>
-      </div>
-    </aside>
-
-    <!-- ========== CONTENIDO PRINCIPAL ========== -->
     <main class="contenido">
 
       <header class="encabezado">
         <div class="acciones">
-          <div class="giro">Giro: <span id="negocio-giro">Tipo de negocio</span></div>
+          <div class="giro">Giro: <span id="negocio-giro">—</span></div>
           <button type="button" class="campana" aria-label="Notificaciones">🔔</button>
         </div>
       </header>
@@ -464,205 +437,413 @@
         Nuevo gasto
       </h1>
 
-      <form class="formulario" id="form-gasto">
+      <form class="formulario" id="form-gasto" novalidate>
+
+        <div class="campo completo">
+          <label for="tipo-gasto">Tipo de gasto</label>
+          <select id="tipo-gasto">
+            <option value="general">Gasto general (no afecta el inventario)</option>
+            <option value="compra">Compra de mercancía (suma al inventario)</option>
+          </select>
+        </div>
 
         <div class="campo">
           <label for="monto">Monto</label>
-          <input type="text" id="monto" name="monto" inputmode="decimal" placeholder="$0.00" required>
+          <input type="text" id="monto" name="monto" inputmode="decimal" placeholder="$0.00">
         </div>
 
         <div class="campo">
           <label for="fecha">Fecha</label>
-          <input type="date" id="fecha" name="fecha" required>
+          <input type="date" id="fecha" name="fecha">
         </div>
 
         <div class="campo completo">
-          <label for="categoria">Categoría</label>
-          <select id="categoria" name="categoria" required>
+          <label for="categoria" id="lbl-categoria">Categoría</label>
+          <select id="categoria" name="categoria">
             <option value="">Selecciona una categoría</option>
           </select>
         </div>
 
         <div class="campo completo">
           <label for="descripcion">Descripción</label>
-          <input type="text" id="descripcion" name="descripcion" placeholder="Descripción del gasto" required>
+          <input type="text" id="descripcion" name="descripcion" placeholder="Descripción del gasto">
         </div>
+
+        <div class="campo completo">
+          <label for="observaciones">Observaciones (opcional)</label>
+          <input type="text" id="observaciones" name="observaciones" placeholder="Notas adicionales">
+        </div>
+
+        <section class="campo completo caja-compra" id="caja-compra" style="display:none">
+          <label>Productos comprados (vinculados al inventario)</label>
+          <div id="filas-productos"></div>
+          <div>
+            <button type="button" class="btn-sec" id="btn-agregar-fila">+ Agregar producto</button>
+          </div>
+        </section>
 
         <section class="comprobante completo">
           <h2>📷 Comprobante escaneado con IA (OCR)</h2>
 
-          <div class="ticket">
-            <h3 id="ticket-proveedor">Nombre del proveedor</h3>
-            <ul id="ticket-productos">
-              <li><span>0x Producto 1</span><span>$0.00</span></li>
-              <li><span>0x Producto 2</span><span>$0.00</span></li>
-              <li><span>0x Producto 3</span><span>$0.00</span></li>
-            </ul>
-            <div class="total"><span>TOTAL</span><span id="ticket-total">$0.00</span></div>
+          <input type="file" id="archivo-ticket" accept="image/*" capture="environment" hidden>
+          <div class="fila-ticket">
+            <button type="button" class="escanear" id="btn-escanear" style="margin-top:0">📷 Subir o tomar foto del ticket</button>
+            <button type="button" class="btn-sec btn-peligro" id="btn-quitar-ticket" style="display:none">Quitar ticket</button>
           </div>
+          <div class="ticket-estado" id="ticket-estado" role="status">Aún no has subido ningún ticket. Es opcional.</div>
+          <img class="ticket-foto" id="ticket-foto" alt="Foto del ticket">
 
-          <button type="button" class="escanear" id="btn-escanear">↻ Escanear otro ticket de ejemplo</button>
+          <div class="ticket-datos" id="ticket-datos">
+            <h3>Datos detectados (revísalos y corrígelos en el formulario si hace falta)</h3>
+            <div>Monto detectado: <strong id="ticket-total">—</strong></div>
+            <div>Fecha detectada: <strong id="ticket-fecha">—</strong></div>
+            <div>Confianza de lectura: <strong id="ticket-confianza">—</strong></div>
+            <div style="margin-top:8px">Productos detectados:</div>
+            <ul id="ticket-productos"></ul>
+            <button type="button" class="btn-sec" id="btn-vincular" style="display:none">Sugerir vínculo con mi inventario</button>
+            <p class="nota">El monto y la fecha se copiaron al formulario; puedes editarlos antes de guardar.</p>
+          </div>
         </section>
 
-        <p class="aviso completo">
-          <span id="stock-resumen">+0 Producto 1, +0 Producto 2</span> — se sumarán al stock automáticamente
+        <p class="aviso completo" id="aviso-resumen">
+          <span id="stock-resumen">Gasto general: no se modifica el inventario</span>
         </p>
 
-        <button type="submit" class="guardar completo">Guardar gasto y actualizar inventario</button>
+        <div id="error-validacion" class="msg-error completo" role="alert"></div>
+        <div id="error-transaccion" class="completo" style="display:none"></div>
+
+        <button type="submit" class="guardar completo" id="btn-guardar">Guardar gasto</button>
       </form>
     </main>
   </div>
 
   <script src="../js/api.js"></script>
+  <script src="../js/shell.js"></script>
   <script>
-    const DARK_MODE_KEY = 'mazcontrol_dark_mode';
-    const STORAGE_CATS_KEY = 'mazcontrol_categorias';
-    const STORAGE_MOVS_KEY = 'mazcontrol_movimientos';
-    const CATEGORIAS_BASE = ['Renta', 'Mercancía', 'Servicios', 'Transporte', 'Comida', 'Otros'];
-
-    function aplicarModoOscuro(activo) {
-      document.body.classList.toggle('dark-mode', Boolean(activo));
-    }
-
-    aplicarModoOscuro(localStorage.getItem(DARK_MODE_KEY) === 'true');
-
-    window.addEventListener('storage', (event) => {
-      if (event.key === DARK_MODE_KEY) {
-        aplicarModoOscuro(event.newValue === 'true');
-      }
-    });
-
-    const paginaActual = window.location.pathname.split('/').pop() || 'registrar_gasto.html';
-    document.querySelectorAll('.nav a').forEach((enlace) => {
-      const destino = enlace.getAttribute('href');
-      if (destino === paginaActual) {
-        enlace.classList.add('active');
-        enlace.setAttribute('aria-current', 'page');
-      } else {
-        enlace.classList.remove('active');
-        enlace.removeAttribute('aria-current');
-      }
-    });
-
-    const btnCerrarSesion = document.getElementById('btnCerrarSesion');
-    if (btnCerrarSesion) {
-      btnCerrarSesion.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (typeof cerrarSesion === 'function') {
-          cerrarSesion('login.html');
-        } else {
-          localStorage.removeItem('token');
-          window.location.href = 'login.html';
-        }
-      });
-    }
-
-    document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
-
+    const $ = (id) => document.getElementById(id);
     const params = new URLSearchParams(window.location.search);
     const categoriaParam = (params.get('categoria') || '').trim();
-    const selectCategoria = document.getElementById('categoria');
-    let categoriasDesdeApi = [];
 
-    function obtenerCategoriasLocales() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY) || '[]');
-        const lista = Array.isArray(raw) && raw.length ? [...CATEGORIAS_BASE, ...raw] : CATEGORIAS_BASE;
-        if (categoriaParam) lista.push(categoriaParam);
-        return Array.from(new Set(lista.map((c) => String(c).trim()).filter(Boolean)));
-      } catch (_) {
-        return [...CATEGORIAS_BASE];
-      }
-    }
+    let categorias = [];
+    let productos = [];
+    let ticketOcr = null;   // {urlFoto,textoOCR,productosDetectados,confianza}
+    let fotoBlobUrl = null;
 
-    async function cargarCategorias() {
-      let listaNombres = obtenerCategoriasLocales();
-
-      if (typeof llamarApi === 'function') {
-        try {
-          const res = await llamarApi('/categorias', 'GET', undefined, { mostrarError: false });
-          const arr = Array.isArray(res)
-            ? res
-            : Array.isArray(res?.categorias)
-              ? res.categorias
-              : Array.isArray(res?.data)
-                ? res.data
-                : [];
-          categoriasDesdeApi = arr;
-          const nombresApi = arr.map((c) => c?.nombre || c?.titulo).filter(Boolean);
-          listaNombres = Array.from(new Set([...listaNombres, ...nombresApi]));
-        } catch (_) {}
-      }
-
-      selectCategoria.innerHTML =
-        '<option value="">Selecciona una categoría</option>' +
-        listaNombres
-          .map((cat) => `<option value="${cat.replace(/"/g, '&quot;')}">${cat}</option>`)
-          .join('');
-
-      if (categoriaParam) {
-        const match = Array.from(selectCategoria.options).find(
-          (opt) => opt.value.toLowerCase() === categoriaParam.toLowerCase()
-        );
-        if (match) {
-          selectCategoria.value = match.value;
-        }
-      }
-    }
+    $('fecha').value = fechaHoy();
 
     function limpiarMonto(valor) {
       return Number(String(valor || '').replace(/[^0-9.-]/g, '')) || 0;
     }
 
-    document.getElementById('form-gasto').addEventListener('submit', async function (e) {
-      e.preventDefault();
+    function normalizar(t) {
+      return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    }
 
-      const montoNum = limpiarMonto(document.getElementById('monto').value);
-      const fechaVal = document.getElementById('fecha').value;
-      const categoriaElegida = selectCategoria.value.trim();
-      const descripcionVal = document.getElementById('descripcion').value.trim();
+    function esCompra() { return $('tipo-gasto').value === 'compra'; }
 
-      if (montoNum <= 0 || !categoriaElegida || !descripcionVal) {
-        alert('Completa el monto, la categoría y la descripción.');
+    function mostrarValidacion(msg) {
+      const el = $('error-validacion');
+      el.textContent = msg || '';
+      el.style.display = msg ? 'block' : 'none';
+    }
+
+    /* ------------------------------------------------------------ categorías */
+    async function cargarCategorias() {
+      try {
+        const res = await llamarApi('/categorias?tipo=gasto', 'GET', undefined, { mostrarError: false, cache: 'categorias-gasto' });
+        categorias = Array.isArray(res) ? res.filter((c) => !c.tipo || c.tipo === 'gasto') : [];
+      } catch (_) {
+        categorias = [];
+      }
+      $('categoria').innerHTML =
+        '<option value="">Selecciona una categoría</option>' +
+        categorias.map((c) => `<option value="${escaparHtml(c.id)}">${escaparHtml(c.nombre)}</option>`).join('');
+      if (categoriaParam) {
+        const m = categorias.find((c) => normalizar(c.nombre) === normalizar(categoriaParam));
+        if (m) $('categoria').value = String(m.id);
+      }
+    }
+
+    /* ------------------------------------------------------------ productos */
+    function opcionesProductos(seleccionado) {
+      return '<option value="">Selecciona un producto</option>' +
+        productos.map((p) =>
+          `<option value="${escaparHtml(p.id)}"${String(p.id) === String(seleccionado) ? ' selected' : ''}>${escaparHtml(p.nombre)} (stock: ${Number(p.stock_actual) || 0} ${escaparHtml(p.unidad || '')})</option>`
+        ).join('');
+    }
+
+    async function cargarProductos() {
+      try {
+        const res = await llamarApi('/productos', 'GET', undefined, { mostrarError: false, cache: 'productos' });
+        productos = Array.isArray(res) ? res.filter((p) => p.activo === undefined || p.activo) : [];
+      } catch (_) {
+        productos = [];
+      }
+      document.querySelectorAll('#filas-productos .fila-producto').forEach((fila) => {
+        const sel = fila.querySelector('select');
+        sel.innerHTML = opcionesProductos(sel.value);
+      });
+      actualizarResumen();
+      actualizarBotonVincular();
+    }
+
+    function agregarFila(productoId, cantidad) {
+      const fila = document.createElement('div');
+      fila.className = 'fila-producto';
+      fila.innerHTML =
+        `<div class="campo"><span class="mini">Producto</span><select class="chico sel-producto">${opcionesProductos(productoId)}</select></div>` +
+        `<div class="campo"><span class="mini">Cantidad</span><input class="chico inp-cantidad" type="number" min="0.01" step="any" value="${escaparHtml(cantidad || 1)}"></div>` +
+        '<button type="button" class="btn-quitar" aria-label="Quitar producto">✕</button>';
+      fila.querySelector('select').addEventListener('change', actualizarResumen);
+      fila.querySelector('input').addEventListener('input', actualizarResumen);
+      fila.querySelector('.btn-quitar').addEventListener('click', () => { fila.remove(); actualizarResumen(); });
+      $('filas-productos').appendChild(fila);
+      actualizarResumen();
+    }
+
+    function obtenerItems() {
+      const mapa = new Map();
+      document.querySelectorAll('#filas-productos .fila-producto').forEach((fila) => {
+        const id = fila.querySelector('select').value;
+        const cant = Number(fila.querySelector('input').value) || 0;
+        if (!id || cant <= 0) return;
+        mapa.set(id, (mapa.get(id) || 0) + cant);
+      });
+      return Array.from(mapa, ([id, cantidad]) => ({ productoId: Number(id) || id, cantidad }));
+    }
+
+    function actualizarResumen() {
+      const resumen = $('stock-resumen');
+      if (!esCompra()) {
+        resumen.textContent = 'Gasto general: no se modifica el inventario';
         return;
       }
+      const items = obtenerItems();
+      if (!items.length) {
+        resumen.textContent = 'Agrega al menos un producto: se sumarán al stock automáticamente';
+        return;
+      }
+      const partes = items.map((it) => {
+        const p = productos.find((x) => String(x.id) === String(it.productoId));
+        return `+${it.cantidad} ${p ? p.nombre : 'Producto'}`;
+      });
+      resumen.textContent = `${partes.join(', ')} — se sumarán al stock automáticamente`;
+    }
 
-      const catObj = categoriasDesdeApi.find(
-        (c) => String(c?.nombre || c?.titulo || '').trim().toLowerCase() === categoriaElegida.toLowerCase()
-      );
+    function setTextoBoton(texto) {
+      const btn = $('btn-guardar');
+      if (btn.dataset.textoOriginal !== undefined) btn.dataset.textoOriginal = texto;
+      else btn.textContent = texto;
+    }
 
-      const payload = {
-        id: Date.now(),
-        tipo: 'gasto',
-        monto: montoNum,
-        fecha: fechaVal,
-        categoria: categoriaElegida,
-        categoria_nombre: categoriaElegida,
-        categoria_id: catObj ? catObj.id : null,
-        descripcion: descripcionVal,
-        concepto: descripcionVal
-      };
+    function cambiarTipo() {
+      const compra = esCompra();
+      $('caja-compra').style.display = compra ? '' : 'none';
+      $('lbl-categoria').textContent = compra ? 'Categoría (opcional)' : 'Categoría';
+      $('descripcion').placeholder = compra ? 'Descripción de la compra (opcional)' : 'Descripción del gasto';
+      setTextoBoton(compra ? 'Guardar compra y actualizar inventario' : 'Guardar gasto');
+      if (compra && !$('filas-productos').children.length) agregarFila('', 1);
+      actualizarResumen();
+      actualizarBotonVincular();
+    }
+    $('tipo-gasto').addEventListener('change', cambiarTipo);
+    $('btn-agregar-fila').addEventListener('click', () => agregarFila('', 1));
 
-      if (typeof llamarApi === 'function') {
+    /* ------------------------------------------------------------ ticket OCR */
+    function encontrarProducto(nombreDetectado) {
+      const n = normalizar(nombreDetectado);
+      if (!n) return null;
+      return productos.find((p) => {
+        const pn = normalizar(p.nombre);
+        return pn && (n.includes(pn) || pn.includes(n));
+      }) || null;
+    }
+
+    function actualizarBotonVincular() {
+      const btn = $('btn-vincular');
+      const detectados = ticketOcr && Array.isArray(ticketOcr.productosDetectados) ? ticketOcr.productosDetectados : [];
+      const hay = detectados.some((d) => encontrarProducto(d.nombre));
+      btn.style.display = hay ? '' : 'none';
+    }
+
+    function pintarDatosTicket() {
+      const panel = $('ticket-datos');
+      if (!ticketOcr) { panel.style.display = 'none'; return; }
+      const detectados = Array.isArray(ticketOcr.productosDetectados) ? ticketOcr.productosDetectados : [];
+      $('ticket-total').textContent = ticketOcr.monto ? formatoMoneda(ticketOcr.monto) : 'No detectado';
+      $('ticket-fecha').textContent = ticketOcr.fecha || 'No detectada';
+      const conf = Number(ticketOcr.confianza);
+      $('ticket-confianza').textContent = Number.isFinite(conf) ? `${Math.round(conf <= 1 ? conf * 100 : conf)}%` : 'No disponible';
+      $('ticket-productos').innerHTML = detectados.length
+        ? detectados.map((d) => `<li><span>${escaparHtml(d.cantidad ?? '')}x ${escaparHtml(d.nombre)}</span><span>${d.importe != null ? escaparHtml(formatoMoneda(d.importe)) : ''}</span></li>`).join('')
+        : '<li><span>No se detectaron productos</span></li>';
+      panel.style.display = 'block';
+      actualizarBotonVincular();
+    }
+
+    function quitarTicket() {
+      ticketOcr = null;
+      if (fotoBlobUrl) { URL.revokeObjectURL(fotoBlobUrl); fotoBlobUrl = null; }
+      $('ticket-foto').style.display = 'none';
+      $('ticket-foto').removeAttribute('src');
+      $('btn-quitar-ticket').style.display = 'none';
+      $('archivo-ticket').value = '';
+      const est = $('ticket-estado');
+      est.classList.remove('error');
+      est.textContent = 'Aún no has subido ningún ticket. Es opcional.';
+      pintarDatosTicket();
+    }
+
+    $('btn-escanear').addEventListener('click', () => $('archivo-ticket').click());
+    $('btn-quitar-ticket').addEventListener('click', quitarTicket);
+
+    $('archivo-ticket').addEventListener('change', async function () {
+      const archivo = this.files && this.files[0];
+      if (!archivo) return;
+      const est = $('ticket-estado');
+      est.classList.remove('error');
+      if (archivo.size > 5 * 1024 * 1024) {
+        est.classList.add('error');
+        est.textContent = 'La imagen supera 5 MB. Elige una foto más ligera.';
+        this.value = '';
+        return;
+      }
+      est.textContent = 'Leyendo ticket…';
+      $('btn-escanear').disabled = true;
+      try {
+        const r = await subirTicket(archivo);
+        ticketOcr = {
+          urlFoto: r.urlFoto,
+          textoOCR: r.textoOCR,
+          productosDetectados: Array.isArray(r.productosDetectados) ? r.productosDetectados : [],
+          confianza: r.confianza,
+          monto: r.monto,
+          fecha: r.fecha
+        };
+        if (r.monto) $('monto').value = String(r.monto);
+        if (r.fecha && /^\d{4}-\d{2}-\d{2}$/.test(String(r.fecha))) $('fecha').value = r.fecha;
+        est.textContent = 'Ticket leído. Revisa los datos detectados antes de guardar.';
+        $('btn-quitar-ticket').style.display = '';
+        pintarDatosTicket();
         try {
-          await llamarApi('/movimientos', 'POST', payload, { mostrarError: false });
-        } catch (_) {}
+          const url = await obtenerFotoTicket(r.urlFoto);
+          if (url) {
+            if (fotoBlobUrl) URL.revokeObjectURL(fotoBlobUrl);
+            fotoBlobUrl = url;
+            $('ticket-foto').src = url;
+            $('ticket-foto').style.display = 'block';
+          }
+        } catch (_) { /* la vista previa es opcional */ }
+      } catch (err) {
+        est.classList.add('error');
+        est.textContent = err && err.sinConexion
+          ? 'No se pudo leer el ticket: sin conexión con el servidor. Intenta de nuevo.'
+          : `No se pudo leer el ticket: ${(err && err.message) || 'error desconocido'}`;
+      } finally {
+        $('btn-escanear').disabled = false;
+        this.value = '';
       }
-
-      const actuales = JSON.parse(localStorage.getItem(STORAGE_MOVS_KEY) || '[]');
-      actuales.unshift(payload);
-      localStorage.setItem(STORAGE_MOVS_KEY, JSON.stringify(actuales));
-
-      if (typeof mostrarAviso === 'function') {
-        mostrarAviso(`Gasto guardado en "${categoriaElegida}"`);
-      } else {
-        alert(`Gasto guardado en "${categoriaElegida}"`);
-      }
-
-      window.location.href = `movimientos_categoria.html?categoria=${encodeURIComponent(categoriaElegida)}`;
     });
 
+    $('btn-vincular').addEventListener('click', () => {
+      if (!ticketOcr) return;
+      if (!esCompra()) {
+        $('tipo-gasto').value = 'compra';
+        cambiarTipo();
+      }
+      // Quita filas vacías antes de sugerir
+      document.querySelectorAll('#filas-productos .fila-producto').forEach((f) => {
+        if (!f.querySelector('select').value) f.remove();
+      });
+      let agregados = 0;
+      (ticketOcr.productosDetectados || []).forEach((d) => {
+        const p = encontrarProducto(d.nombre);
+        if (p) { agregarFila(p.id, Number(d.cantidad) > 0 ? Number(d.cantidad) : 1); agregados++; }
+      });
+      if (!document.querySelectorAll('#filas-productos .fila-producto').length) agregarFila('', 1);
+      mostrarAviso(agregados
+        ? 'Productos sugeridos desde el ticket. Revisa productos y cantidades antes de guardar.'
+        : 'No se encontró ningún producto parecido en tu inventario.');
+    });
+
+    /* ------------------------------------------------------------ guardar */
+    function limpiarFormulario() {
+      $('monto').value = '';
+      $('descripcion').value = '';
+      $('observaciones').value = '';
+      $('fecha').value = fechaHoy();
+      $('categoria').value = '';
+      $('filas-productos').innerHTML = '';
+      if (esCompra()) agregarFila('', 1);
+      quitarTicket();
+      actualizarResumen();
+    }
+
+    async function guardar() {
+      mostrarValidacion('');
+      $('error-transaccion').style.display = 'none';
+
+      const monto = limpiarMonto($('monto').value);
+      const fecha = $('fecha').value;
+      const categoriaId = $('categoria').value;
+      const concepto = $('descripcion').value.trim();
+      const observaciones = $('observaciones').value.trim();
+      const compra = esCompra();
+
+      if (monto <= 0) return mostrarValidacion('Ingresa un monto mayor a 0.');
+      if (!fecha) return mostrarValidacion('Selecciona la fecha.');
+
+      let ruta = '/gastos';
+      const cuerpo = { monto, fecha };
+      if (compra) {
+        const items = obtenerItems();
+        if (!items.length) return mostrarValidacion('Agrega al menos un producto con cantidad mayor a 0.');
+        ruta = '/gastos/compra';
+        cuerpo.items = items;
+        if (categoriaId) cuerpo.categoriaId = Number(categoriaId) || categoriaId;
+        if (concepto) cuerpo.concepto = concepto;
+      } else {
+        if (!categoriaId) return mostrarValidacion('Selecciona una categoría.');
+        if (!concepto) return mostrarValidacion('Escribe una descripción.');
+        cuerpo.categoriaId = Number(categoriaId) || categoriaId;
+        cuerpo.concepto = concepto;
+      }
+      if (observaciones) cuerpo.observaciones = observaciones;
+      if (ticketOcr) {
+        cuerpo.ticket = {
+          urlFoto: ticketOcr.urlFoto,
+          textoOCR: ticketOcr.textoOCR,
+          productosDetectados: ticketOcr.productosDetectados,
+          confianza: ticketOcr.confianza
+        };
+      }
+
+      const btn = $('btn-guardar');
+      btn.disabled = true;
+      try {
+        const r = await llamarApi(ruta, 'POST', cuerpo, { mostrarError: false });
+        mostrarAviso(r && r.detallesPendientes
+          ? 'Gasto guardado. El comprobante se sincronizará cuando el servicio esté disponible.'
+          : 'Gasto guardado correctamente.');
+        limpiarFormulario();
+        if (compra) cargarProductos();
+      } catch (err) {
+        const esValidacion = err && err.status && err.status >= 400 && err.status < 500 && !err.sinConexion;
+        if (esValidacion) mostrarValidacion(err.message);
+        else mostrarErrorTransaccion('error-transaccion', guardar);
+      } finally {
+        btn.disabled = MazEstado.tidbCaida;
+      }
+    }
+
+    $('form-gasto').addEventListener('submit', function (e) {
+      e.preventDefault();
+      guardar();
+    });
+
+    cambiarTipo();
     cargarCategorias();
+    cargarProductos();
   </script>
 </body>
 </html>
